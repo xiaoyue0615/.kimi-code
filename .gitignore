@@ -55,6 +55,7 @@ user-history/
 # Machine-local workspace state
 /shell/
 /tui.toml
+/tui-mode-prompt.json
 session_index.jsonl
 workspace-trust/
 /workspaces.json*
