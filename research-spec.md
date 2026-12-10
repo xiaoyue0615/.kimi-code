@@ -6,9 +6,9 @@ Verify the actual Kimi Code plugin format and host capabilities before claiming 
 
 Inputs prepared in the development workspace:
 - `evaluation-cases.json` contains behavioral evaluation templates and cases for company research workflows.
-- `classroom-inputs/researchdemo/` contains the sample research brief, configuration, and company research data.
+- `inputs/researchdemo/` contains the sample research brief, configuration, and company research data.
 
-Before implementation, inspect the development workspace for `evaluation-cases.json` and `classroom-inputs/researchdemo/`.
+Before implementation, inspect the development workspace for `evaluation-cases.json` and `inputs/researchdemo/`.
 - If these inputs already exist, inspect and validate them. Do not overwrite existing files without approval.
 - If any required inputs are missing, propose and prepare them based on the confirmed project requirements.
 - Clearly label all synthetic data and never present it as actual company disclosures or historical market data.
