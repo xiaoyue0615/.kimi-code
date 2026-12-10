@@ -2,7 +2,7 @@
 
 Build a Kimi Code plugin named `zxy-research`. Work from `~/.kimi-code`; put the plugin package in `plugin-src/zxy-research/`. The goal is an AI-native company research system. This classroom implementation packages reusable company research workflows in a coding-agent plugin. Research runs belong to separate project workspaces such as `ZXY-Research/researchdemo`.
 
-Use the same overall engineering approach as the QT reference project, adapting its research roles, workflow, outputs, and evaluation criteria to listed-company research. Verify the actual Kimi Code plugin format and host capabilities before claiming that any feature works.
+Verify the actual Kimi Code plugin format and host capabilities before claiming that any feature works.
 
 Inputs prepared in the development workspace:
 - `evaluation-cases.json` contains behavioral evaluation templates and cases for company research workflows.
