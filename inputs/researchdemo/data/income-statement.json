@@ -1,0 +1,30 @@
+{
+  "schema_version": "zxy.normalized-statement/v1",
+  "source_id": "apple-2026-10-k",
+  "document_id": "0000320193-26-000026",
+  "source_sha256": "78b4c4ac6b8697c0687c0431d3a3486164769df9a6d34b0b8674ed69975b8d0c",
+  "statement": "CONSOLIDATED STATEMENTS OF OPERATIONS",
+  "locator": "Apple Inc. 2026 Form 10-K, page 32",
+  "unit": "USD",
+  "currency": "USD",
+  "scale": "millions",
+  "is_synthetic": false,
+  "limitations": "Values are transcribed from the filing without scaling. Fiscal years contain 52 weeks. Per-share amounts and share counts are excluded.",
+  "periods": [
+    {"period_id": "FY2026", "period_start": "2025-09-28", "period_end": "2026-09-26", "column_label": "September 26, 2026"},
+    {"period_id": "FY2025", "period_start": "2024-09-29", "period_end": "2025-09-27", "column_label": "September 27, 2025"},
+    {"period_id": "FY2024", "period_start": "2023-10-01", "period_end": "2024-09-28", "column_label": "September 28, 2024"}
+  ],
+  "figures": [
+    {"line_item": "Products net sales", "accounting_definition": "Reported Products net sales", "values": {"FY2026": "355533", "FY2025": "307003", "FY2024": "294866"}},
+    {"line_item": "Services net sales", "accounting_definition": "Reported Services net sales", "values": {"FY2026": "123301", "FY2025": "109158", "FY2024": "96169"}},
+    {"line_item": "Total net sales", "accounting_definition": "Products plus Services net sales as reported", "values": {"FY2026": "478834", "FY2025": "416161", "FY2024": "391035"}},
+    {"line_item": "Total cost of sales", "accounting_definition": "Products plus Services cost of sales as reported", "values": {"FY2026": "245232", "FY2025": "220960", "FY2024": "210352"}},
+    {"line_item": "Gross margin", "accounting_definition": "Total net sales less total cost of sales as reported", "values": {"FY2026": "233602", "FY2025": "195201", "FY2024": "180683"}},
+    {"line_item": "Research and development", "accounting_definition": "Reported operating expense", "values": {"FY2026": "45765", "FY2025": "34550", "FY2024": "31370"}},
+    {"line_item": "Selling, general and administrative", "accounting_definition": "Reported operating expense", "values": {"FY2026": "29774", "FY2025": "27601", "FY2024": "26097"}},
+    {"line_item": "Operating income", "accounting_definition": "Gross margin less total operating expenses as reported", "values": {"FY2026": "158063", "FY2025": "133050", "FY2024": "123216"}},
+    {"line_item": "Income before provision for income taxes", "accounting_definition": "Reported pre-tax income", "values": {"FY2026": "159237", "FY2025": "132729", "FY2024": "123485"}},
+    {"line_item": "Net income", "accounting_definition": "Reported consolidated net income", "values": {"FY2026": "132175", "FY2025": "112010", "FY2024": "93736"}}
+  ]
+}

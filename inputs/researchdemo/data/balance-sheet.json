@@ -1,0 +1,31 @@
+{
+  "schema_version": "zxy.normalized-statement/v1",
+  "source_id": "apple-2026-10-k",
+  "document_id": "0000320193-26-000026",
+  "source_sha256": "78b4c4ac6b8697c0687c0431d3a3486164769df9a6d34b0b8674ed69975b8d0c",
+  "statement": "CONSOLIDATED BALANCE SHEETS",
+  "locator": "Apple Inc. 2026 Form 10-K, page 34",
+  "unit": "USD",
+  "currency": "USD",
+  "scale": "millions",
+  "is_synthetic": false,
+  "limitations": "Values are transcribed from the filing without scaling. Balance-sheet values are instant balances, not period flows. FY2024 opening balances are not present in this snapshot.",
+  "periods": [
+    {"period_id": "FY2026", "period_start": null, "period_end": "2026-09-26", "column_label": "September 26, 2026"},
+    {"period_id": "FY2025", "period_start": null, "period_end": "2025-09-27", "column_label": "September 27, 2025"}
+  ],
+  "figures": [
+    {"line_item": "Cash and cash equivalents", "accounting_definition": "Reported current asset", "values": {"FY2026": "36305", "FY2025": "35934"}},
+    {"line_item": "Current marketable securities", "accounting_definition": "Reported current asset", "values": {"FY2026": "20417", "FY2025": "18763"}},
+    {"line_item": "Inventories", "accounting_definition": "Reported current asset", "values": {"FY2026": "14541", "FY2025": "5718"}},
+    {"line_item": "Total current assets", "accounting_definition": "Reported total current assets", "values": {"FY2026": "173857", "FY2025": "147957"}},
+    {"line_item": "Non-current marketable securities", "accounting_definition": "Reported non-current asset", "values": {"FY2026": "80213", "FY2025": "77723"}},
+    {"line_item": "Total assets", "accounting_definition": "Reported total assets", "values": {"FY2026": "404548", "FY2025": "359241"}},
+    {"line_item": "Commercial paper", "accounting_definition": "Reported current borrowing", "values": {"FY2026": "1997", "FY2025": "7979"}},
+    {"line_item": "Current term debt", "accounting_definition": "Reported current term debt", "values": {"FY2026": "9906", "FY2025": "12350"}},
+    {"line_item": "Total current liabilities", "accounting_definition": "Reported total current liabilities", "values": {"FY2026": "169915", "FY2025": "165631"}},
+    {"line_item": "Non-current term debt", "accounting_definition": "Reported non-current term debt", "values": {"FY2026": "68208", "FY2025": "78328"}},
+    {"line_item": "Total liabilities", "accounting_definition": "Reported total liabilities", "values": {"FY2026": "292455", "FY2025": "285508"}},
+    {"line_item": "Total shareholders' equity", "accounting_definition": "Reported total shareholders' equity", "values": {"FY2026": "112093", "FY2025": "73733"}}
+  ]
+}

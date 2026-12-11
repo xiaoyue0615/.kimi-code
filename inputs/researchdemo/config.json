@@ -1,0 +1,59 @@
+{
+  "schema_version": "zxy.research-config/v1",
+  "case_id": "researchdemo-apple-fy2026",
+  "target_company": {
+    "legal_name": "Apple Inc.",
+    "ticker": "AAPL",
+    "exchange": "Nasdaq",
+    "cik": "0000320193"
+  },
+  "input_version": "apple-fy2026-v1",
+  "retrieval_cutoff": "2026-12-11T11:47:40+08:00",
+  "budgets": {
+    "review_rounds": 3,
+    "repair_allowance_per_task": 1,
+    "task_wait_minutes": 10,
+    "total_elapsed_minutes": 60
+  },
+  "review_policy": {
+    "required_critics": [
+      "source-critic",
+      "calculation-critic",
+      "valuation-critic",
+      "analytical-critic"
+    ],
+    "minimum_independent_ratio_recalculations": 3,
+    "consecutive_clean_full_reviews": 2,
+    "blocking_severities": ["critical", "major"]
+  },
+  "required_checks": [
+    "source-locators-and-hashes",
+    "reported-assumption-derived-separation",
+    "three-independent-ratio-recalculations",
+    "period-currency-unit-definition-consistency",
+    "valuation-method-selection-and-assumptions",
+    "four-critic-full-review",
+    "two-clean-reviews-identical-candidate-and-evidence",
+    "final-package-validation",
+    "human-approval"
+  ],
+  "report": {
+    "narrative_path": "report.md",
+    "generated_artifacts_directory": "generated/",
+    "page_limit": null,
+    "sections": [
+      "Company overview and business model",
+      "Industry environment and competitive position",
+      "Historical financial performance and financial quality",
+      "Valuation analysis or documented inapplicability",
+      "Key risks",
+      "Integrated conclusion"
+    ]
+  },
+  "valuation": {
+    "dcf_required": false,
+    "unsupported_method_policy": "Document inapplicability; do not invent market or discount-rate inputs.",
+    "sensitivity_shock_percentage_points": "1"
+  },
+  "is_synthetic": false
+}

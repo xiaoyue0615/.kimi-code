@@ -37,6 +37,10 @@ config.toml
 /mcp.json
 /mcp.json.*
 
+# ZXY Research local run and evolution state
+.research/
+/zxy-evolution/
+
 # Runtime and cached state
 /.qt/
 bin/

@@ -1,0 +1,19 @@
+{
+  "schema_version": "zxy.synthetic-valuation/v1",
+  "method": "gordon-growth",
+  "selection_rationale": "A deliberately simple known-answer fixture, not a real valuation recommendation.",
+  "notice": "FICTIONAL DATA — NOT A REAL COMPANY OR FILING",
+  "is_synthetic": true,
+  "inputs": [
+    {"name": "next_period_free_cash_flow", "value": "100", "kind": "assumption", "notice": "FICTIONAL DATA — NOT A REAL COMPANY OR FILING", "is_synthetic": true},
+    {"name": "wacc", "value": "0.10", "kind": "assumption", "notice": "FICTIONAL DATA — NOT A REAL COMPANY OR FILING", "is_synthetic": true},
+    {"name": "terminal_growth", "value": "0.05", "kind": "assumption", "notice": "FICTIONAL DATA — NOT A REAL COMPANY OR FILING", "is_synthetic": true}
+  ],
+  "expected": [
+    {"case": "base", "wacc": "0.10", "terminal_growth": "0.05", "result": "2000", "notice": "FICTIONAL DATA — NOT A REAL COMPANY OR FILING", "is_synthetic": true},
+    {"case": "wacc_minus_1pp", "wacc": "0.09", "terminal_growth": "0.05", "result": "2500", "notice": "FICTIONAL DATA — NOT A REAL COMPANY OR FILING", "is_synthetic": true},
+    {"case": "wacc_plus_1pp", "wacc": "0.11", "terminal_growth": "0.05", "result": "1666.666666666666666666666667", "notice": "FICTIONAL DATA — NOT A REAL COMPANY OR FILING", "is_synthetic": true},
+    {"case": "growth_minus_1pp", "wacc": "0.10", "terminal_growth": "0.04", "result": "1666.666666666666666666666667", "notice": "FICTIONAL DATA — NOT A REAL COMPANY OR FILING", "is_synthetic": true},
+    {"case": "growth_plus_1pp", "wacc": "0.10", "terminal_growth": "0.06", "result": "2500", "notice": "FICTIONAL DATA — NOT A REAL COMPANY OR FILING", "is_synthetic": true}
+  ]
+}

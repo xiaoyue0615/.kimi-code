@@ -1,0 +1,28 @@
+{
+  "schema_version": "zxy.source-gaps/v1",
+  "input_version": "apple-fy2026-v1",
+  "is_synthetic": false,
+  "gaps": [
+    {
+      "gap_id": "valuation-market-inputs",
+      "topic": "Market price, peer trading multiples, and a supportable discount rate",
+      "status": "missing",
+      "effect": "Do not produce a price target or DCF from this pack. Valuation must document inapplicability unless separately sourced inputs are added.",
+      "is_synthetic": false
+    },
+    {
+      "gap_id": "opening-fy2024-balances",
+      "topic": "FY2024 opening balance-sheet amounts",
+      "status": "missing",
+      "effect": "Do not calculate FY2024 returns on average capital from this pack.",
+      "is_synthetic": false
+    },
+    {
+      "gap_id": "independent-industry-sizing",
+      "topic": "Independent industry market-size and competitor-share evidence",
+      "status": "missing",
+      "effect": "Describe competition using Apple's disclosures and identify issuer-perspective limitations; do not invent market shares.",
+      "is_synthetic": false
+    }
+  ]
+}
