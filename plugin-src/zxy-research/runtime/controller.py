@@ -10,6 +10,7 @@ from typing import Any, Callable
 try:
     from .calculations import recalculate
     from .contracts import Candidate, FinalManifest, Finding, WorkerReport, WorkRequest
+    from .packaging import active_pointer_for, bind_release, build_package, load_release, verify_package as verify_release_files
     from .storage import RunStore, canonical_json, require_id, sha256_bytes, sha256_file
     from .validation import (
         ValidationError, candidate_from_dict, calculation_from_dict, final_manifest_from_dict,
@@ -19,6 +20,7 @@ try:
 except ImportError:
     from calculations import recalculate
     from contracts import Candidate, FinalManifest, Finding, WorkerReport, WorkRequest
+    from packaging import active_pointer_for, bind_release, build_package, load_release, verify_package as verify_release_files
     from storage import RunStore, canonical_json, require_id, sha256_bytes, sha256_file
     from validation import (
         ValidationError, candidate_from_dict, calculation_from_dict, final_manifest_from_dict,
@@ -109,7 +111,28 @@ class Controller:
         brief_bytes = Path(brief_path).read_bytes()
         config_bytes = Path(config_path).read_bytes()
         input_bytes = Path(input_path).read_bytes()
-        package_bytes = Path(package_path).read_bytes()
+        package_location = Path(package_path).resolve()
+        if package_location.is_dir():
+            package_root = package_location
+            package_release = build_package(package_root)
+        elif package_location.name == "kimi.plugin.json":
+            package_root = package_location.parent
+            package_release = build_package(package_root)
+        else:
+            package_root = package_location.parent
+            package_release = load_release(package_location)
+            verify_release_files(package_root, package_release)
+        if package_id != package_release["package_id"]:
+            raise ValidationError("Explicit package_id does not match the complete package content digest")
+        active_release_path = active_pointer_for(package_root)
+        if active_release_path:
+            try:
+                from .releases import ReleaseStore
+            except ImportError:
+                from releases import ReleaseStore
+            active = ReleaseStore(Path(active_release_path).parent).active()
+            if active["release"]["package_id"] != package_release["package_id"]:
+                raise ValidationError("New runs must use the current adopted release")
         config = require_dict(json.loads(config_bytes), "config")
         snapshot = require_dict(json.loads(input_bytes), "input snapshot")
         if config.get("schema_version") != "zxy.research-config/v1":
@@ -152,8 +175,12 @@ class Controller:
             "phase": "SOURCE_COLLECTION",
             "created_at": now,
             "updated_at": now,
-            "package_id": require_text(package_id, "package_id"),
-            "package_sha256": sha256_bytes(package_bytes),
+            "package_id": package_release["package_id"],
+            "package_sha256": package_release["content_digest"],
+            "package_release": package_release,
+            "package_root": str(package_root),
+            "active_release_path": active_release_path,
+            "migrations": [],
             "input_snapshot_id": require_text(snapshot.get("snapshot_id"), "snapshot_id"),
             "input_sha256": sha256_bytes(input_bytes),
             "config_id": require_text(config.get("case_id"), "config.case_id"),
@@ -177,6 +204,7 @@ class Controller:
             "reviews": [],
             "findings": {},
             "finding_tasks": {},
+            "finding_critic_roles": {},
             "resolutions": [],
             "repair_usage": {role: 0 for role in ANALYST_ROLES},
             "repair_queue": [],
@@ -188,8 +216,9 @@ class Controller:
             "outcome": None,
         }
         store = RunStore(project_root, run_id)
-        result = store.initialize(checkpoint, {"package_id": package_id, "input_snapshot_id": snapshot["snapshot_id"]})
-        return cls._response(result, "init")
+        result = store.initialize(checkpoint, {"package_id": package_release["package_id"], "input_snapshot_id": snapshot["snapshot_id"]})
+        bind_release(project_root, package_root, package_release)
+        return cls._response(result, "init", package_id=package_release["package_id"])
 
     @staticmethod
     def _response(checkpoint: dict[str, Any], operation: str, **extra: Any) -> dict[str, Any]:
@@ -207,8 +236,29 @@ class Controller:
     def _checkpoint(self) -> dict[str, Any]:
         return self.store.read_checkpoint()
 
-    def resume(self) -> dict[str, Any]:
+    def _verify_release(
+        self, checkpoint: dict[str, Any], available_package_root: str | Path | None = None,
+    ) -> None:
+        active_path = checkpoint.get("active_release_path")
+        if active_path:
+            try:
+                from .releases import ReleaseStore
+            except ImportError:
+                from releases import ReleaseStore
+            active = ReleaseStore(Path(active_path).parent).active()
+            if active["release"]["package_id"] != checkpoint["package_id"]:
+                raise ValidationError(
+                    f"Run is bound to {checkpoint['package_id']}, but active release is "
+                    f"{active['release']['package_id']}; explicit validated migration is required"
+                )
+        if available_package_root is not None:
+            verify_release_files(available_package_root, checkpoint["package_release"])
+        elif not active_path:
+            verify_release_files(checkpoint["package_root"], checkpoint["package_release"])
+
+    def resume(self, available_package_root: str | Path | None = None) -> dict[str, Any]:
         checkpoint = self._checkpoint()
+        self._verify_release(checkpoint, available_package_root)
         return self._response(
             checkpoint, "resume", next=self._next_action(checkpoint),
             outcome=checkpoint.get("outcome"), recovery="validated",
@@ -287,6 +337,9 @@ class Controller:
         checkpoint["status"] = "EXHAUSTED"
         checkpoint["outcome"] = {"status": "EXHAUSTED", "reason": reason}
 
+    def _touch(self, checkpoint: dict[str, Any]) -> None:
+        checkpoint["updated_at"] = _timestamp(self.clock())
+
     def _elapsed_guard(self, checkpoint: dict[str, Any]) -> bool:
         elapsed = self.clock() - _parse_time(checkpoint["created_at"])
         if elapsed.total_seconds() > checkpoint["budgets"]["total_elapsed_minutes"] * 60:
@@ -295,7 +348,9 @@ class Controller:
         return False
 
     def dispatch(self, expected_revision: int) -> dict[str, Any]:
+        self._verify_release(self._checkpoint())
         def transition(checkpoint: dict[str, Any]) -> dict[str, Any]:
+            self._touch(checkpoint)
             if checkpoint["status"] != "ACTIVE":
                 return {"request": None, "outcome": checkpoint.get("outcome")}
             if checkpoint["active_request_id"]:
@@ -351,7 +406,6 @@ class Controller:
             return {"request": asdict(request), "parent_agent_id": parent_agent_id, "outcome": None}
 
         checkpoint, result = self.store.mutate(expected_revision, "dispatch", {}, transition)
-        checkpoint["updated_at"] = _timestamp(self.clock())
         return self._response(checkpoint, "dispatch", **result)
 
     def _reject_delivery(self, reason: str, report_bytes: bytes, artifact_bytes: bytes | None) -> dict[str, Any]:
@@ -416,6 +470,42 @@ class Controller:
                 raise ValidationError("Finding review, candidate, or evidence identity mismatch")
         return findings
 
+    def _apply_finding_verifications(
+        self, checkpoint: dict[str, Any], artifact: dict[str, Any], request: WorkRequest,
+    ) -> None:
+        verifications = artifact.get("finding_verifications", [])
+        if not isinstance(verifications, list):
+            raise ValidationError("finding_verifications must be a list")
+        for item in verifications:
+            verification = require_dict(item, "finding verification")
+            if set(verification) != {"finding_id", "status", "resolution_artifact_id"}:
+                raise ValidationError("Finding verification fields must be finding_id, status, and resolution_artifact_id")
+            finding_id = require_text(verification["finding_id"], "finding_id")
+            if verification["status"] not in {"resolved", "open"}:
+                raise ValidationError("Finding verification status must be resolved or open")
+            finding = checkpoint["findings"].get(finding_id)
+            if finding is None or finding["review_round"] >= request.round:
+                raise ValidationError("Critic can only verify a finding from an earlier review round")
+            if checkpoint["finding_critic_roles"].get(finding_id) != request.role:
+                raise ValidationError("Finding must be verified by the same specialist Critic role")
+            resolution_id = finding.get("resolution_artifact_id")
+            if finding["status"] != "open" or resolution_id is None or verification["resolution_artifact_id"] != resolution_id:
+                raise ValidationError("Finding verification does not match the pending repair artifact")
+            resolution = next(
+                (item for item in reversed(checkpoint["resolutions"]) if item["finding_id"] == finding_id),
+                None,
+            )
+            if resolution is None or resolution["resolution_artifact_id"] != resolution_id:
+                raise ValidationError("Finding verification lacks a committed resolution record")
+            verification_artifact_id = f"{request.attempt_id}-artifact"
+            resolution["verification_artifact_id"] = verification_artifact_id
+            resolution["verification_review_round"] = request.round
+            if verification["status"] == "resolved":
+                finding["status"] = "resolved"
+                resolution["verification_status"] = "verified"
+            else:
+                resolution["verification_status"] = "rejected"
+
     @staticmethod
     def _validate_calculation_critic(artifact: dict[str, Any], checkpoint: dict[str, Any], findings: list[Finding]) -> None:
         request = artifact.get("recalculation_request")
@@ -462,13 +552,12 @@ class Controller:
                 raise ValidationError("Financial analysis requires at least three source-bound calculations")
             if request_record["kind"] == "critic" and request.role == "calculation-critic":
                 self._validate_calculation_critic(artifact, checkpoint, findings)
-            reference = self.store.write_immutable(request.output_path, artifact_bytes)
-            if reference["sha256"] != report.artifact_sha256:
-                raise ValidationError("Stored worker artifact hash mismatch")
+            reference = {"path": request.output_path, "sha256": report.artifact_sha256}
         except (ValidationError, json.JSONDecodeError, KeyError, OSError) as exc:
             return self._reject_delivery(str(exc), report_bytes, artifact_bytes)
 
         def transition(checkpoint: dict[str, Any]) -> dict[str, Any]:
+            self._touch(checkpoint)
             record = self._validate_submission(checkpoint, report, artifact, expected_revision)
             request = work_request_from_dict(record["request"])
             artifact_id = f"{request.attempt_id}-artifact"
@@ -504,10 +593,12 @@ class Controller:
                     if finding.finding_id in checkpoint["findings"]:
                         raise ValidationError(f"Duplicate finding identity: {finding.finding_id}")
                     checkpoint["findings"][finding.finding_id] = asdict(finding)
+                    checkpoint["finding_critic_roles"][finding.finding_id] = request.role
                     target = finding_tasks.get(finding.finding_id, REPAIR_ROLE_FOR_CRITIC[request.role])
                     if target not in ANALYST_ROLES:
                         raise ValidationError("Repair target must be an analyst role")
                     checkpoint["finding_tasks"][finding.finding_id] = target
+                self._apply_finding_verifications(checkpoint, artifact, request)
             else:
                 checkpoint["committed_tasks"][request.role] = {
                     "artifact_id": artifact_id, "artifact_sha256": reference["sha256"],
@@ -517,11 +608,11 @@ class Controller:
                 if record["kind"] == "repair":
                     for finding_id, finding in checkpoint["findings"].items():
                         if finding_id in checkpoint["repair_queue_findings"].get(request.role, []) and finding["status"] == "open":
-                            finding["status"] = "resolved"
                             finding["resolution_artifact_id"] = artifact_id
                             checkpoint["resolutions"].append({
                                 "finding_id": finding_id, "resolution_artifact_id": artifact_id,
                                 "task_id": request.role, "review_round": finding["review_round"],
+                                "verification_status": "pending",
                             })
                     checkpoint["repair_queue"] = [item for item in checkpoint["repair_queue"] if item != request.role]
                     checkpoint["clean_review_streak"] = 0
@@ -531,16 +622,26 @@ class Controller:
                     checkpoint["phase"] = "ANALYSIS"
                 elif request.role == "valuation-analyst":
                     checkpoint["phase"] = "INTEGRATION"
-            elapsed_task = _parse_time(report.completed_at) - _parse_time(report.started_at)
+            elapsed_task = self.clock() - _parse_time(record["dispatched_at"])
             if elapsed_task.total_seconds() > checkpoint["budgets"]["task_wait_minutes"] * 60:
                 self._exhausted(checkpoint, f"Task wait budget exhausted at collection boundary: {request.task_id}")
             else:
                 self._elapsed_guard(checkpoint)
             return {"artifact_id": artifact_id, "artifact_sha256": reference["sha256"], "finding_count": len(findings)}
 
-        checkpoint, result = self.store.mutate(expected_revision, "submit", {"request_id": report.request_id, "attempt_id": report.attempt_id}, transition)
-        checkpoint["updated_at"] = _timestamp(self.clock())
-        return self._response(checkpoint, "submit", delivery_status="committed", **result)
+        try:
+            checkpoint, result = self.store.mutate(
+                expected_revision,
+                "submit",
+                {"request_id": report.request_id, "attempt_id": report.attempt_id},
+                transition,
+                artifacts=[(request.output_path, artifact_bytes)],
+            )
+        except ValidationError as exc:
+            return self._reject_delivery(str(exc), report_bytes, artifact_bytes)
+        return self._response(
+            checkpoint, "submit", delivery_status="committed", outcome=checkpoint.get("outcome"), **result,
+        )
 
     def integrate(self, expected_revision: int, candidate_path: str | Path, report_path: str | Path) -> dict[str, Any]:
         candidate_bytes = Path(candidate_path).read_bytes()
@@ -580,11 +681,18 @@ class Controller:
         validate(checkpoint)
         if self.clock() - _parse_time(checkpoint["created_at"]) > dt.timedelta(minutes=checkpoint["budgets"]["total_elapsed_minutes"]):
             def exhaust(checkpoint: dict[str, Any]) -> None:
+                self._touch(checkpoint)
                 self._elapsed_guard(checkpoint)
             checkpoint, _ = self.store.mutate(expected_revision, "budget-exhausted", {}, exhaust)
             return self._response(checkpoint, "integrate", outcome=checkpoint["outcome"])
-        candidate_reference = self.store.write_immutable(f"integrated/{candidate.candidate_id}/candidate.json", candidate_bytes)
-        report_reference = self.store.write_immutable(f"integrated/{candidate.candidate_id}/report.md", report_bytes)
+        candidate_reference = {
+            "path": f"integrated/{candidate.candidate_id}/candidate.json",
+            "sha256": sha256_bytes(candidate_bytes),
+        }
+        report_reference = {
+            "path": f"integrated/{candidate.candidate_id}/report.md",
+            "sha256": sha256_bytes(report_bytes),
+        }
         evidence = {
             "evidence_snapshot_id": candidate.evidence_snapshot_id,
             "candidate_sha256": candidate.candidate_sha256,
@@ -592,9 +700,13 @@ class Controller:
             "calculation_ids": candidate.calculation_ids,
         }
         evidence_bytes = canonical_json(evidence)
-        evidence_reference = self.store.write_immutable(f"integrated/{candidate.candidate_id}/evidence.json", evidence_bytes)
+        evidence_reference = {
+            "path": f"integrated/{candidate.candidate_id}/evidence.json",
+            "sha256": sha256_bytes(evidence_bytes),
+        }
 
         def transition(checkpoint: dict[str, Any]) -> dict[str, Any]:
+            self._touch(checkpoint)
             validate(checkpoint)
             if self._elapsed_guard(checkpoint):
                 return {"candidate_id": candidate.candidate_id, "outcome": checkpoint["outcome"]}
@@ -625,12 +737,22 @@ class Controller:
             checkpoint["last_clean_pair"] = None
             return {"candidate_id": candidate.candidate_id, "candidate_sha256": candidate.candidate_sha256, "evidence_snapshot_id": candidate.evidence_snapshot_id}
 
-        checkpoint, result = self.store.mutate(expected_revision, "integrate", {"candidate_id": candidate.candidate_id}, transition)
-        checkpoint["updated_at"] = _timestamp(self.clock())
+        checkpoint, result = self.store.mutate(
+            expected_revision,
+            "integrate",
+            {"candidate_id": candidate.candidate_id},
+            transition,
+            artifacts=[
+                (candidate_reference["path"], candidate_bytes),
+                (report_reference["path"], report_bytes),
+                (evidence_reference["path"], evidence_bytes),
+            ],
+        )
         return self._response(checkpoint, "integrate", **result)
 
     def complete_review(self, expected_revision: int) -> dict[str, Any]:
         def transition(checkpoint: dict[str, Any]) -> dict[str, Any]:
+            self._touch(checkpoint)
             if checkpoint["status"] != "ACTIVE" or checkpoint["phase"] != "REVIEW" or checkpoint["active_request_id"]:
                 raise ValidationError("Review completion is not eligible in the current state")
             if self._elapsed_guard(checkpoint):
@@ -646,7 +768,10 @@ class Controller:
             undispositioned = [finding["finding_id"] for finding in findings if finding["severity"] == "minor" and finding["status"] == "open"]
             if undispositioned:
                 raise ValidationError("Minor findings require a recorded resolution or accepted_minor disposition")
-            blockers = [finding for finding in findings if finding["severity"] in {"critical", "major"} and finding["status"] == "open"]
+            blockers = [
+                finding for finding in checkpoint["findings"].values()
+                if finding["severity"] in {"critical", "major"} and finding["status"] == "open"
+            ]
             clean = not blockers
             review_record = {
                 "round": round_number, "candidate_sha256": candidate["candidate_sha256"],
@@ -660,11 +785,10 @@ class Controller:
             if blockers:
                 checkpoint["clean_review_streak"] = 0
                 checkpoint["last_clean_pair"] = None
-                queue = []
-                for finding in blockers:
-                    target = checkpoint["finding_tasks"][finding["finding_id"]]
-                    if target not in queue:
-                        queue.append(target)
+                queue = [
+                    role for role in ANALYST_ROLES
+                    if any(checkpoint["finding_tasks"][finding["finding_id"]] == role for finding in blockers)
+                ]
                 checkpoint["repair_queue"] = queue
                 checkpoint["repair_queue_findings"] = {
                     target: [finding["finding_id"] for finding in blockers if checkpoint["finding_tasks"][finding["finding_id"]] == target]
@@ -694,25 +818,90 @@ class Controller:
             return {"review_status": "clean", "clean_review_streak": checkpoint["clean_review_streak"]}
 
         checkpoint, result = self.store.mutate(expected_revision, "complete-review", {}, transition)
-        checkpoint["updated_at"] = _timestamp(self.clock())
         return self._response(checkpoint, "complete-review", **result)
+
+    def migrate(
+        self,
+        expected_revision: int,
+        package_root: str | Path,
+        migration_path: str | Path,
+    ) -> dict[str, Any]:
+        root = Path(package_root).resolve()
+        release = build_package(root)
+        migration_bytes = Path(migration_path).read_bytes()
+        migration = require_dict(json.loads(migration_bytes), "release migration")
+        expected_fields = {
+            "schema_version", "run_id", "from_package_id", "to_package_id",
+            "input_sha256", "config_sha256", "status", "checks", "approved_by",
+        }
+        if set(migration) != expected_fields or migration.get("schema_version") != "zxy.release-migration/v1":
+            raise ValidationError("Invalid release migration schema or fields")
+        if migration["status"] != "validated":
+            raise ValidationError("Release migration must be explicitly validated")
+        require_text(migration["approved_by"], "migration approved_by")
+        checks = migration["checks"]
+        if not isinstance(checks, list) or not checks:
+            raise ValidationError("Release migration requires executed validation checks")
+        for check in checks:
+            check = require_dict(check, "migration check")
+            require_text(check.get("check_id"), "migration check_id")
+            if check.get("status") != "passed":
+                raise ValidationError("All release migration checks must pass")
+        checkpoint = self._checkpoint()
+        for actual, expected, name in (
+            (migration["run_id"], checkpoint["run_id"], "run_id"),
+            (migration["from_package_id"], checkpoint["package_id"], "from_package_id"),
+            (migration["to_package_id"], release["package_id"], "to_package_id"),
+            (migration["input_sha256"], checkpoint["input_sha256"], "input_sha256"),
+            (migration["config_sha256"], checkpoint["config_sha256"], "config_sha256"),
+        ):
+            if actual != expected:
+                raise ValidationError(f"Release migration {name} mismatch")
+
+        def transition(candidate: dict[str, Any]) -> None:
+            self._touch(candidate)
+            if candidate["status"] not in {"ACTIVE", "PAUSED"}:
+                raise ValidationError("Terminal runs cannot migrate releases")
+            if candidate["package_id"] != migration["from_package_id"]:
+                raise ValidationError("Release migration source no longer matches the bound package")
+            candidate["package_id"] = release["package_id"]
+            candidate["package_sha256"] = release["content_digest"]
+            candidate["package_release"] = release
+            candidate["package_root"] = str(root)
+            candidate["active_release_path"] = active_pointer_for(root)
+            candidate["migrations"].append({
+                **migration,
+                "migration_sha256": sha256_bytes(migration_bytes),
+                "migrated_at": _timestamp(self.clock()),
+            })
+
+        checkpoint, _ = self.store.mutate(
+            expected_revision, "release-migration", {"to_package_id": release["package_id"]}, transition,
+        )
+        bind_release(self.store.project_root, root, release)
+        return self._response(checkpoint, "migrate", package_id=checkpoint["package_id"])
 
     def pause(self, expected_revision: int) -> dict[str, Any]:
         current = self._checkpoint()
         if current["status"] != "ACTIVE":
             return self._response(current, "pause", outcome=current.get("outcome"))
         def transition(checkpoint: dict[str, Any]) -> None:
-            if checkpoint["status"] == "ACTIVE":
+            self._touch(checkpoint)
+            if not self._elapsed_guard(checkpoint) and checkpoint["status"] == "ACTIVE":
                 checkpoint["status"] = "PAUSED"
         checkpoint, _ = self.store.mutate(expected_revision, "pause", {}, transition)
         return self._response(checkpoint, "pause", active_request_id=checkpoint["active_request_id"])
 
-    def resume_paused(self, expected_revision: int) -> dict[str, Any]:
+    def resume_paused(
+        self, expected_revision: int, available_package_root: str | Path | None = None,
+    ) -> dict[str, Any]:
         current = self._checkpoint()
+        self._verify_release(current, available_package_root)
         if current["status"] != "PAUSED":
             return self._response(current, "resume", outcome=current.get("outcome"), next=self._next_action(current))
         def transition(checkpoint: dict[str, Any]) -> None:
-            if checkpoint["status"] == "PAUSED":
+            self._touch(checkpoint)
+            if not self._elapsed_guard(checkpoint) and checkpoint["status"] == "PAUSED":
                 checkpoint["status"] = "ACTIVE"
         checkpoint, _ = self.store.mutate(expected_revision, "resume", {}, transition)
         return self._response(checkpoint, "resume", next=self._next_action(checkpoint))
@@ -722,6 +911,7 @@ class Controller:
         if current["status"] in {"CANCELLED", "EXHAUSTED", "COMPLETED"}:
             return self._response(current, "cancel", outcome=current.get("outcome"))
         def transition(checkpoint: dict[str, Any]) -> None:
+            self._touch(checkpoint)
             checkpoint["status"] = "CANCELLED"
             checkpoint["outcome"] = {"status": "CANCELLED", "reason": "Cancelled by explicit Controller operation"}
         checkpoint, _ = self.store.mutate(expected_revision, "cancel", {}, transition)
@@ -803,6 +993,12 @@ class Controller:
         if checkpoint["status"] == "COMPLETED":
             return self._response(checkpoint, "approve", outcome=checkpoint.get("outcome"), approval=checkpoint["human_approval"])
         self._validate_final_manifest(checkpoint, manifest, for_approval=True)
+        if self.clock() - _parse_time(checkpoint["created_at"]) > dt.timedelta(minutes=checkpoint["budgets"]["total_elapsed_minutes"]):
+            def exhaust(checkpoint: dict[str, Any]) -> None:
+                self._touch(checkpoint)
+                self._elapsed_guard(checkpoint)
+            checkpoint, _ = self.store.mutate(expected_revision, "budget-exhausted", {}, exhaust)
+            return self._response(checkpoint, "approve", outcome=checkpoint["outcome"], approval=None, final_manifest=None)
         approved_at = _timestamp(self.clock())
         approved_payload = asdict(manifest)
         approved_payload["human_approval_identity"] = identity
@@ -814,10 +1010,13 @@ class Controller:
         if not any(check.get("check_id") == "human-approval" for check in approved_payload["executed_checks"]):
             approved_payload["executed_checks"].append({"check_id": "human-approval", "status": "passed", "approved_at": approved_at})
         approved_bytes = canonical_json(approved_payload)
-        reference = self.store.write_immutable("final/manifest.json", approved_bytes)
+        reference = {"path": "final/manifest.json", "sha256": sha256_bytes(approved_bytes)}
 
         def transition(checkpoint: dict[str, Any]) -> None:
+            self._touch(checkpoint)
             self._validate_final_manifest(checkpoint, manifest, for_approval=True)
+            if self._elapsed_guard(checkpoint):
+                return
             checkpoint["artifact_index"]["approved-final-manifest"] = {**reference, "kind": "final-manifest"}
             checkpoint["final_manifest"] = reference
             checkpoint["human_approval"] = {"identity": identity, "approved_at": approved_at}
@@ -828,6 +1027,14 @@ class Controller:
                 "financial_conclusion": manifest.financial_conclusion,
             }
 
-        checkpoint, _ = self.store.mutate(expected_revision, "approve", {"identity": identity, "approved_at": approved_at}, transition)
-        checkpoint["updated_at"] = _timestamp(self.clock())
-        return self._response(checkpoint, "approve", outcome=checkpoint["outcome"], approval=checkpoint["human_approval"], final_manifest=reference)
+        checkpoint, _ = self.store.mutate(
+            expected_revision,
+            "approve",
+            {"identity": identity, "approved_at": approved_at},
+            transition,
+            artifacts=[(reference["path"], approved_bytes)],
+        )
+        return self._response(
+            checkpoint, "approve", outcome=checkpoint["outcome"], approval=checkpoint["human_approval"],
+            final_manifest=checkpoint["final_manifest"],
+        )

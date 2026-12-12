@@ -11,10 +11,16 @@ import sys
 try:
     from .calculations import calculate as calculate_record
     from .calculations import recalculate as recalculate_record
+    from .controller import Controller
+    from .dependencies import UpdateManager
+    from .releases import ReleaseStore
     from .validation import ValidationError, require_dict
 except ImportError:
     from calculations import calculate as calculate_record
     from calculations import recalculate as recalculate_record
+    from controller import Controller
+    from dependencies import UpdateManager
+    from releases import ReleaseStore
     from validation import ValidationError, require_dict
 
 
@@ -106,6 +112,69 @@ def recalculate_command(args: argparse.Namespace) -> dict:
     return result
 
 
+def controller_command(args: argparse.Namespace) -> dict:
+    if args.operation == "init":
+        return Controller.init(
+            args.project_root, args.run_id, args.brief, args.config, args.input,
+            args.package, args.package_id,
+        )
+    controller = Controller(args.project_root, args.run_id)
+    if args.operation == "resume":
+        if args.expected_revision is None:
+            return controller.resume(args.package_root)
+        return controller.resume_paused(args.expected_revision, args.package_root)
+    if args.operation == "status":
+        return controller.status()
+    if args.operation == "next":
+        return controller.next()
+    if args.operation == "dispatch":
+        return controller.dispatch(args.expected_revision)
+    if args.operation == "submit":
+        return controller.submit(args.expected_revision, args.report)
+    if args.operation == "integrate":
+        return controller.integrate(args.expected_revision, args.candidate, args.report)
+    if args.operation == "complete-review":
+        return controller.complete_review(args.expected_revision)
+    if args.operation == "migrate":
+        return controller.migrate(args.expected_revision, args.package_root, args.migration)
+    if args.operation == "pause":
+        return controller.pause(args.expected_revision)
+    if args.operation == "cancel":
+        return controller.cancel(args.expected_revision)
+    if args.operation == "approve":
+        return controller.approve(args.expected_revision, args.manifest, args.identity)
+    if args.operation == "verify-package":
+        return controller.verify_package(args.manifest)
+    raise ValidationError(f"Unsupported Controller operation: {args.operation}")
+
+
+def update_command(args: argparse.Namespace) -> dict:
+    manager = UpdateManager(args.project_root)
+    if args.operation == "activate-update":
+        return manager.activate(args.update_case_id, args.updated_run_id, args.expected_revision)
+    checkpoint = None
+    if args.previous_outputs is None:
+        if not args.original_run_id:
+            raise ValidationError("update requires --previous-outputs or --original-run-id")
+        checkpoint = Controller(args.project_root, args.original_run_id).store.read_checkpoint()
+    return manager.create_or_resume(
+        args.trigger,
+        previous_outputs_path=args.previous_outputs,
+        original_snapshot_path=args.original_snapshot,
+        original_run_id=args.original_run_id,
+        checkpoint=checkpoint,
+    )
+
+
+def release_command(args: argparse.Namespace) -> dict:
+    store = ReleaseStore(args.release_root)
+    if args.operation == "adopt-release":
+        result = store.adopt(args.package_root)
+    else:
+        result = store.active()
+    return {"operation": args.operation, "status": "verified", "evidence_label": "deterministic", **result}
+
+
 def host_probe(args: argparse.Namespace) -> dict:
     runtime_path = Path(__file__).resolve()
     plugin_root = runtime_path.parent.parent
@@ -159,6 +228,66 @@ def parser() -> argparse.ArgumentParser:
     recalculate_parser = subparsers.add_parser("recalculate")
     recalculate_parser.add_argument("--request", required=True)
     recalculate_parser.set_defaults(handler=recalculate_command)
+
+    def add_controller_parser(name: str) -> argparse.ArgumentParser:
+        command = subparsers.add_parser(name)
+        command.add_argument("--project-root", default=".")
+        command.add_argument("--run-id", required=True)
+        command.set_defaults(handler=controller_command)
+        return command
+
+    initialize = add_controller_parser("init")
+    initialize.add_argument("--brief", required=True)
+    initialize.add_argument("--config", required=True)
+    initialize.add_argument("--input", required=True)
+    initialize.add_argument("--package", required=True)
+    initialize.add_argument("--package-id", required=True)
+    resume_parser = add_controller_parser("resume")
+    resume_parser.add_argument("--expected-revision", type=int)
+    resume_parser.add_argument("--package-root")
+    add_controller_parser("status")
+    add_controller_parser("next")
+    for name in ("dispatch", "pause", "cancel", "complete-review"):
+        command = add_controller_parser(name)
+        command.add_argument("--expected-revision", type=int, required=True)
+    submit_parser = add_controller_parser("submit")
+    submit_parser.add_argument("--expected-revision", type=int, required=True)
+    submit_parser.add_argument("--report", required=True)
+    integrate_parser = add_controller_parser("integrate")
+    integrate_parser.add_argument("--expected-revision", type=int, required=True)
+    integrate_parser.add_argument("--candidate", required=True)
+    integrate_parser.add_argument("--report", required=True)
+    approve_parser = add_controller_parser("approve")
+    approve_parser.add_argument("--expected-revision", type=int, required=True)
+    approve_parser.add_argument("--manifest", required=True)
+    approve_parser.add_argument("--identity", required=True)
+    verify_parser = add_controller_parser("verify-package")
+    verify_parser.add_argument("--manifest", required=True)
+    migrate_parser = add_controller_parser("migrate")
+    migrate_parser.add_argument("--expected-revision", type=int, required=True)
+    migrate_parser.add_argument("--package-root", required=True)
+    migrate_parser.add_argument("--migration", required=True)
+
+    update_parser = subparsers.add_parser("update")
+    update_parser.add_argument("--project-root", default=".")
+    update_parser.add_argument("--trigger", required=True)
+    update_parser.add_argument("--previous-outputs")
+    update_parser.add_argument("--original-snapshot")
+    update_parser.add_argument("--original-run-id")
+    update_parser.set_defaults(handler=update_command)
+    activate_update = subparsers.add_parser("activate-update")
+    activate_update.add_argument("--project-root", default=".")
+    activate_update.add_argument("--update-case-id", required=True)
+    activate_update.add_argument("--updated-run-id", required=True)
+    activate_update.add_argument("--expected-revision", type=int, required=True)
+    activate_update.set_defaults(handler=update_command)
+    for name in ("adopt-release", "active-release"):
+        release_parser = subparsers.add_parser(name)
+        release_parser.add_argument("--release-root", required=True)
+        if name == "adopt-release":
+            release_parser.add_argument("--package-root", required=True)
+        release_parser.set_defaults(handler=release_command)
+
     probe = subparsers.add_parser("host-probe")
     probe.add_argument("--skill-dir", required=True)
     probe.add_argument("--output", required=True)

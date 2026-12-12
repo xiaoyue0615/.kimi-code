@@ -133,13 +133,13 @@ class RunStore:
             initial = deepcopy(require_dict(checkpoint, "checkpoint"))
             if initial.get("revision") != 0:
                 raise ValidationError("Initial checkpoint revision must be zero")
-            self._replace_checkpoint(initial)
             self._append_event({
                 "revision": 0,
                 "type": "initialized",
                 "payload": event or {},
                 "checkpoint_sha256": self._checkpoint_hash(initial),
             })
+            self._replace_checkpoint(initial)
             self._fsync_directory(self.root)
             return deepcopy(initial)
 
@@ -167,6 +167,7 @@ class RunStore:
         event_type: str,
         payload: dict[str, Any],
         transition: Callable[[dict[str, Any]], Any],
+        artifacts: list[tuple[str, bytes]] | None = None,
     ) -> tuple[dict[str, Any], Any]:
         if not isinstance(expected_revision, int) or isinstance(expected_revision, bool) or expected_revision < 0:
             raise ValidationError("expected_revision must be a nonnegative integer")
@@ -175,6 +176,8 @@ class RunStore:
             current = self._read_checkpoint_unlocked()
             if current["revision"] != expected_revision:
                 raise ValidationError(f"Stale expected_revision {expected_revision}; current revision is {current['revision']}")
+            for relative, content in artifacts or []:
+                self._write_immutable_unlocked(relative, content)
             candidate = deepcopy(current)
             result = transition(candidate)
             candidate["revision"] = current["revision"] + 1
@@ -189,28 +192,31 @@ class RunStore:
             self._replace_checkpoint(candidate)
             return deepcopy(candidate), result
 
-    def write_immutable(self, relative: str, content: bytes) -> dict[str, str]:
+    def _write_immutable_unlocked(self, relative: str, content: bytes) -> dict[str, str]:
         path = self._path(relative)
         if not relative.startswith(("attempts/", "integrated/", "final/")):
             raise ValidationError("Immutable artifacts must be under attempts, integrated, or final")
+        path.parent.mkdir(parents=True, exist_ok=True)
+        if path.exists():
+            if not path.is_file() or sha256_file(path) != sha256_bytes(content):
+                raise ValidationError(f"Immutable artifact already differs: {relative}")
+        else:
+            temporary = path.with_name(path.name + f".{uuid.uuid4().hex}.tmp")
+            try:
+                with temporary.open("xb") as handle:
+                    handle.write(content)
+                    handle.flush()
+                    os.fsync(handle.fileno())
+                os.replace(temporary, path)
+                self._fsync_directory(path.parent)
+            finally:
+                if temporary.exists():
+                    temporary.unlink()
+        return {"path": PurePath(relative).as_posix(), "sha256": sha256_bytes(content)}
+
+    def write_immutable(self, relative: str, content: bytes) -> dict[str, str]:
         with self.locked():
-            path.parent.mkdir(parents=True, exist_ok=True)
-            if path.exists():
-                if not path.is_file() or sha256_file(path) != sha256_bytes(content):
-                    raise ValidationError(f"Immutable artifact already differs: {relative}")
-            else:
-                temporary = path.with_name(path.name + f".{uuid.uuid4().hex}.tmp")
-                try:
-                    with temporary.open("xb") as handle:
-                        handle.write(content)
-                        handle.flush()
-                        os.fsync(handle.fileno())
-                    os.replace(temporary, path)
-                    self._fsync_directory(path.parent)
-                finally:
-                    if temporary.exists():
-                        temporary.unlink()
-            return {"path": PurePath(relative).as_posix(), "sha256": sha256_bytes(content)}
+            return self._write_immutable_unlocked(relative, content)
 
     def read_artifact(self, reference: dict[str, Any]) -> bytes:
         require_dict(reference, "artifact reference")
@@ -303,8 +309,8 @@ class RunStore:
                     os.fsync(handle.fileno())
                 os.replace(temporary, self.events_path)
                 actions.append("truncated_unreferenced_trace_tail")
-        elif checkpoint["revision"] != 0:
-            raise ValidationError("Trace is missing for a nonzero checkpoint revision")
+        else:
+            raise ValidationError("Authoritative checkpoint trace is missing")
 
         protected = {"checkpoint.json", "events.jsonl", ".lock"}
         for directory in ("attempts", "integrated", "final"):
