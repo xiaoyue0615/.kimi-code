@@ -75,8 +75,19 @@ class PluginWorkflowContractTests(unittest.TestCase):
         self.assertIn("Never resume a Critic lead", start)
         self.assertNotIn("host-capability probe", start)
         evo = (skill_root / "evo/SKILL.md").read_text(encoding="utf-8")
-        self.assertIn("does not implement evaluation, adoption, retention, rollback, or model improvement", evo)
         self.assertIn("development workspace", evo)
+        self.assertIn('"${KIMI_SKILL_DIR}/../../runtime/cli.py"', evo)
+        for operation in (
+            "evo-capture", "evo-diagnose", "evo-candidate", "evo-evaluate",
+            "evo-review", "evo-decide", "evo-rollback",
+        ):
+            self.assertIn(operation, evo)
+        self.assertIn("passing **final** evaluation", evo)
+        self.assertIn("Reserved cases cannot be used for diagnosis or tuning", evo)
+        self.assertIn("fresh `evo-reviewer`", evo)
+        self.assertIn("model_improvement_status` as `pending", evo)
+        self.assertIn("Live-model cases require `live` evidence", evo)
+        self.assertNotIn("does not implement evaluation", evo)
 
     def test_agent_inventory_allowlists_and_read_only_evo_reviewer(self):
         agent_root = PLUGIN_ROOT / "agents"

@@ -65,9 +65,13 @@ Checkpoints are authoritative, worker artifacts are immutable, and stale or inva
 
 Evidence is labeled `live`, `deterministic`, `recorded-reference`, or `pending`/`blocked` according to what was actually exercised. Native parent/child identities must come from the host. If live identity correlation is unavailable, verified live delivery remains blocked; deterministic fixture IDs are not substitutes.
 
-## Evo boundary
+## Evo workflow
 
-Step 6 provides the `/zxy:evo` command contract and read-only `evo-reviewer` profile only. Evaluation, adoption, retention, and rollback require the later Evo runtime. The command requires an explicit evidence manifest and the development workspace; it never infers a research project or adopts a candidate.
+`/zxy:evo` captures an explicit evidence manifest, records one reusable weakness diagnosis, stores a bounded and versioned candidate, and records externally executed baseline/candidate attempts under matched conditions. Development and regression cases are required; reserved cases run once at the final gate and cannot be reused for repeated tuning. A fresh read-only `evo-reviewer` reviews the exact candidate diff and evaluation hashes.
+
+Only an explicit user decision can adopt or retain. Adoption requires a passing final evaluation, an approved independent review, the unchanged active baseline, and the exact tested/reviewed candidate hash. Retention records a reason without moving the active pointer. Adoption creates an immutable release and rollback record; explicit rollback restores the verified prior release snapshot without rebinding old runs.
+
+Evo state is stored under `zxy-evolution/candidates/`, `evidence/`, `evaluations/`, `decisions/`, and `rollback/`, alongside the immutable release store. The runtime records evaluation evidence but does not execute models. Deterministic adoption tests are not model-improvement evidence. Actual model comparisons, live independent review, real candidate adoption/rollback, and managed-host installation/reload after an adoption remain pending until separately exercised.
 
 ## Deterministic checks
 

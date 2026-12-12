@@ -13,6 +13,7 @@ try:
     from .calculations import recalculate as recalculate_record
     from .controller import Controller
     from .dependencies import UpdateManager
+    from .evo import EvoManager
     from .releases import ReleaseStore
     from .validation import ValidationError, require_dict
 except ImportError:
@@ -20,6 +21,7 @@ except ImportError:
     from calculations import recalculate as recalculate_record
     from controller import Controller
     from dependencies import UpdateManager
+    from evo import EvoManager
     from releases import ReleaseStore
     from validation import ValidationError, require_dict
 
@@ -175,6 +177,32 @@ def release_command(args: argparse.Namespace) -> dict:
     return {"operation": args.operation, "status": "verified", "evidence_label": "deterministic", **result}
 
 
+def evo_command(args: argparse.Namespace) -> dict:
+    manager = EvoManager(args.workspace_root, release_root=args.release_root)
+    if args.operation == "evo-capture":
+        result = manager.capture(args.evidence, args.observation)
+    elif args.operation == "evo-diagnose":
+        result = manager.diagnose(args.signal, args.diagnosis, args.evaluation_cases)
+    elif args.operation == "evo-candidate":
+        result = manager.create_candidate(
+            args.signal, args.diagnosis, args.baseline_package, args.candidate_package, args.changes,
+        )
+    elif args.operation == "evo-evaluate":
+        result = manager.evaluate(args.candidate, args.evaluation, args.evaluation_cases)
+    elif args.operation == "evo-review":
+        result = manager.record_review(args.evaluation, args.review)
+    elif args.operation == "evo-decide":
+        result = manager.decide(
+            args.evaluation, args.review, args.candidate_package, args.decision,
+            args.reason, args.expected_active_package,
+        )
+    elif args.operation == "evo-rollback":
+        result = manager.rollback(args.rollback, args.reason, args.expected_active_package)
+    else:
+        raise ValidationError(f"Unsupported Evo operation: {args.operation}")
+    return {"operation": args.operation, "record_status": "recorded", **result}
+
+
 def host_probe(args: argparse.Namespace) -> dict:
     runtime_path = Path(__file__).resolve()
     plugin_root = runtime_path.parent.parent
@@ -287,6 +315,45 @@ def parser() -> argparse.ArgumentParser:
         if name == "adopt-release":
             release_parser.add_argument("--package-root", required=True)
         release_parser.set_defaults(handler=release_command)
+
+    def add_evo_parser(name: str) -> argparse.ArgumentParser:
+        command = subparsers.add_parser(name)
+        command.add_argument("--workspace-root", required=True)
+        command.add_argument("--release-root")
+        command.set_defaults(handler=evo_command)
+        return command
+
+    capture = add_evo_parser("evo-capture")
+    capture.add_argument("--evidence", required=True)
+    capture.add_argument("--observation")
+    diagnose = add_evo_parser("evo-diagnose")
+    diagnose.add_argument("--signal", required=True)
+    diagnose.add_argument("--diagnosis", required=True)
+    diagnose.add_argument("--evaluation-cases")
+    candidate = add_evo_parser("evo-candidate")
+    candidate.add_argument("--signal", required=True)
+    candidate.add_argument("--diagnosis", required=True)
+    candidate.add_argument("--baseline-package", required=True)
+    candidate.add_argument("--candidate-package", required=True)
+    candidate.add_argument("--changes", required=True)
+    evaluate = add_evo_parser("evo-evaluate")
+    evaluate.add_argument("--candidate", required=True)
+    evaluate.add_argument("--evaluation", required=True)
+    evaluate.add_argument("--evaluation-cases")
+    review = add_evo_parser("evo-review")
+    review.add_argument("--evaluation", required=True)
+    review.add_argument("--review", required=True)
+    decide = add_evo_parser("evo-decide")
+    decide.add_argument("--evaluation", required=True)
+    decide.add_argument("--review", required=True)
+    decide.add_argument("--candidate-package", required=True)
+    decide.add_argument("--decision", choices=("adopt", "retain"), required=True)
+    decide.add_argument("--reason", required=True)
+    decide.add_argument("--expected-active-package", required=True)
+    rollback = add_evo_parser("evo-rollback")
+    rollback.add_argument("--rollback", required=True)
+    rollback.add_argument("--reason", required=True)
+    rollback.add_argument("--expected-active-package", required=True)
 
     probe = subparsers.add_parser("host-probe")
     probe.add_argument("--skill-dir", required=True)
