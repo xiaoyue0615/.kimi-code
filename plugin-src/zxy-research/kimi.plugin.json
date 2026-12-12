@@ -1,7 +1,7 @@
 {
   "name": "zxy",
   "version": "0.1.0",
-  "description": "ZXY Research host-capability probe",
+  "description": "Durable, evidence-linked single-company research workflow",
   "interface": {
     "displayName": "ZXY Research",
     "shortDescription": "Evidence-linked single-company research workflow"

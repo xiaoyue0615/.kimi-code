@@ -10,6 +10,7 @@ from typing import Any, Callable
 try:
     from .calculations import recalculate
     from .contracts import Candidate, FinalManifest, Finding, WorkerReport, WorkRequest
+    from .inputs import load_input_snapshot
     from .packaging import active_pointer_for, bind_release, build_package, load_release, verify_package as verify_release_files
     from .storage import RunStore, canonical_json, require_id, sha256_bytes, sha256_file
     from .validation import (
@@ -20,6 +21,7 @@ try:
 except ImportError:
     from calculations import recalculate
     from contracts import Candidate, FinalManifest, Finding, WorkerReport, WorkRequest
+    from inputs import load_input_snapshot
     from packaging import active_pointer_for, bind_release, build_package, load_release, verify_package as verify_release_files
     from storage import RunStore, canonical_json, require_id, sha256_bytes, sha256_file
     from validation import (
@@ -110,7 +112,7 @@ class Controller:
     ) -> dict[str, Any]:
         brief_bytes = Path(brief_path).read_bytes()
         config_bytes = Path(config_path).read_bytes()
-        input_bytes = Path(input_path).read_bytes()
+        snapshot, input_bytes = load_input_snapshot(input_path)
         package_location = Path(package_path).resolve()
         if package_location.is_dir():
             package_root = package_location
@@ -134,11 +136,8 @@ class Controller:
             if active["release"]["package_id"] != package_release["package_id"]:
                 raise ValidationError("New runs must use the current adopted release")
         config = require_dict(json.loads(config_bytes), "config")
-        snapshot = require_dict(json.loads(input_bytes), "input snapshot")
         if config.get("schema_version") != "zxy.research-config/v1":
             raise ValidationError("Unsupported config schema_version")
-        if snapshot.get("schema_version") != "zxy.source-snapshot/v1":
-            raise ValidationError("Unsupported input snapshot schema_version")
         budgets = require_dict(config.get("budgets", {}), "budgets")
         frozen_budgets = {
             "review_rounds": budgets.get("review_rounds", 3),

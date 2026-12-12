@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+import shutil
 import tempfile
 import unittest
 
@@ -77,6 +78,7 @@ class UpdateTests(unittest.TestCase):
         trigger_copy.parent.mkdir(parents=True)
         trigger_copy.write_bytes(TRIGGER.read_bytes())
         snapshot_copy = trigger_copy.parent / "source-snapshot.json"
+        shutil.copytree(NEW_SNAPSHOT.parent / "sources", trigger_copy.parent / "sources")
         payload = json.loads(NEW_SNAPSHOT.read_text(encoding="utf-8"))
         payload["snapshot_id"] = "mutated-snapshot"
         snapshot_copy.write_text(json.dumps(payload))

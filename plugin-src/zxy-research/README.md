@@ -1,0 +1,83 @@
+# ZXY Research
+
+ZXY Research is a resumable, evidence-linked, single-company research plugin for Kimi Code. A standard-library Python Controller owns state and delivery gates; native Agents perform source, business, financial, valuation, and independent review work. It does not trade securities or convert incomplete research into verified delivery.
+
+## Install
+
+From a Kimi Code interactive session:
+
+```text
+/plugins install ~/.kimi-code/plugin-src/zxy-research
+/plugins reload
+```
+
+A new session after installation also loads the managed copy. Check diagnostics with `/plugins info zxy`. Do not edit `plugins/installed.json` or the managed copy directly. The public commands are exactly:
+
+- `/zxy:start`
+- `/zxy:start status|pause|resume|cancel|approve [run-id]`
+- `/zxy:start update <trigger-manifest-path>`
+- `/zxy:evo <evidence-manifest-path> [user correction or observation]`
+
+Plugin changes require `/plugins reload`, `/reload`, or a fresh session. Local installation copies files to `~/.kimi-code/plugins/managed/zxy/`.
+
+## Project inputs
+
+Run `/zxy:start` from the research project, not from the plugin directory. A fresh project contains:
+
+```text
+brief.md
+config.json
+manifest.json              # zxy.input-manifest/v1
+# or source-snapshot.json  # zxy.source-snapshot/v1
+sources/ and data/ referenced by the input
+```
+
+The runtime accepts either input schema directly. For `manifest.json`, it maps `input_id` to the run's snapshot identity and `source_refs` to validated source references. It verifies referenced local paths, byte lengths, and SHA-256 hashes, then binds the original manifest bytes. No converted source snapshot is generated and raw inputs are never modified. Missing files, unsafe paths, hash mismatches, inconsistent synthetic flags, and unsupported schemas reject initialization or update processing.
+
+`config.json` freezes the company/case, report contract, required checks, review policy, and budgets. Defaults are three review rounds, one repair per task, a 10-minute task collection budget, and a 60-minute total elapsed budget. The brief defines the mandate and report sections.
+
+New runs resolve the active immutable release under `~/.kimi-code/zxy-evolution/`. If no initial release has been adopted, the workflow stops for explicit user approval rather than adopting silently. After approval, the release command is:
+
+```bash
+python ~/.kimi-code/plugins/managed/zxy/runtime/cli.py adopt-release \
+  --release-root ~/.kimi-code/zxy-evolution \
+  --package-root ~/.kimi-code/plugins/managed/zxy
+```
+
+Existing runs remain bound to their complete release manifest. A changed active or available package blocks resume until explicit validated migration.
+
+## Workflow and state
+
+The Controller commits Data before Business/Financial, Business and Financial before Valuation, and all specialist artifacts before integration. Each review round uses a fresh Critic lead and four independent Critics over the same frozen candidate/evidence. Critical and major findings require repair and later Critic verification. Two consecutive clean full reviews of the identical candidate and evidence, complete package verification, and separate human approval are mandatory.
+
+Project state is stored under:
+
+```text
+.research/runs/<run-id>/checkpoint.json
+.research/runs/<run-id>/events.jsonl
+.research/runs/<run-id>/attempts/<attempt-id>/
+.research/runs/<run-id>/quarantine/
+.research/release.json
+.research/updates/
+```
+
+Checkpoints are authoritative, worker artifacts are immutable, and stale or invalid deliveries are quarantined. Pause stops new dispatch at a safe boundary; cancel is terminal. Updates create linked cases and new output identities while preserving original inputs and outputs. There is no autonomous watcher: a user or external scheduler must invoke update or resume.
+
+Evidence is labeled `live`, `deterministic`, `recorded-reference`, or `pending`/`blocked` according to what was actually exercised. Native parent/child identities must come from the host. If live identity correlation is unavailable, verified live delivery remains blocked; deterministic fixture IDs are not substitutes.
+
+## Evo boundary
+
+Step 6 provides the `/zxy:evo` command contract and read-only `evo-reviewer` profile only. Evaluation, adoption, retention, and rollback require the later Evo runtime. The command requires an explicit evidence manifest and the development workspace; it never infers a research project or adopts a candidate.
+
+## Deterministic checks
+
+From `~/.kimi-code`:
+
+```bash
+PYTHONPATH=plugin-src/zxy-research python -m unittest discover -s plugin-src/zxy-research/tests -v
+python plugin-src/zxy-research/runtime/cli.py verify-fixtures --manifest plugin-src/zxy-research/tests/resources/manifest.json
+python plugin-src/zxy-research/runtime/cli.py --help
+./bin/kimi.exe doctor
+```
+
+These checks are deterministic evidence, not proof of live delegation or improved model behavior. Live nested-Agent identity correlation, a real research run, and Evo model comparisons remain separate gates. Controller time budgets are transition guards and do not preempt an in-flight native Agent; host timeouts are separate.

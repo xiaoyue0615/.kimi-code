@@ -12,9 +12,11 @@ import uuid
 
 try:
     from .storage import canonical_json, sha256_bytes, sha256_file
+    from .inputs import load_input_snapshot
     from .validation import ValidationError, require_dict, require_hash, require_relative_path, require_text
 except ImportError:
     from storage import canonical_json, sha256_bytes, sha256_file
+    from inputs import load_input_snapshot
     from validation import ValidationError, require_dict, require_hash, require_relative_path, require_text
 
 if os.name == "nt":
@@ -278,11 +280,7 @@ class UpdateManager:
             new_snapshot_path.relative_to(trigger_file.parent)
         except ValueError as exc:
             raise ValidationError("New snapshot path escapes the trigger directory") from exc
-        new_snapshot_bytes = new_snapshot_path.read_bytes()
-        new_snapshot = require_dict(json.loads(new_snapshot_bytes), "new source snapshot")
-        if new_snapshot.get("schema_version") != "zxy.source-snapshot/v1":
-            raise ValidationError("Unsupported new snapshot schema_version")
-        require_text(new_snapshot.get("snapshot_id"), "new snapshot_id")
+        new_snapshot, new_snapshot_bytes = load_input_snapshot(new_snapshot_path)
         if previous_outputs_path is not None:
             previous_bytes = Path(previous_outputs_path).read_bytes()
             previous = require_dict(json.loads(previous_bytes), "previous outputs")
@@ -300,8 +298,7 @@ class UpdateManager:
         original_snapshot = None
         original_snapshot_sha256 = None
         if original_snapshot_path is not None:
-            original_snapshot_bytes = Path(original_snapshot_path).read_bytes()
-            original_snapshot = require_dict(json.loads(original_snapshot_bytes), "original source snapshot")
+            original_snapshot, original_snapshot_bytes = load_input_snapshot(original_snapshot_path)
             original_snapshot_sha256 = sha256_bytes(original_snapshot_bytes)
         plan = invalidation_plan(graph, trigger, original_snapshot, new_snapshot)
         trigger_sha256 = sha256_bytes(trigger_bytes)
