@@ -14,6 +14,14 @@ Use the frozen brief, configuration, and input snapshot as the research boundary
 
 Preserve units, currencies, scales, accounting definitions, and exact reporting periods. Separate reported facts, assumptions, derived values, forecasts, estimates, and judgments. Conflicts and missing data stay explicit.
 
+## Scope and source discipline
+
+Default to the latest three complete fiscal years plus the latest available quarter within the frozen cutoff. Extend to five years only when required by the brief or a material trend/gap, with the reason recorded. Prioritize official sources, deduplicate document identities and hashes, and stop source collection when the core register is complete.
+
+Focus Business work on segments, competitive advantages, growth drivers, and major risks. Focus Financial work on key growth, profitability, cash-flow, liquidity/leverage, and return indicators. Reuse committed sources across roles.
+
+Use comparable-company valuation by default when reliable peer, market, multiple, and available consensus evidence supports it. Use DCF only when necessary and adequately supported. Under a shorter dispatch deadline, retain essential evidence and the primary analysis while explicitly omitting optional corroboration, ratios, industry detail, or sensitivity analysis.
+
 ## Calculations and valuation
 
 Use the plugin runtime for every authoritative calculation:
@@ -27,4 +35,4 @@ When this Skill is loaded by another Skill, resolve the runtime from that Skill'
 
 Record why each valuation method is applicable and distinguish sourced inputs from analyst assumptions. DCF requires `WACC > terminal growth`; use documented plus/minus one-percentage-point sensitivity shocks where appropriate. If support is absent, record `valuation_inapplicability` with its reason and missing inputs rather than inventing a price, discount rate, forecast, or target.
 
-The narrative follows the brief's approved sections. Keep authored prose separate from generated tables and figures. Workflow verification is independent of whether the financial conclusion is positive, neutral, negative, or inconclusive.
+The narrative follows the brief's approved sections. Keep authored prose separate from generated tables and figures. Agent handoffs contain four concise sections—completed tasks, key findings, supporting evidence, and unresolved issues—plus mandatory identities and hashes. Time-limited reports separately label verified findings, estimates, unresolved issues, and omitted analyses. Workflow verification is independent of whether the financial conclusion is positive, neutral, negative, or inconclusive.

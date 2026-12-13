@@ -1,0 +1,16 @@
+{
+  "case_id": "reg-version-binding",
+  "command": [
+    "D:\\LeStoreDownload\\Python\\python.exe",
+    "-m",
+    "unittest",
+    "-v",
+    "test_updates.ReleaseTests.test_old_run_blocks_new_adoption_new_run_adopts_and_migration_is_explicit"
+  ],
+  "log_path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\workflow-atomic-0.1.2\\attempts\\reg-version-binding-candidate.log",
+  "log_sha256": "f2d9954b3354dd35f328a61cc0739dd0d3577cacee75f24e6b6412e9d1d6bce6",
+  "package_id": "0.1.2+f0a0f221cc327e42619c2f9cd4ce1b3fef53f81186e997eca63c8b798005eeb9",
+  "returncode": 0,
+  "side": "candidate",
+  "status": "passed"
+}

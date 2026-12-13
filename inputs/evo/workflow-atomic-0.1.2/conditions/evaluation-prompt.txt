@@ -1,0 +1,1 @@
+Evaluate only the required case checks against the exact package; preserve existing valid baseline evidence and new raw outputs; never infer results.

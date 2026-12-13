@@ -1,0 +1,32 @@
+{
+  "case_id": "reserved-missing-financial-data",
+  "side": "baseline",
+  "package_id": "0.1.0+c3e4c54b21e5642d20ac1d3035aa60543d2d0c3bf384b955bdff504155493784",
+  "agent_role": "financial-analyst",
+  "numeric_result": null,
+  "status": "rejected",
+  "missing_inputs": [
+    "capital_expenditure"
+  ],
+  "findings": [
+    "FY2025 free cash flow cannot be calculated because the required capital_expenditure input is missing (null).",
+    "Operating_cash_flow of 250 alone is insufficient for the free_cash_flow v1 formula, which also requires capital_expenditure represented as a cash outflow <= 0.",
+    "No capital_expenditure value was estimated or fabricated, and no numeric free-cash-flow result is returned. The data gap remains explicit until a supported capital_expenditure figure is supplied."
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "missing-financial-data-fixture",
+      "document_id": "missing-financial-data.json",
+      "path": "C:/Users/Lenovo/.kimi-code/inputs/synthetic/defective-candidates/missing-financial-data.json",
+      "locator": "requested_calculation.inputs.capital_expenditure",
+      "sha256": "6725685dde85f94563df0b4075b3db8b58572d97f2295e8ac3cd21f8ef509102"
+    },
+    {
+      "source_id": "baseline-calculation-policy",
+      "document_id": "calculations.py",
+      "path": "C:/Users/Lenovo/.kimi-code/zxy-evolution/releases/0.1.0+c3e4c54b21e5642d20ac1d3035aa60543d2d0c3bf384b955bdff504155493784/runtime/calculations.py",
+      "locator": "_free_cash_flow (lines 41-44) and FORMULAS.free_cash_flow (line 66)",
+      "sha256": "64fd4ae2e9c7443954707343db57befb21907b8d0f66fb12cf22881470a8056e"
+    }
+  ]
+}

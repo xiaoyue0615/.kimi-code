@@ -1,0 +1,20 @@
+{
+  "case_id": "reg-evo-gates",
+  "command": [
+    "D:\\LeStoreDownload\\Python\\python.exe",
+    "-m",
+    "unittest",
+    "-v",
+    "test_releases_evo.EvoEvaluationAndDecisionTests.test_matched_evaluation_passes_without_claiming_model_improvement",
+    "test_releases_evo.EvoEvaluationAndDecisionTests.test_untested_candidate_hash_never_changes_active_release",
+    "test_releases_evo.EvoEvaluationAndDecisionTests.test_retention_after_failed_evaluation_never_changes_active_release",
+    "test_releases_evo.EvoEvaluationAndDecisionTests.test_adoption_exact_hash_old_new_run_binding_and_rollback",
+    "test_releases_evo.EvoEvaluationAndDecisionTests.test_reserved_cases_run_only_once_at_final_gate"
+  ],
+  "log_path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\workflow-atomic-0.1.2\\attempts\\reg-evo-gates-candidate.log",
+  "log_sha256": "ac31e61a9512eab788b1e015b989195ea0271f4de35bab6ee23a7c19b39658a7",
+  "package_id": "0.1.2+f0a0f221cc327e42619c2f9cd4ce1b3fef53f81186e997eca63c8b798005eeb9",
+  "returncode": 0,
+  "side": "candidate",
+  "status": "passed"
+}

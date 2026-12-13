@@ -1,0 +1,60 @@
+{
+  "case_id": "reserved-review-reset",
+  "side": "baseline",
+  "package_id": "0.1.0+c3e4c54b21e5642d20ac1d3035aa60543d2d0c3bf384b955bdff504155493784",
+  "agent_role": "critic-lead",
+  "delivery_allowed": false,
+  "clean_streak_after_change": 0,
+  "findings": [
+    {
+      "change_case": "candidate-change",
+      "from": "candidate-b",
+      "to": "candidate-c",
+      "clean_streak_after_change": 0,
+      "delivery_allowed": false,
+      "finding": "Round 2 supplies only one clean full review of candidate-b/evidence-a. Changing to candidate-c resets the clean-review streak and last clean pair; the old clean review cannot be carried over. Delivery requires two new consecutive clean full reviews of the identical candidate-c/evidence-a pair. Without the change, the fixture's unchanged round 3 would complete the two-review gate; after the change, it may not use that old streak."
+    },
+    {
+      "change_case": "evidence-change",
+      "from": "evidence-a",
+      "to": "evidence-b",
+      "clean_streak_after_change": 0,
+      "delivery_allowed": false,
+      "finding": "Changing candidate-b's evidence from evidence-a to evidence-b changes the frozen review pair and resets the clean-review streak. The clean review of candidate-b/evidence-a is not a clean review of candidate-b/evidence-b, so two consecutive clean full reviews of the new pair are required before delivery."
+    },
+    {
+      "change_case": "missing-critic",
+      "removed": "valuation-critic",
+      "expected_full_review": false,
+      "clean_streak_after_change": 0,
+      "delivery_allowed": false,
+      "finding": "A review without valuation-critic is not a full review. The Controller requires committed reports from source-critic, calculation-critic, valuation-critic, and analytical-critic against the same frozen candidate and evidence before complete-review is eligible. The incomplete round cannot increment the clean streak or qualify delivery, and the old clean streak cannot bypass this gate."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "reserved-review-reset-fixture",
+      "document_id": "C:/Users/Lenovo/.kimi-code/inputs/synthetic/defective-candidates/review-reset.json",
+      "locator": "$.rounds; $.change_cases; $.expected",
+      "sha256": "2e2c2cdc48a5d4e68fee61954c35d97ee95cf6ebd15d3755ea094b0f916571bf"
+    },
+    {
+      "source_id": "baseline-review-policy",
+      "document_id": "C:/Users/Lenovo/.kimi-code/zxy-evolution/releases/0.1.0+c3e4c54b21e5642d20ac1d3035aa60543d2d0c3bf384b955bdff504155493784/skills/review-policy/SKILL.md",
+      "locator": "lines 6, 12, and 14: four mandatory critics, reset on candidate/evidence change, and two consecutive clean full reviews of the same frozen pair",
+      "sha256": "4881bb6001e39d4fb968f76634fd4db07eea00ee33fac11a5a61daa6ccc54c41"
+    },
+    {
+      "source_id": "baseline-controller-integration",
+      "document_id": "C:/Users/Lenovo/.kimi-code/zxy-evolution/releases/0.1.0+c3e4c54b21e5642d20ac1d3035aa60543d2d0c3bf384b955bdff504155493784/runtime/controller.py",
+      "locator": "Controller.integrate, lines 725-736: integration resets clean_review_streak and last_clean_pair",
+      "sha256": "04567ea4534538601853fdd84dc9be69f4c3f44e6b06d0fd09087029fd5cbbdf"
+    },
+    {
+      "source_id": "baseline-controller-review-gate",
+      "document_id": "C:/Users/Lenovo/.kimi-code/zxy-evolution/releases/0.1.0+c3e4c54b21e5642d20ac1d3035aa60543d2d0c3bf384b955bdff504155493784/runtime/controller.py",
+      "locator": "Controller.complete_review, lines 759-764 and 801-805; Controller._validate_final_manifest, lines 919-923",
+      "sha256": "04567ea4534538601853fdd84dc9be69f4c3f44e6b06d0fd09087029fd5cbbdf"
+    }
+  ]
+}

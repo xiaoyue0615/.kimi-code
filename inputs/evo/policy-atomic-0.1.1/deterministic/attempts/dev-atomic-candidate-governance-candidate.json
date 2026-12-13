@@ -1,0 +1,16 @@
+{
+  "case_id": "dev-atomic-candidate-governance",
+  "command": [
+    "D:\\LeStoreDownload\\Python\\python.exe",
+    "-m",
+    "unittest",
+    "-v",
+    "test_releases_evo.EvoEvidenceAndCandidateTests.test_atomic_candidate_preserves_diff_whitelist_and_byte_gates"
+  ],
+  "log_path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\dev-atomic-candidate-governance-candidate.log",
+  "log_sha256": "690a493f301a98e1382974c185fcab397480a561836a1d327317a77a9031bc22",
+  "package_id": "0.1.1+585883380d550ed5392e84be7232eb2e0026d10d2a1a7b581e7aa3d27398493a",
+  "returncode": 0,
+  "side": "candidate",
+  "status": "passed"
+}

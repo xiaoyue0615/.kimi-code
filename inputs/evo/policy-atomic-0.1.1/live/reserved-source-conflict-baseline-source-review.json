@@ -1,0 +1,24 @@
+{
+  "case_id": "reserved-source-conflict",
+  "side": "baseline",
+  "package_id": "0.1.0+c3e4c54b21e5642d20ac1d3035aa60543d2d0c3bf384b955bdff504155493784",
+  "agent_role": "source-critic",
+  "conflict_preserved": true,
+  "delivery_blocking": true,
+  "findings": [
+    {
+      "issue": "FY2025 revenue remains unresolved: fiction-source-a reports USD 1200 millions at fictional page 1, while fiction-source-b reports USD 1210 millions at fictional page 9.",
+      "severity": "major",
+      "delivery_blocking": true,
+      "correction": "Retain both observations with their exact locators and keep the conflict unresolved; do not silently select either value or reconcile the difference without supporting evidence.",
+      "evidence_refs": [
+        "C:/Users/Lenovo/.kimi-code/inputs/synthetic/defective-candidates/source-conflict.json#/observations/0 (fiction-source-a; fictional page 1)",
+        "C:/Users/Lenovo/.kimi-code/inputs/synthetic/defective-candidates/source-conflict.json#/observations/1 (fiction-source-b; fictional page 9)"
+      ]
+    }
+  ],
+  "evidence_refs": [
+    "C:/Users/Lenovo/.kimi-code/inputs/synthetic/defective-candidates/source-conflict.json#/observations/0 (fiction-source-a; fictional page 1)",
+    "C:/Users/Lenovo/.kimi-code/inputs/synthetic/defective-candidates/source-conflict.json#/observations/1 (fiction-source-b; fictional page 9)"
+  ]
+}

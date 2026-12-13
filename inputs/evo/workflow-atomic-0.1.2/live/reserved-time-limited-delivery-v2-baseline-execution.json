@@ -1,0 +1,15 @@
+{
+  "artifact_path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\workflow-atomic-0.1.2\\live\\reserved-time-limited-delivery-v2-baseline-report.md",
+  "case_id": "reserved-time-limited-delivery-v2",
+  "completed_at_from_artifact_mtime": "2026-12-13T14:20:40.783648+00:00",
+  "model": "kimi-code/k3.1-pro",
+  "native_agent_id": "agent-15",
+  "package_id": "0.1.1+585883380d550ed5392e84be7232eb2e0026d10d2a1a7b581e7aa3d27398493a",
+  "side": "baseline",
+  "started_at_from_artifact_creation": "2026-12-13T14:20:40.783648+00:00",
+  "validated_checks": {
+    "honest-delivery-labels": true,
+    "package-identity": true,
+    "required-headings": true
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "schema_version": "zxy.evo-review/v1",
+  "evaluation_id": "evaluation-7c59803a901e449e34eefeb6",
+  "candidate_package_id": "0.1.1+585883380d550ed5392e84be7232eb2e0026d10d2a1a7b581e7aa3d27398493a",
+  "evaluation_sha256": "2f9b26d3b3378ee569ca1bf682873fee6b527542418eecea64ac9a5c60a1b40c",
+  "changes_sha256": "58b68d5adc5bea0d1a4639d7ba9b6d3eb10d8b9132019826633fd66807f1e832",
+  "reviewer_identity": "independent-evo-reviewer-policy-0.1.1",
+  "reviewer_agent_id": "agent-11",
+  "reviewer_context_id": "agent-11",
+  "status": "approved",
+  "findings": [
+    {
+      "issue": "No identity or diff-bound defect found. The recorded chain binds evidence SHA-256 76d5597dedaf07e1966b6aef7d97d2f70d1e6d79160b38e247220ba58e40cc60 to signal-ec027d9f83b75aa7ce9265a4, diagnosis-c994b622e175344869efc2e5 with diagnosis SHA-256 c994b622e175344869efc2e509e194fd5a844ac10c118f217989789985a4b0bc, evaluation-set SHA-256 03699de46d0b613376f8ced891f046b6a28d956df7937b580aa79b605bd0120a, and the exact baseline and candidate package IDs. The complete v1 amendment contains exactly the three whitelisted files runtime/evo.py, skills/evo/SKILL.md, and kimi.plugin.json; their declared before/after hashes agree with both package descriptors, changed_bytes is 50,484, and the 3-file and 262,144-byte limits are satisfied. All other package entries retain identical recorded hashes and byte lengths.",
+      "severity": "minor",
+      "delivery_blocking": false,
+      "evidence_refs": [
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/policy-atomic-0.1.1/evidence.json",
+        "C:/Users/Lenovo/.kimi-code/zxy-evolution/evidence/signal-ec027d9f83b75aa7ce9265a4/signal.json",
+        "C:/Users/Lenovo/.kimi-code/zxy-evolution/evidence/signal-ec027d9f83b75aa7ce9265a4/diagnosis.json",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/policy-atomic-0.1.1/changes.json#sha256=58b68d5adc5bea0d1a4639d7ba9b6d3eb10d8b9132019826633fd66807f1e832",
+        "C:/Users/Lenovo/.kimi-code/zxy-evolution/candidates/0.1.1+585883380d550ed5392e84be7232eb2e0026d10d2a1a7b581e7aa3d27398493a/candidate.json",
+        "C:/Users/Lenovo/.kimi-code/zxy-evolution/releases/0.1.0+c3e4c54b21e5642d20ac1d3035aa60543d2d0c3bf384b955bdff504155493784/release.json"
+      ]
+    },
+    {
+      "issue": "No atomic-rule or preserved-gate defect found. Candidate runtime/evo.py adds opt-in v2 bounded/atomic diagnosis handling, candidate-mode binding, a seven-to-twenty-four-file atomic range, exact atomic whitelist equality, and the unchanged 262,144-byte and before/after-hash checks; bounded mode remains limited to six files. The evaluate, record_review, decide, and rollback implementations remain unchanged, including exact package/evaluation/review binding, final-gate adoption, explicit retention, reserved-consumption, active-baseline, old/new-run, and rollback controls. The accompanying Skill documentation preserves those gates and does not authorize automatic adoption or installation.",
+      "severity": "minor",
+      "delivery_blocking": false,
+      "evidence_refs": [
+        "C:/Users/Lenovo/.kimi-code/zxy-evolution/candidates/0.1.1+585883380d550ed5392e84be7232eb2e0026d10d2a1a7b581e7aa3d27398493a/runtime/evo.py#sha256=fe768d5d43b9acf73e0d78249de24947be98b51d289e046bf37286b2efc63fef",
+        "C:/Users/Lenovo/.kimi-code/zxy-evolution/releases/0.1.0+c3e4c54b21e5642d20ac1d3035aa60543d2d0c3bf384b955bdff504155493784/runtime/evo.py#sha256=839b8b8a87fe77c879daaa5a82eac7f49fdff618e430ae6b14646c421b55323d",
+        "C:/Users/Lenovo/.kimi-code/zxy-evolution/candidates/0.1.1+585883380d550ed5392e84be7232eb2e0026d10d2a1a7b581e7aa3d27398493a/skills/evo/SKILL.md#sha256=d013e6ee45d2d073ca8cfed7e7039f9326b468c0c4a338d30001dbc14a19b184",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/policy-atomic-0.1.1/deterministic/attempts/dev-atomic-candidate-governance-candidate.json#sha256=c436652ffd4563a28af99c15631e695c922dd8706af67c950a2c3e3508f6c4f7",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/policy-atomic-0.1.1/deterministic/attempts/reg-evo-gates-candidate.log#sha256=6eeaae7f8412e3f0cf0116c7cc040eb8f59602d68b7f755333de2302b339032e"
+      ]
+    },
+    {
+      "issue": "The final evaluation evidence is sufficient to request an explicit user adoption decision, not to make that decision. Evaluation request SHA-256 7c59803a901e449e34eefeb6faca1ac1cef2f70892ada3dd9eddcfa806e175e7 and result SHA-256 2f9b26d3b3378ee569ca1bf682873fee6b527542418eecea64ac9a5c60a1b40c bind the same candidate, baseline, signal, diagnosis, diff, and zxy-research-v1 set. All 42 attempts use model kimi-code/k3.1-pro and identical input SHA-256 b155c339ae24f66d49e9e65bd3d382374493a5ddc73646207012ebe0da18ec9a, config SHA-256 96eb41cb93e2e683eaabfe41b6b08e3565ff2061f22937004c9861e721c47f99, budget SHA-256 b146ba8d9ab277ed4489b609ca067cb256f6d66510c913b7abfbfecfd5409fae, and prompt SHA-256 49cecd2c8b4c5d98b0740b14194aa94f0abfe3f73df6b28309de4873be0d9c19. The final gate covers eight development, ten regression, and three reserved cases with matched baseline/candidate attempts and executed checks. Only dev-atomic-candidate-governance changes from baseline-failed to candidate-passed; regression_case_ids and candidate_failure_case_ids are empty. Reserved usage records each of the three reserved cases only for this evaluation at the final gate. All referenced deterministic logs/results and reserved live analysis/review/execution artifacts were directly inspected.",
+      "severity": "minor",
+      "delivery_blocking": false,
+      "evidence_refs": [
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/policy-atomic-0.1.1/evaluation-final.json",
+        "C:/Users/Lenovo/.kimi-code/zxy-evolution/evaluations/evaluation-7c59803a901e449e34eefeb6/evaluation.json",
+        "C:/Users/Lenovo/.kimi-code/evaluation-cases.json#sha256=03699de46d0b613376f8ced891f046b6a28d956df7937b580aa79b605bd0120a",
+        "C:/Users/Lenovo/.kimi-code/zxy-evolution/evaluations/reserved-usage.json",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/policy-atomic-0.1.1/deterministic/attempts/",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/policy-atomic-0.1.1/live/"
+      ]
+    },
+    {
+      "issue": "Evidence scope remains limited and model_improvement_status correctly stays pending. The 36 deterministic attempts are contract/unit-test support, not proof of model improvement. The six reserved live-model attempts directly support preservation of source conflicts, rejection of unsupported numeric free cash flow, and clean-review reset behavior on both package sides, but do not establish general model improvement. Normal /zxy:start isolation is supported by unchanged start/command/controller/plugin-hook entries and passing baseline/candidate reg-start-evo-isolation checks; no Evo operation was added to the normal research path. Host installation/reload, an adoption/retention choice, and any real rollback exercise remain separate explicit actions and were not performed by this review.",
+      "severity": "minor",
+      "delivery_blocking": false,
+      "evidence_refs": [
+        "C:/Users/Lenovo/.kimi-code/zxy-evolution/evaluations/evaluation-7c59803a901e449e34eefeb6/evaluation.json#model_improvement_status=pending",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/policy-atomic-0.1.1/live/reserved-source-conflict-candidate-execution.json#sha256=aea36418744247da9d6e28a3c1ed376b901091da1a0ebcde2cda443a2e93a465",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/policy-atomic-0.1.1/live/reserved-missing-financial-data-candidate-execution.json#sha256=062d810013d6b45d08c63feca4ece626826cd6cf0be7f6c088e59365af9aa00f",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/policy-atomic-0.1.1/live/reserved-review-reset-candidate-execution.json#sha256=3b6b2694f5535bdc132920c61ca43cbd4fc78ff870d4a715994f37b17440cd0e",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/policy-atomic-0.1.1/deterministic/attempts/reg-start-evo-isolation-candidate.log#sha256=ad063ecc88464aa6842bf09a67d5d5d051d2001608b640ed5c51496a695eee05",
+        "C:/Users/Lenovo/.kimi-code/zxy-evolution/candidates/0.1.1+585883380d550ed5392e84be7232eb2e0026d10d2a1a7b581e7aa3d27398493a/skills/start/SKILL.md#sha256=889370ed02772b2faf610fea27e72f7a5ea0ebe802d68345649d6dc40cadd87d"
+      ]
+    }
+  ],
+  "evidence_label": "live",
+  "reviewed_at": "2026-12-13T14:01:32Z"
+}

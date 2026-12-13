@@ -1,0 +1,10 @@
+{
+  "schema_version": "zxy.research-config/v1",
+  "case_id": "synthetic-alder-fy2025",
+  "target_company": "Alder Example Industries (wholly fictional)",
+  "input_version": "synthetic-base-v1",
+  "budgets": {"review_rounds": 3, "repair_allowance_per_task": 1, "task_wait_minutes": 10, "total_elapsed_minutes": 60},
+  "review_policy": {"consecutive_clean_full_reviews": 2, "minimum_independent_ratio_recalculations": 3},
+  "notice": "FICTIONAL DATA — NOT A REAL COMPANY OR FILING",
+  "is_synthetic": true
+}

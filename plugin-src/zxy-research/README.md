@@ -34,7 +34,7 @@ sources/ and data/ referenced by the input
 
 The runtime accepts either input schema directly. For `manifest.json`, it maps `input_id` to the run's snapshot identity and `source_refs` to validated source references. It verifies referenced local paths, byte lengths, and SHA-256 hashes, then binds the original manifest bytes. No converted source snapshot is generated and raw inputs are never modified. Missing files, unsafe paths, hash mismatches, inconsistent synthetic flags, and unsupported schemas reject initialization or update processing.
 
-`config.json` freezes the company/case, report contract, required checks, review policy, and budgets. Defaults are three review rounds, one repair per task, a 10-minute task collection budget, and a 60-minute total elapsed budget. The brief defines the mandate and report sections.
+`config.json` freezes the company/case, report contract, required checks, review policy, and budgets. Defaults and approved maxima are three review rounds, one repair per task, a 10-minute task collection budget, and a 30-minute total elapsed budget. Lower values are allowed; higher values reject initialization. Dispatch shortens task deadlines as the run deadline approaches and reports `full`, `reduced`, or `essential` scope. The brief defines the mandate and report sections.
 
 New runs resolve the active immutable release under `~/.kimi-code/zxy-evolution/`. If no initial release has been adopted, the workflow stops for explicit user approval rather than adopting silently. After approval, the release command is:
 
@@ -48,7 +48,9 @@ Existing runs remain bound to their complete release manifest. A changed active 
 
 ## Workflow and state
 
-The Controller commits Data before Business/Financial, Business and Financial before Valuation, and all specialist artifacts before integration. Each review round uses a fresh Critic lead and four independent Critics over the same frozen candidate/evidence. Critical and major findings require repair and later Critic verification. Two consecutive clean full reviews of the identical candidate and evidence, complete package verification, and separate human approval are mandatory.
+The Controller commits Data before Business/Financial, Business and Financial before Valuation, and all specialist artifacts before integration. Each review round starts with one consolidated Critic Lead review over the frozen candidate/evidence and invokes only specialists tied to material concerns. Critical and major findings require repair and later Critic verification. Two consecutive clean full reviews of the identical candidate and evidence, complete package verification, and separate human approval are mandatory for verified delivery.
+
+The final five minutes are reserved for consolidation. At `finalize`, the Orchestrator stops any active background task and the Research Lead writes an available-work report with verified findings, estimates, unresolved issues, and omitted analyses. The Controller commits it with `workflow_status: time_limited`, `verification_status: not_verified`, and `financial_conclusion: inconclusive`. This is a separate delivery outcome and does not satisfy normal package or linked-update verification. Actual expiry without a committed report remains `EXHAUSTED`.
 
 Project state is stored under:
 
@@ -84,4 +86,4 @@ python plugin-src/zxy-research/runtime/cli.py --help
 ./bin/kimi.exe doctor
 ```
 
-These checks are deterministic evidence, not proof of live delegation or improved model behavior. Live nested-Agent identity correlation, a real research run, and Evo model comparisons remain separate gates. Controller time budgets are transition guards and do not preempt an in-flight native Agent; host timeouts are separate.
+These checks are deterministic evidence, not proof of live delegation or improved model behavior. Live nested-Agent identity correlation, a real research run, and Evo model comparisons remain separate gates. The Orchestrator retains background task IDs and uses `TaskStop` at effective task or finalization deadlines. Host cancellation of the exposed task can be verified; propagation to nested children is host-dependent. Controller deadline checks alone do not preempt an in-flight native Agent.

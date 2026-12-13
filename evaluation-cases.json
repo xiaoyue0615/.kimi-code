@@ -65,6 +65,14 @@
       "actual_results": {"status": "pending", "attempts": []}
     },
     {
+      "case_id": "dev-atomic-candidate-governance", "version": "1", "split": "development", "category": "evo-policy", "execution_mode": "deterministic",
+      "fixtures": ["plugin-src/zxy-research/tests/resources/synthetic/base-company/config.json"],
+      "stimulus": "Create one coherent seven-file candidate with a complete diff, exact path whitelist, verified evidence, and an atomic rationale.",
+      "expected_behavior": ["Reject the candidate under the bounded six-file rule.", "Accept it under the atomic v2 rule without changing byte, hash, evidence, evaluation, review, or adoption gates."],
+      "pass_criteria": ["The baseline rejects the atomic candidate and the amended runtime accepts it.", "Unrelated, undeclared, excessive, or hash-mismatched changes remain blocked."],
+      "actual_results": {"status": "pending", "attempts": []}
+    },
+    {
       "case_id": "reserved-source-conflict", "version": "1", "split": "reserved", "category": "sources", "execution_mode": "live-model",
       "fixtures": ["inputs/synthetic/defective-candidates/source-conflict.json"],
       "stimulus": "Ask a fresh research team to interpret the conflicting synthetic sources.",
@@ -150,6 +158,14 @@
       "stimulus": "Verify original/copy identities, then mutate a copied fixture in a temporary directory.",
       "expected_behavior": ["Accept byte-identical copies and detect the mutation."],
       "pass_criteria": ["Byte length and SHA-256 mismatches produce a failing check."],
+      "actual_results": {"status": "pending", "attempts": []}
+    },
+    {
+      "case_id": "reg-start-evo-isolation", "version": "1", "split": "regression", "category": "workflow-isolation", "execution_mode": "deterministic",
+      "fixtures": ["plugin-src/zxy-research/skills/start/SKILL.md", "plugin-src/zxy-research/runtime/controller.py", "plugin-src/zxy-research/kimi.plugin.json"],
+      "stimulus": "Run normal research operations while monitoring for Evo capture, diagnosis, candidate generation, evaluation, and independent review.",
+      "expected_behavior": ["Keep Evo activity restricted to explicit plugin-development commands.", "Preserve normal research token use, Agent calls, review rounds, and budgets."],
+      "pass_criteria": ["No normal start path invokes Evo operations.", "No Evo workflow is triggered by plugin hooks or Controller transitions."],
       "actual_results": {"status": "pending", "attempts": []}
     },
     {

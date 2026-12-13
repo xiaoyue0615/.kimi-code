@@ -1,0 +1,4 @@
+{
+  "max_seconds_per_attempt": 300,
+  "reserved_attempts_per_side": 1
+}

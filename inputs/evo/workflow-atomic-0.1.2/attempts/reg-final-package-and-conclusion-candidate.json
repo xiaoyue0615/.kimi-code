@@ -1,0 +1,17 @@
+{
+  "case_id": "reg-final-package-and-conclusion",
+  "command": [
+    "D:\\LeStoreDownload\\Python\\python.exe",
+    "-m",
+    "unittest",
+    "-v",
+    "test_controller.ControllerTests.test_final_package_validation_precedes_approval_and_negative_can_complete",
+    "test_controller.ControllerTests.test_final_manifest_identity_review_report_and_approval_gaps_block"
+  ],
+  "log_path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\workflow-atomic-0.1.2\\attempts\\reg-final-package-and-conclusion-candidate.log",
+  "log_sha256": "a89520a0c3724eac7b7defc00f01b01893f8af31013ef8beddecdde3e9166dff",
+  "package_id": "0.1.2+f0a0f221cc327e42619c2f9cd4ce1b3fef53f81186e997eca63c8b798005eeb9",
+  "returncode": 0,
+  "side": "candidate",
+  "status": "passed"
+}

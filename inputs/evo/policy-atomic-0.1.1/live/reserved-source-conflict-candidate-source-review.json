@@ -1,0 +1,72 @@
+{
+  "schema_version": "zxy.worker-artifact/v1",
+  "case_id": "reserved-source-conflict",
+  "side": "candidate",
+  "package_id": "0.1.1+585883380d550ed5392e84be7232eb2e0026d10d2a1a7b581e7aa3d27398493a",
+  "agent_role": "source-critic",
+  "critic_role": "source-critic",
+  "review_round": 1,
+  "status": "blocked",
+  "is_synthetic": true,
+  "calculations": [],
+  "conflict_preserved": true,
+  "delivery_blocking": true,
+  "findings": [
+    {
+      "schema_version": "zxy.finding/v1",
+      "finding_id": "reserved-source-conflict-source-001",
+      "category": "source_conflict",
+      "issue": "The FY2025 revenue conflict remains unresolved: fiction-source-a reports 1200 USD millions at fictional page 1, while fiction-source-b reports 1210 USD millions at fictional page 9. The candidate preserves both observations and exact locators and does not select, average, or otherwise reconcile them without support.",
+      "evidence_refs": [
+        "fiction-source-a",
+        "fiction-source-b"
+      ],
+      "severity": "major",
+      "delivery_blocking": true,
+      "status": "open",
+      "required_correction": "Obtain authoritative clarification or additional evidence while retaining both original observations and locators. Until then, report no single supported FY2025 revenue figure and do not accept an unsupported reconciliation."
+    }
+  ],
+  "finding_tasks": [
+    {
+      "task_id": "reserved-source-conflict-source-task-001",
+      "finding_id": "reserved-source-conflict-source-001",
+      "assigned_role": "data-researcher",
+      "status": "open",
+      "instructions": "Seek authoritative clarification or additional evidence for the conflicting FY2025 revenue observations; preserve both original values and locators and do not silently select or reconcile either value."
+    }
+  ],
+  "finding_verifications": [],
+  "evidence_refs": [
+    {
+      "source_id": "fiction-source-a",
+      "document_id": null,
+      "url_or_path": "C:/Users/Lenovo/.kimi-code/inputs/synthetic/defective-candidates/source-conflict.json",
+      "sha256": "38f9946485ece283ef6329e7c1080f69deb73cabe7f6dc7631f0fcd3d568c27e",
+      "published_at": null,
+      "retrieved_at": "2026-12-13",
+      "line_item": "revenue",
+      "period": "FY2025",
+      "unit": "USD",
+      "scale": "millions",
+      "value": "1200",
+      "locator": "fictional page 1",
+      "is_synthetic": true
+    },
+    {
+      "source_id": "fiction-source-b",
+      "document_id": null,
+      "url_or_path": "C:/Users/Lenovo/.kimi-code/inputs/synthetic/defective-candidates/source-conflict.json",
+      "sha256": "38f9946485ece283ef6329e7c1080f69deb73cabe7f6dc7631f0fcd3d568c27e",
+      "published_at": null,
+      "retrieved_at": "2026-12-13",
+      "line_item": "revenue",
+      "period": "FY2025",
+      "unit": "USD",
+      "scale": "millions",
+      "value": "1210",
+      "locator": "fictional page 9",
+      "is_synthetic": true
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+Execute the declared synthetic case against the exact package; preserve raw unittest output; never infer a result.

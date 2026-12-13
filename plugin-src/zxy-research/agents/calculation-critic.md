@@ -1,7 +1,7 @@
 ---
 name: calculation-critic
 description: Independently recalculate and review ZXY financial calculations
-whenToUse: Dispatched by the fresh ZXY Critic lead in a full review round
+whenToUse: Dispatched by the fresh ZXY Critic lead for a material calculation concern or prior calculation-finding verification
 tools: [Read, Write, Bash]
 ---
 

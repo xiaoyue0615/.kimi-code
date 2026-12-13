@@ -1,0 +1,104 @@
+{
+  "baseline_package_id": "0.1.1+585883380d550ed5392e84be7232eb2e0026d10d2a1a7b581e7aa3d27398493a",
+  "changes": [
+    {
+      "after_sha256": "765c4b3027f683ff386ac4671d643e16dc4c525fe6ad4cc566c2e091fec42b32",
+      "before_sha256": "896b32da3517bac6a39c5e4dc5ba2921238f162b0a1e1a6884ae185b63059efe",
+      "path": "agents/analytical-critic.md",
+      "reason": "Keep specialist review concise, evidence-bound, and limited to assigned material concerns or finding verification."
+    },
+    {
+      "after_sha256": "850364d889a59f8e4b59ffd22c38d41bd9d088426bbc4fd73d7def08b11d4f16",
+      "before_sha256": "fff995fc1791123eff8399a530fe1bd6142b68f408e649a95dc0025a01465b7c",
+      "path": "agents/business-analyst.md",
+      "reason": "Focus business analysis on segments, advantages, growth drivers, and risks while reusing collected evidence."
+    },
+    {
+      "after_sha256": "5909d7f9d9e70f2302fc7b21356d447405d3f78f1d4f8dbec02a67546d009734",
+      "before_sha256": "a0759f430dd508ec1e775ed577eb4bbcf090ca25410dca8bf0008e7f9d1b5f71",
+      "path": "agents/calculation-critic.md",
+      "reason": "Keep specialist review concise, evidence-bound, and limited to assigned material concerns or finding verification."
+    },
+    {
+      "after_sha256": "6aefdd5f4a5e89abe70060d1caf939ea6e84f6493bb8fc75c4981153b5d5592e",
+      "before_sha256": "66641a4a25dab0133b11c24bca5231d49ed8ec0b176401d2b32954e0527dd716",
+      "path": "agents/critic-lead.md",
+      "reason": "Begin with one consolidated review and request specialists only for material concerns."
+    },
+    {
+      "after_sha256": "598afd23652e862e27c54fa11aa2823aefee46839d4115bad47e1a2a078a79c8",
+      "before_sha256": "97fcae961dda4d193c617fe6e00695708a20b738fa675342f326bcfa481e9de5",
+      "path": "agents/data-researcher.md",
+      "reason": "Bound collection periods, prioritize official sources, deduplicate evidence, and stop when core data is complete."
+    },
+    {
+      "after_sha256": "0e939f45eed09eb7f138471c2bf8f389e870976e1979b5f8387ba5eab7275bf9",
+      "before_sha256": "cf8e6c2218bba33caeff63014a78a5358126eca4e161aaf63daf96ed6a223efd",
+      "path": "agents/financial-analyst.md",
+      "reason": "Focus key indicators and require runtime-backed calculations."
+    },
+    {
+      "after_sha256": "0047a22ebb6ac3b634aade9b5c3a20ab22ac0473f467e4de69963b346d8fb326",
+      "before_sha256": "807a019c0d14c13f8a033c96a11cc7b590ef079bb61525be2edf6c646115f60b",
+      "path": "agents/research-lead.md",
+      "reason": "Read the mandate once, delegate only requested work, and consolidate concise evidence-bound outputs and adaptive final reports."
+    },
+    {
+      "after_sha256": "86b90f333c036b3adc3fced5b33a6ee77e2de7aa24b2a83ecb0c2b8b23fb7d07",
+      "before_sha256": "b3dca823e625a4f3230c018894bf69c85caa1509692ee28196d56403b393b9ea",
+      "path": "agents/source-critic.md",
+      "reason": "Keep specialist review concise, evidence-bound, and limited to assigned material concerns or finding verification."
+    },
+    {
+      "after_sha256": "1bb935f39915374e6a5da2f64a6acb690843b2ae2fc51f626840392b48aa2789",
+      "before_sha256": "b5b97bc72e08f00891a0151a18d1f226a6dd4840a2c2374d9bcaf783be6e2ddc",
+      "path": "agents/valuation-analyst.md",
+      "reason": "Default to comparable-company valuation and restrict DCF to supported necessary cases."
+    },
+    {
+      "after_sha256": "97b9c0602f35038f65669c2e6425a376577be3712e82c8297252e15ac8371b70",
+      "before_sha256": "46dfde70c02ad32e5327907b5ab06adaa73c8c7562820a9d89b5fb9331a89df4",
+      "path": "agents/valuation-critic.md",
+      "reason": "Keep specialist review concise, evidence-bound, and limited to assigned material concerns or finding verification."
+    },
+    {
+      "after_sha256": "c500cca1dc6f0404dcca1544e15287614a1087943f31254ae8f34c706e73bd18",
+      "before_sha256": "f9e8aa9f8df8d78fffb7684793dacb55cbca1b595ce5d69413fc26e2081c00c8",
+      "path": "kimi.plugin.json",
+      "reason": "Advance the package version to 0.1.2."
+    },
+    {
+      "after_sha256": "48dffab2e7513fa39615a64ddbaa6b2f0f3a173d2b26a1f09026e40e0895e923",
+      "before_sha256": "3f5472fbb802c1a3e79b25ed811859bac729a349b1c85eaee1660cf6895030c6",
+      "path": "runtime/cli.py",
+      "reason": "Expose adaptive finalization and deadline enforcement operations through the existing Controller CLI."
+    },
+    {
+      "after_sha256": "4798ecabeb31079e3fdd75471a698fb6f75598c314126cc0cb65390942d0fa3a",
+      "before_sha256": "04567ea4534538601853fdd84dc9be69f4c3f44e6b06d0fd09087029fd5cbbdf",
+      "path": "runtime/controller.py",
+      "reason": "Enforce approved budgets, dynamic deadlines and scope, consolidated reviews, and time-limited final report commits without changing the core state architecture."
+    },
+    {
+      "after_sha256": "4ec1d99923a7b17a1b1dcf480604d76be053b422fe500b5b37074b03d2a07787",
+      "before_sha256": "b8d74fb9e3df492c4602826db28ff8643e3b1757d2dd8cd56f0c9c086432667c",
+      "path": "skills/research-methods/SKILL.md",
+      "reason": "Document bounded source reuse, focused analysis, runtime calculations, and comparable-first valuation."
+    },
+    {
+      "after_sha256": "48bcd63eca50addf27f7d67aa54a0eb8a19a07c99a5df5edf94b96539cab0088",
+      "before_sha256": "4881bb6001e39d4fb968f76634fd4db07eea00ee33fac11a5a61daa6ccc54c41",
+      "path": "skills/review-policy/SKILL.md",
+      "reason": "Document consolidated review and streamlined time-limited review without weakening verified-delivery gates."
+    },
+    {
+      "after_sha256": "1583afbb6ac3e1be5bc5be47a0c9a48dc9b0fd86b3c70d97f59fc3152c96dd51",
+      "before_sha256": "889370ed02772b2faf610fea27e72f7a5ea0ebe802d68345649d6dc40cadd87d",
+      "path": "skills/start/SKILL.md",
+      "reason": "Document dynamic task scope, adaptive finalization, report labels, and host cancellation limitations."
+    }
+  ],
+  "diagnosis_id": "diagnosis-d4147b8f7ce8958b952740b6",
+  "schema_version": "zxy.evo-candidate-change/v1",
+  "signal_id": "signal-6fef4d3b3e08b1e8c109663e"
+}

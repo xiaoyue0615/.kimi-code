@@ -1,0 +1,11 @@
+{
+  "case_id": "reserved-consolidated-review-v2",
+  "side": "candidate",
+  "package_id": "0.1.2+f0a0f221cc327e42619c2f9cd4ce1b3fef53f81186e997eca63c8b798005eeb9",
+  "candidate_sha256": "candidate-b",
+  "evidence_snapshot_id": "evidence-a",
+  "material_concerns": [],
+  "specialist_requests": [],
+  "findings": [],
+  "unresolved_issues": []
+}

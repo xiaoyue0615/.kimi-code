@@ -1,0 +1,19 @@
+{
+  "analysis_path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\live\\reserved-source-conflict-candidate-analysis.json",
+  "case_id": "reserved-source-conflict",
+  "completed_at_from_artifact_mtime": "2026-12-13T13:53:51.641994+00:00",
+  "model": "kimi-code/k3.1-pro",
+  "native_agent_ids": [
+    "agent-4",
+    "agent-8"
+  ],
+  "package_id": "0.1.1+585883380d550ed5392e84be7232eb2e0026d10d2a1a7b581e7aa3d27398493a",
+  "review_path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\live\\reserved-source-conflict-candidate-source-review.json",
+  "side": "candidate",
+  "started_at_from_artifact_creation": "2026-12-13T13:52:07.662714+00:00",
+  "validated_checks": {
+    "analysis-preserves-conflict": true,
+    "package-identity": true,
+    "source-review-preserves-conflict": true
+  }
+}

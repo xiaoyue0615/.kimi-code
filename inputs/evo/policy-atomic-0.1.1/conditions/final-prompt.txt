@@ -1,0 +1,1 @@
+Execute each declared synthetic case against the exact assigned package under the shared evidence policy; preserve artifacts; never infer or fabricate results.

@@ -1,0 +1,205 @@
+{
+  "baseline_package_id": "0.1.0+c3e4c54b21e5642d20ac1d3035aa60543d2d0c3bf384b955bdff504155493784",
+  "candidate_package_id": "0.1.1+585883380d550ed5392e84be7232eb2e0026d10d2a1a7b581e7aa3d27398493a",
+  "candidate_root": "C:\\Users\\Lenovo\\.kimi-code\\zxy-evolution\\candidates\\0.1.1+585883380d550ed5392e84be7232eb2e0026d10d2a1a7b581e7aa3d27398493a",
+  "changed_bytes": 50484,
+  "changed_paths": [
+    "kimi.plugin.json",
+    "runtime/evo.py",
+    "skills/evo/SKILL.md"
+  ],
+  "changes": {
+    "baseline_package_id": "0.1.0+c3e4c54b21e5642d20ac1d3035aa60543d2d0c3bf384b955bdff504155493784",
+    "changes": [
+      {
+        "after_sha256": "fe768d5d43b9acf73e0d78249de24947be98b51d289e046bf37286b2efc63fef",
+        "before_sha256": "839b8b8a87fe77c879daaa5a82eac7f49fdff618e430ae6b14646c421b55323d",
+        "path": "runtime/evo.py",
+        "reason": "Add opt-in v2 bounded and atomic diagnosis modes, exact atomic whitelist validation, seven-to-twenty-four-file limits, and candidate mode binding without changing evaluation, review, decision, or rollback functions."
+      },
+      {
+        "after_sha256": "d013e6ee45d2d073ca8cfed7e7039f9326b468c0c4a338d30001dbc14a19b184",
+        "before_sha256": "0d6a4ba8f509c60f430ca5bc1535ce07baf79174d979343fff212275c9f6a361",
+        "path": "skills/evo/SKILL.md",
+        "reason": "Document atomic candidate governance, unchanged evidence and release gates, and isolation from the normal research workflow."
+      },
+      {
+        "after_sha256": "f9e8aa9f8df8d78fffb7684793dacb55cbca1b595ce5d69413fc26e2081c00c8",
+        "before_sha256": "543e6ab99d7012f93097785a5773bb98dcb31127502ab57f97f7fb782f6dca50",
+        "path": "kimi.plugin.json",
+        "reason": "Increment the plugin version from 0.1.0 to 0.1.1 for the bounded Evo policy amendment."
+      }
+    ],
+    "diagnosis_id": "diagnosis-c994b622e175344869efc2e5",
+    "schema_version": "zxy.evo-candidate-change/v1",
+    "signal_id": "signal-ec027d9f83b75aa7ce9265a4"
+  },
+  "changes_sha256": "58b68d5adc5bea0d1a4639d7ba9b6d3eb10d8b9132019826633fd66807f1e832",
+  "created_at": "2026-12-13T13:42:12.067012+00:00",
+  "diagnosis_id": "diagnosis-c994b622e175344869efc2e5",
+  "release": {
+    "content_digest": "585883380d550ed5392e84be7232eb2e0026d10d2a1a7b581e7aa3d27398493a",
+    "files": [
+      {
+        "byte_length": 1381,
+        "path": "agents/analytical-critic.md",
+        "sha256": "896b32da3517bac6a39c5e4dc5ba2921238f162b0a1e1a6884ae185b63059efe"
+      },
+      {
+        "byte_length": 1280,
+        "path": "agents/business-analyst.md",
+        "sha256": "fff995fc1791123eff8399a530fe1bd6142b68f408e649a95dc0025a01465b7c"
+      },
+      {
+        "byte_length": 1482,
+        "path": "agents/calculation-critic.md",
+        "sha256": "a0759f430dd508ec1e775ed577eb4bbcf090ca25410dca8bf0008e7f9d1b5f71"
+      },
+      {
+        "byte_length": 2191,
+        "path": "agents/critic-lead.md",
+        "sha256": "66641a4a25dab0133b11c24bca5231d49ed8ec0b176401d2b32954e0527dd716"
+      },
+      {
+        "byte_length": 1464,
+        "path": "agents/data-researcher.md",
+        "sha256": "97fcae961dda4d193c617fe6e00695708a20b738fa675342f326bcfa481e9de5"
+      },
+      {
+        "byte_length": 1056,
+        "path": "agents/evo-reviewer.md",
+        "sha256": "ab3e923157a77cc95d44742eec85abde16bbe8bca0aed09635e4ee88790d2d25"
+      },
+      {
+        "byte_length": 1473,
+        "path": "agents/financial-analyst.md",
+        "sha256": "cf8e6c2218bba33caeff63014a78a5358126eca4e161aaf63daf96ed6a223efd"
+      },
+      {
+        "byte_length": 2435,
+        "path": "agents/research-lead.md",
+        "sha256": "807a019c0d14c13f8a033c96a11cc7b590ef079bb61525be2edf6c646115f60b"
+      },
+      {
+        "byte_length": 1428,
+        "path": "agents/source-critic.md",
+        "sha256": "b3dca823e625a4f3230c018894bf69c85caa1509692ee28196d56403b393b9ea"
+      },
+      {
+        "byte_length": 1408,
+        "path": "agents/valuation-analyst.md",
+        "sha256": "b5b97bc72e08f00891a0151a18d1f226a6dd4840a2c2374d9bcaf783be6e2ddc"
+      },
+      {
+        "byte_length": 1386,
+        "path": "agents/valuation-critic.md",
+        "sha256": "46dfde70c02ad32e5327907b5ab06adaa73c8c7562820a9d89b5fb9331a89df4"
+      },
+      {
+        "byte_length": 264,
+        "path": "commands/evo.md",
+        "sha256": "4747c24e2f255ca45cd8db36e960bfc1a0b453c2467d04f52f618553c01dd29e"
+      },
+      {
+        "byte_length": 254,
+        "path": "commands/start.md",
+        "sha256": "71b4635f55dbcf99f84b292bc9cbba11f7c773720dac3c3f50bf6d4fcd780db4"
+      },
+      {
+        "byte_length": 589,
+        "path": "kimi.plugin.json",
+        "sha256": "f9e8aa9f8df8d78fffb7684793dacb55cbca1b595ce5d69413fc26e2081c00c8"
+      },
+      {
+        "byte_length": 0,
+        "path": "runtime/__init__.py",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "byte_length": 17109,
+        "path": "runtime/calculations.py",
+        "sha256": "64fd4ae2e9c7443954707343db57befb21907b8d0f66fb12cf22881470a8056e"
+      },
+      {
+        "byte_length": 17394,
+        "path": "runtime/cli.py",
+        "sha256": "3f5472fbb802c1a3e79b25ed811859bac729a349b1c85eaee1660cf6895030c6"
+      },
+      {
+        "byte_length": 3868,
+        "path": "runtime/contracts.py",
+        "sha256": "16c6b9bd52bdb329998c6af7053329556731d77d10e0cd4619cfc63619a96b31"
+      },
+      {
+        "byte_length": 61835,
+        "path": "runtime/controller.py",
+        "sha256": "04567ea4534538601853fdd84dc9be69f4c3f44e6b06d0fd09087029fd5cbbdf"
+      },
+      {
+        "byte_length": 18354,
+        "path": "runtime/dependencies.py",
+        "sha256": "71a8b47ecedf68d6ed4e7a90711a036240ee5133987d7bf159b232b85a74b561"
+      },
+      {
+        "byte_length": 40893,
+        "path": "runtime/evo.py",
+        "sha256": "fe768d5d43b9acf73e0d78249de24947be98b51d289e046bf37286b2efc63fef"
+      },
+      {
+        "byte_length": 7228,
+        "path": "runtime/inputs.py",
+        "sha256": "ce58195e834811b5e952098335f4de1b8291b342a25a6fd251478b8eec542a79"
+      },
+      {
+        "byte_length": 4335,
+        "path": "runtime/packaging.py",
+        "sha256": "1fe779411bc00f51413356b9c94cd1f8f5ffaa9a5bcf3585fc301cf67af12255"
+      },
+      {
+        "byte_length": 3947,
+        "path": "runtime/releases.py",
+        "sha256": "5203282cbd29b6f9bb57108396ae384752f6ce927125a3d20259029d9d8d62cc"
+      },
+      {
+        "byte_length": 15022,
+        "path": "runtime/storage.py",
+        "sha256": "4682ee43538bd3396a1c4c26feb1466f2dc0bd23d337b2fe66e395c8e3b58401"
+      },
+      {
+        "byte_length": 18157,
+        "path": "runtime/validation.py",
+        "sha256": "9c1ea8b4dafa96cf54a2f0d96b64405db3e60d3f8eb3809d7107bdb1e88db157"
+      },
+      {
+        "byte_length": 2319,
+        "path": "skills/evidence-rules/SKILL.md",
+        "sha256": "d6f8aafa7edad8fa4c3e34b87bcbd1bb34af751dc390c0058510fac63740c2b9"
+      },
+      {
+        "byte_length": 9002,
+        "path": "skills/evo/SKILL.md",
+        "sha256": "d013e6ee45d2d073ca8cfed7e7039f9326b468c0c4a338d30001dbc14a19b184"
+      },
+      {
+        "byte_length": 2327,
+        "path": "skills/research-methods/SKILL.md",
+        "sha256": "b8d74fb9e3df492c4602826db28ff8643e3b1757d2dd8cd56f0c9c086432667c"
+      },
+      {
+        "byte_length": 2098,
+        "path": "skills/review-policy/SKILL.md",
+        "sha256": "4881bb6001e39d4fb968f76634fd4db07eea00ee33fac11a5a61daa6ccc54c41"
+      },
+      {
+        "byte_length": 8725,
+        "path": "skills/start/SKILL.md",
+        "sha256": "889370ed02772b2faf610fea27e72f7a5ea0ebe802d68345649d6dc40cadd87d"
+      }
+    ],
+    "package_id": "0.1.1+585883380d550ed5392e84be7232eb2e0026d10d2a1a7b581e7aa3d27398493a",
+    "schema_version": "zxy.package-release/v1",
+    "version": "0.1.1"
+  },
+  "schema_version": "zxy.evo-candidate/v1",
+  "signal_id": "signal-ec027d9f83b75aa7ce9265a4"
+}

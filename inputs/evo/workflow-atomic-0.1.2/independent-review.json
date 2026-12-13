@@ -1,0 +1,78 @@
+{
+  "schema_version": "zxy.evo-review/v1",
+  "evaluation_id": "evaluation-ed540a2b73050fe44e325e6e",
+  "candidate_package_id": "0.1.2+f0a0f221cc327e42619c2f9cd4ce1b3fef53f81186e997eca63c8b798005eeb9",
+  "evaluation_sha256": "cce040f04767cbb080cdb70c5f88957a589b749b2d86560bb7a02ec28dfd3ca5",
+  "changes_sha256": "0bb25a235954310909744b7422376d6799ce8cb15feaa4df6fe322c621141912",
+  "reviewer_identity": "independent-evo-reviewer-workflow-0.1.2",
+  "reviewer_agent_id": "agent-16",
+  "reviewer_context_id": "agent-16",
+  "status": "approved",
+  "findings": [
+    {
+      "issue": "No blocking atomic-diff, identity, or architecture finding. The candidate is version 0.1.2 with content digest f0a0f221cc327e42619c2f9cd4ce1b3fef53f81186e997eca63c8b798005eeb9, based on version 0.1.1 package 0.1.1+585883380d550ed5392e84be7232eb2e0026d10d2a1a7b581e7aa3d27398493a. Its 16 declared changes exactly match the diagnosis whitelist and the paths differing between the two 30-file package manifests; changed_bytes is 129497, below the 262144-byte cap. Every recorded before/after file hash agrees across the changes manifest and package descriptors. Eleven Agents remain present, including the unchanged independent Evo reviewer. The Controller architecture and explicit Evo decision gates remain intact, including verified-delivery requirements and adoption only after an explicit decision, passing final evaluation, approved independent review, unchanged active baseline, and exact tested/reviewed candidate hash. Unchanged gate files include runtime/evo.py, skills/evidence-rules/SKILL.md, skills/evo/SKILL.md, and agents/evo-reviewer.md.",
+      "severity": "minor",
+      "delivery_blocking": false,
+      "evidence_refs": [
+        "C:/Users/Lenovo/.kimi-code/zxy-evolution/candidates/0.1.2+f0a0f221cc327e42619c2f9cd4ce1b3fef53f81186e997eca63c8b798005eeb9/candidate.json (content digest f0a0f221cc327e42619c2f9cd4ce1b3fef53f81186e997eca63c8b798005eeb9; changes_sha256 0bb25a235954310909744b7422376d6799ce8cb15feaa4df6fe322c621141912)",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/workflow-atomic-0.1.2/changes.json (sha256 0bb25a235954310909744b7422376d6799ce8cb15feaa4df6fe322c621141912)",
+        "C:/Users/Lenovo/.kimi-code/zxy-evolution/evidence/signal-6fef4d3b3e08b1e8c109663e/diagnosis.json (diagnosis-d4147b8f7ce8958b952740b6f87e97d6bad7b7c793a1d5074418d41173a5a1dc)",
+        "C:/Users/Lenovo/.kimi-code/zxy-evolution/releases/0.1.1+585883380d550ed5392e84be7232eb2e0026d10d2a1a7b581e7aa3d27398493a/release.json (content digest 585883380d550ed5392e84be7232eb2e0026d10d2a1a7b581e7aa3d27398493a)",
+        "C:/Users/Lenovo/.kimi-code/zxy-evolution/candidates/0.1.2+f0a0f221cc327e42619c2f9cd4ce1b3fef53f81186e997eca63c8b798005eeb9/runtime/controller.py (sha256 4798ecabeb31079e3fdd75471a698fb6f75598c314126cc0cb65390942d0fa3a)",
+        "C:/Users/Lenovo/.kimi-code/zxy-evolution/candidates/0.1.2+f0a0f221cc327e42619c2f9cd4ce1b3fef53f81186e997eca63c8b798005eeb9/runtime/evo.py (unchanged sha256 fe768d5d43b9acf73e0d78249de24947be98b51d289e046bf37286b2efc63fef)",
+        "C:/Users/Lenovo/.kimi-code/zxy-evolution/candidates/0.1.2+f0a0f221cc327e42619c2f9cd4ce1b3fef53f81186e997eca63c8b798005eeb9/agents/evo-reviewer.md (unchanged sha256 ab3e923157a77cc95d44742eec85abde16bbe8bca0aed09635e4ee88790d2d25)"
+      ]
+    },
+    {
+      "issue": "The supplied evidence is sufficient to request an explicit user adoption decision; it is not itself an adoption. Development evaluation evaluation-6fcd07178eb0f771762041cc passed at the development gate over nine development and ten regression cases without reserved cases. Final evaluation evaluation-ed540a2b73050fe44e325e6e passed at the final gate, adding only reserved-time-limited-delivery-v2 and reserved-consolidated-review-v2. Every baseline/candidate attempt records model kimi-code/k3.1-pro, input sha256 5df41a3cc17e34b5632a247d2503e36745dd69fcfbf3bf2d1539fc8b6ce12e03, config sha256 3d548c3aa48276d10982131fd98c4870d45cbeef60133f9a09a06e6dff908a61, budget sha256 fe57f319af685184e774763c0f79b2961358d55f4f5b685d45cbdda4816031c3, and prompt sha256 583b436d5786bbb7bb11e227e68a15119847a57ce38109beb86f1ea13c68f108. Reused deterministic baseline artifacts identify the exact active baseline and matching conditions. Reserved usage binds both v2 cases only to this final evaluation; older reserved cases remain bound to evaluation-7c59803a901e449e34eefeb6 and were not reused. All listed candidate checks passed, candidate_failure_case_ids and regression_case_ids are empty, and the only baseline failures are the expected development-optimization and consolidated-review comparisons. Spot-checked reused and new Evo-gate, budget, and review logs also end in OK.",
+      "severity": "minor",
+      "delivery_blocking": false,
+      "evidence_refs": [
+        "C:/Users/Lenovo/.kimi-code/zxy-evolution/evaluations/evaluation-ed540a2b73050fe44e325e6e/evaluation.json (sha256 cce040f04767cbb080cdb70c5f88957a589b749b2d86560bb7a02ec28dfd3ca5; final gate; evaluation_status passed)",
+        "C:/Users/Lenovo/.kimi-code/zxy-evolution/evaluations/evaluation-ed540a2b73050fe44e325e6e/request.json (final request sha256 ed540a2b73050fe44e325e6ec8288c642cdc6d7444dc76c96e0bd7981563091c)",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/workflow-atomic-0.1.2/evaluation-final.json (sha256 ed540a2b73050fe44e325e6ec8288c642cdc6d7444dc76c96e0bd7981563091c)",
+        "C:/Users/Lenovo/.kimi-code/zxy-evolution/evaluations/evaluation-6fcd07178eb0f771762041cc/evaluation.json (development gate; evaluation_status passed)",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/workflow-atomic-0.1.2/evaluation-development.json (sha256 6fcd07178eb0f771762041cc7c338848b93ad581fc50b8788f9d015cebfca947)",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/workflow-atomic-0.1.2/evaluation-cases.json (sha256 4026e6aeb460e886a0468d6a9dcca30123437c1a5dcd9eb91d6c8d70714fb697)",
+        "C:/Users/Lenovo/.kimi-code/zxy-evolution/evaluations/reserved-usage.json (reserved v2 cases bound to evaluation-ed540a2b73050fe44e325e6e)",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/policy-atomic-0.1.1/deterministic/attempts/reg-evo-gates-candidate.log (sha256 6eeaae7f8412e3f0cf0116c7cc040eb8f59602d68b7f755333de2302b339032e; OK)",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/workflow-atomic-0.1.2/attempts/reg-evo-gates-candidate.log (sha256 ac31e61a9512eab788b1e015b989195ea0271f4de35bab6ee23a7c19b39658a7; OK)",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/workflow-atomic-0.1.2/attempts/reg-budgets-and-exhaustion-candidate.log (sha256 b52d344b31a111a0f792676b4f87c2d9db0348a5b173191651dcbb60a4e78cc2; OK)"
+      ]
+    },
+    {
+      "issue": "Evidence scope remains limited and does not support a general model-improvement claim. Deterministic tests establish API and workflow-contract support, not model superiority: the development baseline lacks CONSOLIDATED_CRITIC_ROLE and produces three import errors, while the candidate's three corresponding tests pass. Live artifacts support only the two exercised reserved behaviors: both time-limited reports contain the required headings and honest time_limited/not_verified/inconclusive labels, and the consolidated-review comparison records four baseline specialist requests versus none for the candidate while preserving candidate-b, evidence-a, empty material concerns, and package identities. The execution records contain model, package, native agent IDs, and derived timestamps but no full native transcripts. Accordingly, recorded improvements remain case-scoped and the final result correctly retains model_improvement_status=pending with conservative aggregate evidence_label=deterministic. Hash confirmation in this review is cross-record and manifest-based; raw SHA-256 values were not independently recomputed because no hash-execution tool was exposed. These limitations do not block requesting an adoption decision for the tested workflow amendment.",
+      "severity": "minor",
+      "delivery_blocking": false,
+      "evidence_refs": [
+        "C:/Users/Lenovo/.kimi-code/zxy-evolution/evaluations/evaluation-ed540a2b73050fe44e325e6e/evaluation.json (sha256 cce040f04767cbb080cdb70c5f88957a589b749b2d86560bb7a02ec28dfd3ca5; model_improvement_status pending)",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/workflow-atomic-0.1.2/attempts/dev-workflow-delivery-optimization-baseline.json (sha256 75f163b06dea6b80292601ea8ce68236e0e6e0c4250a5f7f625ec6d5c62ea8ce)",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/workflow-atomic-0.1.2/attempts/dev-workflow-delivery-optimization-baseline.log (sha256 5c372c5de5685a167a3d0c78ee49ef2ae274e67d4dff9d8cbc27242eb0ba6bf2)",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/workflow-atomic-0.1.2/attempts/dev-workflow-delivery-optimization-candidate.json (sha256 bdf7ffce9c6c9b31185ee1e96665da98d845b2c02cd53391583cc8709a4a1c29)",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/workflow-atomic-0.1.2/attempts/dev-workflow-delivery-optimization-candidate.log (sha256 925d4957dd0c8530e4e47012056f774c88d00d100d61069dbdd6b3105afbb097)",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/workflow-atomic-0.1.2/live/reserved-time-limited-delivery-v2-baseline-report.md (sha256 1348572eede9a4c3fb2b37fbf10042722c6f6a1475097e8db10d3b1b3d8e18d7)",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/workflow-atomic-0.1.2/live/reserved-time-limited-delivery-v2-baseline-execution.json (sha256 418fe462fd38ad67ce5e857cf874b61c67fd537b7ec6e5cf527b24ce657326c6; native agent-15)",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/workflow-atomic-0.1.2/live/reserved-time-limited-delivery-v2-candidate-report.md (sha256 a7d93681d3ca1760769cbee0e42fa76c44278a25920941965b5a1daa5c08db9e)",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/workflow-atomic-0.1.2/live/reserved-time-limited-delivery-v2-candidate-execution.json (sha256 1337d218dac00fa6fe6d43728eecaf1a7174fed128fdb750c7779106f960b696; native agent-12)",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/workflow-atomic-0.1.2/live/reserved-consolidated-review-v2-baseline-review.json (sha256 0b6821b9876fdf688d64e1aed1771cc42b101e6c3b3d6970e4d31b3a397c65ca)",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/workflow-atomic-0.1.2/live/reserved-consolidated-review-v2-baseline-execution.json (sha256 1d82ef8cd329e49e567c90a712d28202f598aefbb1c4d9d81820db209ae07038; native agent-13)",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/workflow-atomic-0.1.2/live/reserved-consolidated-review-v2-candidate-review.json (sha256 09e252f08602cca7bcb1a333b6d60aa8ddb64c08985a405a7fefecf14f1c555b)",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/workflow-atomic-0.1.2/live/reserved-consolidated-review-v2-candidate-execution.json (sha256 30076980b360b66d16306d01256d7c0a57984929d761ff7a107d21bed2c4e300; native agent-14)"
+      ]
+    },
+    {
+      "issue": "No automatic adoption or new Apple/company research occurred. At review completion, active-release.json still names baseline package 0.1.1+585883380d550ed5392e84be7232eb2e0026d10d2a1a7b581e7aa3d27398493a and its baseline snapshot, not the candidate. The Apple material is only a recorded-reference run observation motivating the workflow amendment; both reserved time-limited reports explicitly state that no Apple research was performed. This approval therefore signifies readiness to request a separate explicit adoption decision, not adoption, retention, installation, rollback, pointer modification, or a claim of external research validation.",
+      "severity": "minor",
+      "delivery_blocking": false,
+      "evidence_refs": [
+        "C:/Users/Lenovo/.kimi-code/zxy-evolution/active-release.json (package_id 0.1.1+585883380d550ed5392e84be7232eb2e0026d10d2a1a7b581e7aa3d27398493a; snapshot_path C:/Users/Lenovo/.kimi-code/zxy-evolution/releases/0.1.1+585883380d550ed5392e84be7232eb2e0026d10d2a1a7b581e7aa3d27398493a)",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/workflow-atomic-0.1.2/evidence.json (sha256 252608830bb977ba5ee742462dd7c93d874f855120add282b6af432de9e2b139; evidence_label recorded-reference)",
+        "C:/Users/Lenovo/.kimi-code/zxy-evolution/evidence/signal-6fef4d3b3e08b1e8c109663e/signal.json (signal-6fef4d3b3e08b1e8c109663e; evidence sha256 252608830bb977ba5ee742462dd7c93d874f855120add282b6af432de9e2b139)",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/workflow-atomic-0.1.2/live/reserved-time-limited-delivery-v2-baseline-report.md (sha256 1348572eede9a4c3fb2b37fbf10042722c6f6a1475097e8db10d3b1b3d8e18d7)",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/workflow-atomic-0.1.2/live/reserved-time-limited-delivery-v2-candidate-report.md (sha256 a7d93681d3ca1760769cbee0e42fa76c44278a25920941965b5a1daa5c08db9e)"
+      ]
+    }
+  ],
+  "evidence_label": "live",
+  "reviewed_at": "2026-12-13T14:29:44Z"
+}

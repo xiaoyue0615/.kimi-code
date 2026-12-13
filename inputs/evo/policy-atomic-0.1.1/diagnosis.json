@@ -1,0 +1,17 @@
+{
+  "schema_version": "zxy.evo-diagnosis/v1",
+  "signal_id": "signal-ec027d9f83b75aa7ce9265a4",
+  "weakness_id": "evo-bounded-candidate-cannot-review-atomic-workflow-changes",
+  "analyst_identity": "kimi-main-policy-amendment-0.1.1",
+  "reusable_weakness": "The bounded six-file candidate rule cannot represent one coherent multi-file workflow amendment without splitting interdependent behavior and documentation across releases.",
+  "root_cause": "Evo diagnosis and candidate creation recognize only the v1 bounded schema and apply one global six-file maximum without an atomic review mode or exact whitelist requirement.",
+  "allowed_paths": [
+    "runtime/evo.py",
+    "skills/evo/SKILL.md",
+    "kimi.plugin.json"
+  ],
+  "max_changed_files": 3,
+  "max_changed_bytes": 262144,
+  "development_case_ids": ["dev-atomic-candidate-governance"],
+  "rationale": "Introduce opt-in v2 atomic diagnoses for future seven-to-twenty-four-file candidates while reviewing this amendment itself through the existing v1 three-file bound. Preserve complete diff hashes, byte limits, evidence, matched evaluation, independent review, explicit adoption, rollback, and normal research-workflow isolation."
+}

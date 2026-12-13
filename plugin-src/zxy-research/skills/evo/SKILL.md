@@ -32,7 +32,9 @@ python "$RUNTIME" evo-capture --workspace-root "$WORKSPACE_ROOT" --release-root 
   --evidence "<explicit-evidence-manifest-path>" --observation "<optional command observation>"
 ```
 
-Diagnose exactly one reusable weakness from the captured signal. Write a new `zxy.evo-diagnosis/v1` request outside immutable Evo records with the signal ID, weakness and analyst identities, root cause, rationale, bounded allowed package paths and change limits, and development case IDs. Reserved cases cannot be used for diagnosis or tuning. Then record it:
+Diagnose exactly one reusable weakness from the captured signal. Write a new `zxy.evo-diagnosis/v1` request outside immutable Evo records with the signal ID, weakness and analyst identities, root cause, rationale, bounded allowed package paths and change limits, and development case IDs. Reserved cases cannot be used for diagnosis or tuning. V1 diagnoses remain bounded to at most six files and support policy amendments being reviewed under the existing process.
+
+For an interrelated atomic change that cannot be split or reduced without omitting necessary work, use `zxy.evo-diagnosis/v2` with `candidate_mode: atomic`, a nonempty `atomic_rationale`, an exact path whitelist, and development coverage for the affected behavior. Atomic mode requires 7–24 changed files; `bounded` V2 mode retains the six-file limit. Every changed file must be necessary to the single diagnosed weakness. Atomic mode does not permit unrelated edits, partial delivery, broader evidence exceptions, or reduced review. Then record either schema:
 
 ```bash
 python "$RUNTIME" evo-diagnose --workspace-root "$WORKSPACE_ROOT" --release-root "$RELEASE_ROOT" \
@@ -42,7 +44,7 @@ python "$RUNTIME" evo-diagnose --workspace-root "$WORKSPACE_ROOT" --release-root
 
 ## Create and evaluate a bounded candidate
 
-Preserve the baseline and completed files. Copy the baseline to a new staging directory and change only paths allowed by the diagnosis, with at most 6 changed files and 262,144 changed bytes. Increase the numeric `major.minor.patch` version. Declare the complete before/after path hashes and a reason for every change in a `zxy.evo-candidate-change/v1` manifest. Undeclared additions, removals, or edits reject the candidate.
+Preserve the baseline and completed files. Copy the baseline to a new staging directory and change only paths allowed by the diagnosis. Bounded candidates allow at most 6 changed files. Atomic V2 candidates allow 7–24 changed files and their complete diff must exactly equal the declared path whitelist. Both modes retain the 262,144 changed-byte limit. Increase the numeric `major.minor.patch` version. Declare the complete before/after path hashes and a reason for every change in a `zxy.evo-candidate-change/v1` manifest. Undeclared additions, removals, edits, excess whitelist entries, missing atomic rationale, and unrelated changes reject the candidate.
 
 ```bash
 python "$RUNTIME" evo-candidate --workspace-root "$WORKSPACE_ROOT" --release-root "$RELEASE_ROOT" \
@@ -94,3 +96,7 @@ python "$RUNTIME" evo-rollback --workspace-root "$WORKSPACE_ROOT" --release-root
 ```
 
 Rollback verifies and restores the retained prior release snapshot; it does not rewrite old runs. Old runs remain bound to their original package and require explicit validated migration when their bound release differs. Report all unexecuted model comparisons, independent live reviews, host installations, and rollback exercises as `pending` or `blocked`.
+
+## Research-workflow isolation
+
+Evo diagnosis modes and atomic candidates are plugin-development mechanisms only. Normal `/zxy:start` research must never automatically trigger Evo signal capture, diagnosis, candidate generation, matched evaluation, or independent review. Do not add Evo calls to research Agents, the research Controller, plugin hooks, or the start Skill. The amendment must not increase normal research token consumption, Agent calls, review rounds, or budgets.

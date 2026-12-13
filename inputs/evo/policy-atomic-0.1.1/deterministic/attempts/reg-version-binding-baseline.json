@@ -1,0 +1,16 @@
+{
+  "case_id": "reg-version-binding",
+  "command": [
+    "D:\\LeStoreDownload\\Python\\python.exe",
+    "-m",
+    "unittest",
+    "-v",
+    "test_updates.ReleaseTests.test_old_run_blocks_new_adoption_new_run_adopts_and_migration_is_explicit"
+  ],
+  "log_path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\reg-version-binding-baseline.log",
+  "log_sha256": "4e129cae98a1acd2beb89c883fda7ccc687d4343d7e6a4b6e05d0a57341de15a",
+  "package_id": "0.1.0+c3e4c54b21e5642d20ac1d3035aa60543d2d0c3bf384b955bdff504155493784",
+  "returncode": 0,
+  "side": "baseline",
+  "status": "passed"
+}

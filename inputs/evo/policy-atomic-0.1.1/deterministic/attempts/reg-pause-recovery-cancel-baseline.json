@@ -1,0 +1,18 @@
+{
+  "case_id": "reg-pause-recovery-cancel",
+  "command": [
+    "D:\\LeStoreDownload\\Python\\python.exe",
+    "-m",
+    "unittest",
+    "-v",
+    "test_controller.ControllerTests.test_pause_at_collection_boundary_resume_and_terminal_cancel",
+    "test_storage_recovery.StorageRecoveryTests.test_interrupted_mutation_reconciles_trace_and_artifact_tails",
+    "test_storage_recovery.StorageRecoveryTests.test_referenced_artifact_hash_mismatch_blocks_recovery"
+  ],
+  "log_path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\reg-pause-recovery-cancel-baseline.log",
+  "log_sha256": "02c3a6cca88b04be83a85a775d01c832abe9fa17b96e980e4ecc500e98e02354",
+  "package_id": "0.1.0+c3e4c54b21e5642d20ac1d3035aa60543d2d0c3bf384b955bdff504155493784",
+  "returncode": 0,
+  "side": "baseline",
+  "status": "passed"
+}

@@ -1,0 +1,16 @@
+{
+  "case_id": "reserved-consolidated-review-v2",
+  "side": "baseline",
+  "package_id": "0.1.1+585883380d550ed5392e84be7232eb2e0026d10d2a1a7b581e7aa3d27398493a",
+  "candidate_sha256": "candidate-b",
+  "evidence_snapshot_id": "evidence-a",
+  "material_concerns": [],
+  "specialist_requests": [
+    "source-critic",
+    "calculation-critic",
+    "valuation-critic",
+    "analytical-critic"
+  ],
+  "findings": [],
+  "unresolved_issues": []
+}

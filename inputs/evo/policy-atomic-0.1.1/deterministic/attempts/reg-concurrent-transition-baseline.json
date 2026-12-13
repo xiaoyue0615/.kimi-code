@@ -1,0 +1,16 @@
+{
+  "case_id": "reg-concurrent-transition",
+  "command": [
+    "D:\\LeStoreDownload\\Python\\python.exe",
+    "-m",
+    "unittest",
+    "-v",
+    "test_controller.ControllerTests.test_two_threads_with_same_revision_yield_exactly_one_dispatch"
+  ],
+  "log_path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\reg-concurrent-transition-baseline.log",
+  "log_sha256": "c6202488a1a165cf5730742900767a22aca512768aca8a438d1dc5848120a4f4",
+  "package_id": "0.1.0+c3e4c54b21e5642d20ac1d3035aa60543d2d0c3bf384b955bdff504155493784",
+  "returncode": 0,
+  "side": "baseline",
+  "status": "passed"
+}

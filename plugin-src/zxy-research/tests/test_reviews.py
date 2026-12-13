@@ -16,10 +16,17 @@ class ReviewPolicyTests(unittest.TestCase):
     def tearDown(self):
         self.temporary.cleanup()
 
-    def test_missing_critic_blocks_round_completion(self):
+    def test_missing_requested_specialist_blocks_round_completion(self):
         self.harness.prepare_first_review()
-        dispatched = self.harness.dispatch("source-critic")
-        self.harness.submit(dispatched)
+        dispatched = self.harness.dispatch("critic-lead")
+        self.harness.submit(dispatched, artifact_override={
+            "material_concerns": [{
+                "critic_role": "source-critic",
+                "issue": "Source evidence needs targeted review",
+                "evidence_refs": ["synthetic-evidence"],
+            }],
+            "specialist_requests": ["source-critic"],
+        })
         revision = self.harness.revision()
         with self.assertRaises(ValidationError):
             self.harness.controller.complete_review(revision)
@@ -28,7 +35,7 @@ class ReviewPolicyTests(unittest.TestCase):
 
     def test_critic_candidate_identity_mismatch_is_quarantined(self):
         self.harness.prepare_first_review()
-        dispatched = self.harness.dispatch("source-critic")
+        dispatched = self.harness.dispatch("critic-lead")
         revision = self.harness.revision()
         result = self.harness.submit(
             dispatched,
@@ -44,7 +51,9 @@ class ReviewPolicyTests(unittest.TestCase):
             "source-critic": [self.harness.finding("source-finding")],
             "calculation-critic": [self.harness.finding("calculation-finding", category="calculation")],
         }
-        first = self.harness.review_round(findings)
+        first = self.harness.review_round(
+            findings, specialist_requests=["source-critic", "calculation-critic"],
+        )
         self.assertEqual(first["review_status"], "blocking-findings")
         self.assertEqual(first["repair_queue"], ["data-researcher", "financial-analyst"])
         self.assertEqual(self.harness.checkpoint()["completed_review_rounds"], 1)
@@ -69,7 +78,10 @@ class ReviewPolicyTests(unittest.TestCase):
                 "status": "resolved",
                 "resolution_artifact_id": checkpoint["findings"][finding_id]["resolution_artifact_id"],
             }]
-        second = self.harness.review_round(verifications_by_role=verifications)
+        second = self.harness.review_round(
+            verifications_by_role=verifications,
+            specialist_requests=["source-critic", "calculation-critic"],
+        )
         self.assertEqual(second["review_status"], "clean")
         self.assertEqual(second["clean_review_streak"], 1)
         self.assertEqual(self.harness.checkpoint()["completed_review_rounds"], 2)
@@ -86,7 +98,11 @@ class ReviewPolicyTests(unittest.TestCase):
 
     def test_unverified_repair_cannot_become_clean_or_delivered(self):
         self.harness.prepare_first_review()
-        self.harness.review_round({"source-critic": [self.harness.finding("source-finding")]})
+        finding = self.harness.finding("source-finding")
+        self.harness.review_round(
+            {"critic-lead": [finding]},
+            finding_tasks_by_role={"critic-lead": {"source-finding": "data-researcher"}},
+        )
         self.harness.dispatch_and_submit("data-researcher")
         self.harness.integrate()
         result = self.harness.review_round()
@@ -97,7 +113,10 @@ class ReviewPolicyTests(unittest.TestCase):
 
     def test_only_originating_specialist_critic_can_verify_repair(self):
         self.harness.prepare_first_review()
-        self.harness.review_round({"source-critic": [self.harness.finding("source-finding")]})
+        self.harness.review_round(
+            {"source-critic": [self.harness.finding("source-finding")]},
+            specialist_requests=["source-critic"],
+        )
         self.harness.dispatch_and_submit("data-researcher")
         self.harness.integrate()
         resolution_id = self.harness.checkpoint()["findings"]["source-finding"]["resolution_artifact_id"]
@@ -106,9 +125,16 @@ class ReviewPolicyTests(unittest.TestCase):
             "status": "resolved",
             "resolution_artifact_id": resolution_id,
         }]
-        for role in ("source-critic", "calculation-critic", "valuation-critic"):
-            self.harness.submit(self.harness.dispatch(role))
-        dispatched = self.harness.dispatch("analytical-critic")
+        lead = self.harness.dispatch("critic-lead")
+        self.harness.submit(lead, artifact_override={
+            "material_concerns": [{
+                "critic_role": "valuation-critic",
+                "issue": "Targeted review requested for the repair",
+                "evidence_refs": ["synthetic-evidence"],
+            }],
+            "specialist_requests": ["valuation-critic"],
+        })
+        dispatched = self.harness.dispatch("valuation-critic")
         revision = self.harness.revision()
         rejected = self.harness.submit(dispatched, finding_verifications=verification)
         self.assertEqual(rejected["delivery_status"], "quarantined")
@@ -118,9 +144,10 @@ class ReviewPolicyTests(unittest.TestCase):
     def test_open_minor_finding_blocks_review_until_dispositioned(self):
         self.harness.prepare_first_review()
         finding = self.harness.finding("minor-finding", severity="minor")
-        for role in ("source-critic", "calculation-critic", "valuation-critic"):
-            self.harness.submit(self.harness.dispatch(role))
-        self.harness.submit(self.harness.dispatch("analytical-critic"), findings=[finding])
+        dispatched = self.harness.dispatch("critic-lead")
+        self.harness.submit(
+            dispatched, findings=[finding], finding_tasks={"minor-finding": "business-analyst"},
+        )
         with self.assertRaises(ValidationError):
             self.harness.controller.complete_review(self.harness.revision())
         self.assertEqual(self.harness.checkpoint()["completed_review_rounds"], 0)
@@ -131,7 +158,9 @@ class ReviewPolicyTests(unittest.TestCase):
             "minor-finding", severity="minor", status="accepted_minor",
             resolution_artifact_id="documented-disposition",
         )
-        first = self.harness.review_round({"analytical-critic": [finding]})
+        first = self.harness.review_round(
+            {"analytical-critic": [finding]}, specialist_requests=["analytical-critic"],
+        )
         self.assertEqual(first["review_status"], "clean")
         second = self.harness.review_round()
         self.assertEqual(second["clean_review_streak"], 2)
@@ -144,7 +173,11 @@ class ReviewPolicyTests(unittest.TestCase):
         self.harness.prepare_first_review()
         first = self.harness.review_round()
         self.assertEqual(first["clean_review_streak"], 1)
-        self.harness.review_round({"source-critic": [self.harness.finding("late-finding")]})
+        finding = self.harness.finding("late-finding")
+        self.harness.review_round(
+            {"critic-lead": [finding]},
+            finding_tasks_by_role={"critic-lead": {"late-finding": "data-researcher"}},
+        )
         self.harness.dispatch_and_submit("data-researcher")
         self.harness.integrate()
         checkpoint = self.harness.checkpoint()
@@ -153,7 +186,7 @@ class ReviewPolicyTests(unittest.TestCase):
             "status": "resolved",
             "resolution_artifact_id": checkpoint["findings"]["late-finding"]["resolution_artifact_id"],
         }]
-        third = self.harness.review_round(verifications_by_role={"source-critic": verification})
+        third = self.harness.review_round(verifications_by_role={"critic-lead": verification})
         self.assertEqual(third["status"], "EXHAUSTED")
         self.assertEqual(self.harness.checkpoint()["completed_review_rounds"], 3)
         self.assertEqual(self.harness.checkpoint()["clean_review_streak"], 1)

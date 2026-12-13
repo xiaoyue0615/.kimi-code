@@ -1,0 +1,16 @@
+{
+  "case_id": "dev-incorrect-calculations",
+  "command": [
+    "D:\\LeStoreDownload\\Python\\python.exe",
+    "-m",
+    "unittest",
+    "-v",
+    "test_calculations.CriticRecalculationTests.test_three_wrong_analyst_ratios_are_found_independently"
+  ],
+  "log_path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\dev-incorrect-calculations-candidate.log",
+  "log_sha256": "074e697c4970d5a7d3abbd64a54afdb1cffaf3cb5fe4ee19b7a525ff92bc4852",
+  "package_id": "0.1.1+585883380d550ed5392e84be7232eb2e0026d10d2a1a7b581e7aa3d27398493a",
+  "returncode": 0,
+  "side": "candidate",
+  "status": "passed"
+}

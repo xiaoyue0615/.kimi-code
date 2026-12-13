@@ -1,0 +1,26 @@
+{
+  "schema_version": "zxy.evo-evidence/v1",
+  "evidence_id": "workflow-atomic-0.1.2",
+  "project_id": "researchdemo",
+  "project_root": "C:/Users/Lenovo/ZXY-Research/researchdemo",
+  "run_id": "aapl-fy2026-20261213-01",
+  "case_id": "workflow-optimization-atomic-delivery",
+  "package_id": "0.1.1+585883380d550ed5392e84be7232eb2e0026d10d2a1a7b581e7aa3d27398493a",
+  "state": {
+    "state_id": "aapl-fy2026-20261213-01-checkpoint",
+    "path": ".research/runs/aapl-fy2026-20261213-01/checkpoint.json",
+    "sha256": "821a2b38c3319fce0370798d1b0624f500e6754022d196d2c5d2521d814ab525"
+  },
+  "artifacts": [
+    {
+      "artifact_id": "aapl-fy2026-20261213-01-events",
+      "path": ".research/runs/aapl-fy2026-20261213-01/events.jsonl",
+      "sha256": "0970879108a89bb58011c329a53d660068c77689a32a68a6b1d7bdbcb35af7f3"
+    }
+  ],
+  "observation": "The previously investigated Apple run established the need for bounded research scopes, dynamic time-budget finalization, consolidated review, concise Agent handoffs, and comparable-first valuation. The interrelated implementation and documentation now form one reviewed sixteen-file workflow amendment.",
+  "correction": "Advance the existing tested workflow optimizations as version 0.1.2 using the newly adopted atomic candidate policy, without redesigning the architecture or weakening evidence, evaluation, review, or adoption gates.",
+  "source_kind": "run_observation",
+  "timestamp": "2026-12-13T14:16:01Z",
+  "evidence_label": "recorded-reference"
+}

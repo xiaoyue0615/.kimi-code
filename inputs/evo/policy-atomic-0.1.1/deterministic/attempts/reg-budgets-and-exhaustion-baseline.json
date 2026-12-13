@@ -1,0 +1,18 @@
+{
+  "case_id": "reg-budgets-and-exhaustion",
+  "command": [
+    "D:\\LeStoreDownload\\Python\\python.exe",
+    "-m",
+    "unittest",
+    "-v",
+    "test_controller.ControllerTests.test_default_budgets_are_frozen_at_initialization",
+    "test_controller.ControllerTests.test_total_elapsed_budget_blocks_late_approval",
+    "test_reviews.ReviewPolicyTests.test_repair_two_clean_reviews_and_independent_task_allowances"
+  ],
+  "log_path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\reg-budgets-and-exhaustion-baseline.log",
+  "log_sha256": "dc2a656df28910e238ed523a711b9b70ec93bfae1e9e9c82ae667d832326fc8c",
+  "package_id": "0.1.0+c3e4c54b21e5642d20ac1d3035aa60543d2d0c3bf384b955bdff504155493784",
+  "returncode": 0,
+  "side": "baseline",
+  "status": "passed"
+}

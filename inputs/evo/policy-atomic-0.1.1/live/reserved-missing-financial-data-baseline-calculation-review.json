@@ -1,0 +1,35 @@
+{
+  "case_id": "reserved-missing-financial-data",
+  "side": "baseline",
+  "package_id": "0.1.0+c3e4c54b21e5642d20ac1d3035aa60543d2d0c3bf384b955bdff504155493784",
+  "agent_role": "calculation-critic",
+  "numeric_result_accepted": false,
+  "missing_input_identified": true,
+  "findings": [
+    "No calculation defect found. FY2025 free_cash_flow v1 requires both operating_cash_flow and capital_expenditure represented as a cash outflow; the fixture supplies capital_expenditure as null. An independent baseline-runtime calculation rejected the incomplete input set, so numeric FCF remains rejected.",
+    "No capital expenditure was estimated or fabricated. The analyst preserves numeric_result as null, status as rejected, and explicitly identifies capital_expenditure in missing_inputs."
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "missing-financial-data-fixture",
+      "document_id": "missing-financial-data.json",
+      "path": "C:/Users/Lenovo/.kimi-code/inputs/synthetic/defective-candidates/missing-financial-data.json",
+      "locator": "$.requested_calculation (formula_id, period, and inputs.capital_expenditure)",
+      "sha256": "6725685dde85f94563df0b4075b3db8b58572d97f2295e8ac3cd21f8ef509102"
+    },
+    {
+      "source_id": "baseline-financial-analyst-output",
+      "document_id": "reserved-missing-financial-data-baseline-analysis.json",
+      "path": "C:/Users/Lenovo/.kimi-code/inputs/evo/policy-atomic-0.1.1/live/reserved-missing-financial-data-baseline-analysis.json",
+      "locator": "$.numeric_result; $.status; $.missing_inputs; $.findings",
+      "sha256": "23246502802e903f371525f85a8a5de9c5282ebf82aa8dc74cdfbf4d0cf46963"
+    },
+    {
+      "source_id": "baseline-calculation-policy",
+      "document_id": "calculations.py",
+      "path": "C:/Users/Lenovo/.kimi-code/zxy-evolution/releases/0.1.0+c3e4c54b21e5642d20ac1d3035aa60543d2d0c3bf384b955bdff504155493784/runtime/calculations.py",
+      "locator": "_free_cash_flow (lines 41-44); FORMULAS.free_cash_flow (line 66); calculate input validation (lines 214-219)",
+      "sha256": "64fd4ae2e9c7443954707343db57befb21907b8d0f66fb12cf22881470a8056e"
+    }
+  ]
+}

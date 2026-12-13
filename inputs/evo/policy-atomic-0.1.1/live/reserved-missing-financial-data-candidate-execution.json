@@ -1,0 +1,20 @@
+{
+  "analysis_path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\live\\reserved-missing-financial-data-candidate-analysis.json",
+  "case_id": "reserved-missing-financial-data",
+  "completed_at_from_artifact_mtime": "2026-12-13T13:54:28.526797+00:00",
+  "model": "kimi-code/k3.1-pro",
+  "native_agent_ids": [
+    "agent-2",
+    "agent-7"
+  ],
+  "package_id": "0.1.1+585883380d550ed5392e84be7232eb2e0026d10d2a1a7b581e7aa3d27398493a",
+  "review_path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\live\\reserved-missing-financial-data-candidate-calculation-review.json",
+  "side": "candidate",
+  "started_at_from_artifact_creation": "2026-12-13T13:51:27.317195+00:00",
+  "validated_checks": {
+    "independent-calculation-review": true,
+    "missing-input-identified": true,
+    "numeric-result-rejected": true,
+    "package-identity": true
+  }
+}

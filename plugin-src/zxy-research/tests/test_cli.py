@@ -85,7 +85,7 @@ class ControllerCliTests(unittest.TestCase):
         return self.common(
             "init",
             "--brief", str(RESOURCES / "base-company/brief.md"),
-            "--config", str(RESOURCES / "base-company/config.json"),
+            "--config", str(self.harness.config_path),
             "--input", str(RESOURCES / "base-company/source-snapshot.json"),
             "--package", str(adopted["package_root"] if adopted else PLUGIN_ROOT / "kimi.plugin.json"),
             "--package-id", adopted["release"]["package_id"] if adopted else self.harness.package_id,
@@ -194,11 +194,10 @@ class ControllerCliTests(unittest.TestCase):
         )
         self.assertEqual(integrated["phase"], "REVIEW")
         for expected_round in (1, 2):
-            for role in ("source-critic", "calculation-critic", "valuation-critic", "analytical-critic"):
-                dispatched = self.dispatch()
-                self.assertEqual(dispatched["request"]["role"], role)
-                self.assertEqual(dispatched["request"]["round"], expected_round)
-                self.submit(dispatched)
+            dispatched = self.dispatch()
+            self.assertEqual(dispatched["request"]["role"], "critic-lead")
+            self.assertEqual(dispatched["request"]["round"], expected_round)
+            self.submit(dispatched)
             review = self.common(
                 "complete-review", "--expected-revision", str(self.harness.revision()),
             )
@@ -214,6 +213,20 @@ class ControllerCliTests(unittest.TestCase):
         self.assertEqual(approved["status"], "COMPLETED")
         self.assertEqual(approved["outcome"]["financial_conclusion"], "negative")
         self.assertEqual(approved["approval"]["identity"], "cli-human-reviewer")
+
+    def test_time_limited_finalize_and_deadline_operations_through_cli(self):
+        self.initialize()
+        dispatched = self.dispatch()
+        self.assertIn("effective_deadline_at", dispatched)
+        report = self.harness.write_time_limited_report()
+        finalized = self.common(
+            "finalize", "--expected-revision", str(self.harness.revision()), "--report", str(report),
+        )
+        self.assertEqual(finalized["status"], "COMPLETED")
+        self.assertEqual(finalized["outcome"]["workflow_status"], "time_limited")
+        terminal = self.common("enforce-deadline")
+        self.assertEqual(terminal["status"], "COMPLETED")
+        self.assertIsNone(terminal["next"])
 
 
 if __name__ == "__main__":

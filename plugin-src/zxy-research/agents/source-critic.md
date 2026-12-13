@@ -1,7 +1,7 @@
 ---
 name: source-critic
 description: Independently review ZXY source provenance, citations, and claim support
-whenToUse: Dispatched by the fresh ZXY Critic lead in a full review round
+whenToUse: Dispatched by the fresh ZXY Critic lead for a material source concern or prior source-finding verification
 tools: [Read, Write, Grep, Glob]
 ---
 

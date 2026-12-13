@@ -1,7 +1,7 @@
 ---
 name: valuation-critic
 description: Independently review ZXY valuation applicability, assumptions, and sensitivity
-whenToUse: Dispatched by the fresh ZXY Critic lead in a full review round
+whenToUse: Dispatched by the fresh ZXY Critic lead for a material valuation concern or prior valuation-finding verification
 tools: [Read, Write, Bash]
 ---
 

@@ -1,0 +1,32 @@
+{
+  "schema_version": "zxy.evo-diagnosis/v2",
+  "signal_id": "signal-6fef4d3b3e08b1e8c109663e",
+  "weakness_id": "research-workflow-budget-scope-and-review-delivery",
+  "analyst_identity": "kimi-main-workflow-amendment-0.1.2",
+  "reusable_weakness": "The baseline research workflow can wait on excessive inherited budgets, repeat work across specialists, require unnecessary specialist reviews, and exhaust without consolidating a usable report.",
+  "root_cause": "The adopted baseline retains the older Controller budgets and review orchestration, while Agent and Skill guidance does not consistently enforce bounded collection, consolidated handoffs, comparable-first valuation, or adaptive finalization.",
+  "allowed_paths": [
+    "agents/analytical-critic.md",
+    "agents/business-analyst.md",
+    "agents/calculation-critic.md",
+    "agents/critic-lead.md",
+    "agents/data-researcher.md",
+    "agents/financial-analyst.md",
+    "agents/research-lead.md",
+    "agents/source-critic.md",
+    "agents/valuation-analyst.md",
+    "agents/valuation-critic.md",
+    "kimi.plugin.json",
+    "runtime/cli.py",
+    "runtime/controller.py",
+    "skills/research-methods/SKILL.md",
+    "skills/review-policy/SKILL.md",
+    "skills/start/SKILL.md"
+  ],
+  "max_changed_files": 16,
+  "max_changed_bytes": 262144,
+  "development_case_ids": ["dev-workflow-delivery-optimization"],
+  "rationale": "Reuse the previously approved and tested workflow changes as one atomic candidate, preserving all eleven Agents, the Controller architecture, evidence tracking, pause/resume, Release binding, and explicit human approval.",
+  "candidate_mode": "atomic",
+  "atomic_rationale": "These sixteen files form one indivisible workflow amendment: Controller and CLI enforce the budget and review behavior, Agent profiles define the corresponding specialist contracts, Skills bind the orchestration and evidence rules, and the manifest identifies the resulting version. Splitting them would create inconsistent runtime and instruction combinations."
+}

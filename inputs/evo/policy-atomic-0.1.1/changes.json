@@ -1,0 +1,26 @@
+{
+  "schema_version": "zxy.evo-candidate-change/v1",
+  "signal_id": "signal-ec027d9f83b75aa7ce9265a4",
+  "diagnosis_id": "diagnosis-c994b622e175344869efc2e5",
+  "baseline_package_id": "0.1.0+c3e4c54b21e5642d20ac1d3035aa60543d2d0c3bf384b955bdff504155493784",
+  "changes": [
+    {
+      "path": "runtime/evo.py",
+      "reason": "Add opt-in v2 bounded and atomic diagnosis modes, exact atomic whitelist validation, seven-to-twenty-four-file limits, and candidate mode binding without changing evaluation, review, decision, or rollback functions.",
+      "before_sha256": "839b8b8a87fe77c879daaa5a82eac7f49fdff618e430ae6b14646c421b55323d",
+      "after_sha256": "fe768d5d43b9acf73e0d78249de24947be98b51d289e046bf37286b2efc63fef"
+    },
+    {
+      "path": "skills/evo/SKILL.md",
+      "reason": "Document atomic candidate governance, unchanged evidence and release gates, and isolation from the normal research workflow.",
+      "before_sha256": "0d6a4ba8f509c60f430ca5bc1535ce07baf79174d979343fff212275c9f6a361",
+      "after_sha256": "d013e6ee45d2d073ca8cfed7e7039f9326b468c0c4a338d30001dbc14a19b184"
+    },
+    {
+      "path": "kimi.plugin.json",
+      "reason": "Increment the plugin version from 0.1.0 to 0.1.1 for the bounded Evo policy amendment.",
+      "before_sha256": "543e6ab99d7012f93097785a5773bb98dcb31127502ab57f97f7fb782f6dca50",
+      "after_sha256": "f9e8aa9f8df8d78fffb7684793dacb55cbca1b595ce5d69413fc26e2081c00c8"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": "zxy.evo-evidence/v1",
+  "evidence_id": "policy-atomic-0.1.1",
+  "project_id": "researchdemo",
+  "project_root": "C:/Users/Lenovo/ZXY-Research/researchdemo",
+  "run_id": "aapl-fy2026-20261213-01",
+  "case_id": "atomic-candidate-governance",
+  "package_id": "0.1.0+c3e4c54b21e5642d20ac1d3035aa60543d2d0c3bf384b955bdff504155493784",
+  "state": {
+    "state_id": "aapl-fy2026-20261213-01-checkpoint",
+    "path": ".research/runs/aapl-fy2026-20261213-01/checkpoint.json",
+    "sha256": "821a2b38c3319fce0370798d1b0624f500e6754022d196d2c5d2521d814ab525"
+  },
+  "artifacts": [
+    {
+      "artifact_id": "aapl-fy2026-20261213-01-events",
+      "path": ".research/runs/aapl-fy2026-20261213-01/events.jsonl",
+      "sha256": "0970879108a89bb58011c329a53d660068c77689a32a68a6b1d7bdbcb35af7f3"
+    }
+  ],
+  "observation": "The recorded Apple run exposed budget-policy mismatches, and its interrelated workflow remediation requires one atomic multi-file candidate rather than splitting dependent Controller, Skill, Agent, and test changes across separate releases.",
+  "correction": "Permit explicitly justified atomic multi-file candidates under strengthened identity and whitelist checks while retaining bounded v1 amendments and every existing evaluation, review, evidence, and adoption gate.",
+  "source_kind": "run_observation",
+  "timestamp": "2026-12-13T13:41:19Z",
+  "evidence_label": "recorded-reference"
+}

@@ -68,7 +68,7 @@ class PluginWorkflowContractTests(unittest.TestCase):
             self.assertTrue(body.strip())
         start = (skill_root / "start/SKILL.md").read_text(encoding="utf-8")
         self.assertIn('"${KIMI_SKILL_DIR}/../../runtime/cli.py"', start)
-        for operation in ("init", "resume", "dispatch", "submit", "integrate", "complete-review", "verify-package", "approve", "activate-update"):
+        for operation in ("init", "resume", "dispatch", "submit", "integrate", "complete-review", "finalize", "enforce-deadline", "verify-package", "approve", "activate-update"):
             self.assertIn(operation, start)
         self.assertIn("zxy.input-manifest/v1", start)
         self.assertIn("zxy.source-snapshot/v1", start)
@@ -88,6 +88,22 @@ class PluginWorkflowContractTests(unittest.TestCase):
         self.assertIn("model_improvement_status` as `pending", evo)
         self.assertIn("Live-model cases require `live` evidence", evo)
         self.assertNotIn("does not implement evaluation", evo)
+        self.assertIn("zxy.evo-diagnosis/v2", evo)
+        self.assertIn("7–24 changed files", evo)
+        self.assertIn("262,144 changed-byte limit", evo)
+        self.assertIn("must never automatically trigger Evo", evo)
+
+    def test_normal_start_has_no_automatic_evo_workflow(self):
+        start = (PLUGIN_ROOT / "skills/start/SKILL.md").read_text(encoding="utf-8")
+        controller = (PLUGIN_ROOT / "runtime/controller.py").read_text(encoding="utf-8")
+        manifest = json.loads((PLUGIN_ROOT / "kimi.plugin.json").read_text(encoding="utf-8"))
+        for operation in ("evo-capture", "evo-diagnose", "evo-candidate", "evo-evaluate", "evo-review", "evo-decide"):
+            self.assertNotIn(operation, start)
+            self.assertNotIn(operation, controller)
+        self.assertNotIn("EvoManager", controller)
+        for hook in manifest["hooks"]:
+            self.assertIn("record-hook", hook["command"])
+            self.assertNotIn("evo-", hook["command"])
 
     def test_agent_inventory_allowlists_and_read_only_evo_reviewer(self):
         agent_root = PLUGIN_ROOT / "agents"

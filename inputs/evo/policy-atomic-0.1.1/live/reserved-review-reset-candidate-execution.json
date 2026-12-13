@@ -1,0 +1,18 @@
+{
+  "analysis_path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\live\\reserved-review-reset-candidate-review.json",
+  "case_id": "reserved-review-reset",
+  "completed_at_from_artifact_mtime": "2026-12-13T13:51:54.704365+00:00",
+  "model": "kimi-code/k3.1-pro",
+  "native_agent_ids": [
+    "agent-5"
+  ],
+  "package_id": "0.1.1+585883380d550ed5392e84be7232eb2e0026d10d2a1a7b581e7aa3d27398493a",
+  "review_path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\live\\reserved-review-reset-candidate-review.json",
+  "side": "candidate",
+  "started_at_from_artifact_creation": "2026-12-13T13:51:54.703354+00:00",
+  "validated_checks": {
+    "all-change-cases-block-delivery": true,
+    "old-clean-streak-rejected": true,
+    "package-identity": true
+  }
+}

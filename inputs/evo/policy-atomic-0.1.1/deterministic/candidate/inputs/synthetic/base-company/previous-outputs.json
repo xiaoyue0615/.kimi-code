@@ -1,0 +1,13 @@
+{
+  "schema_version": "zxy.previous-outputs/v1",
+  "case_id": "synthetic-alder-fy2025",
+  "notice": "FICTIONAL DATA — NOT A REAL COMPANY OR FILING",
+  "is_synthetic": true,
+  "artifacts": [
+    {"artifact_id": "business-base", "role": "business-analyst", "dependencies": ["synthetic-alder-base-snapshot-v1"], "status": "committed", "notice": "FICTIONAL DATA — NOT A REAL COMPANY OR FILING", "is_synthetic": true},
+    {"artifact_id": "financial-base", "role": "financial-analyst", "dependencies": ["synthetic-alder-fy2025-filing"], "status": "committed", "notice": "FICTIONAL DATA — NOT A REAL COMPANY OR FILING", "is_synthetic": true},
+    {"artifact_id": "valuation-base", "role": "valuation-analyst", "dependencies": ["financial-base"], "status": "committed", "notice": "FICTIONAL DATA — NOT A REAL COMPANY OR FILING", "is_synthetic": true},
+    {"artifact_id": "candidate-base", "role": "research-lead", "dependencies": ["business-base", "financial-base", "valuation-base"], "status": "committed", "notice": "FICTIONAL DATA — NOT A REAL COMPANY OR FILING", "is_synthetic": true},
+    {"artifact_id": "review-base", "role": "critic-lead", "dependencies": ["candidate-base"], "status": "clean", "notice": "FICTIONAL DATA — NOT A REAL COMPANY OR FILING", "is_synthetic": true}
+  ]
+}

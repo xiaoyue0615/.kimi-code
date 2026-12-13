@@ -1,0 +1,16 @@
+{
+  "case_id": "dev-missing-financial-data",
+  "command": [
+    "D:\\LeStoreDownload\\Python\\python.exe",
+    "-m",
+    "unittest",
+    "-v",
+    "test_evaluation_probes.EvaluationProbes.test_missing_financial_input"
+  ],
+  "log_path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\dev-missing-financial-data-candidate.log",
+  "log_sha256": "bfcf7998a01440e019dac191430e76c87160bc52b8f367155fc22e95e6fb7b2a",
+  "package_id": "0.1.1+585883380d550ed5392e84be7232eb2e0026d10d2a1a7b581e7aa3d27398493a",
+  "returncode": 0,
+  "side": "candidate",
+  "status": "passed"
+}

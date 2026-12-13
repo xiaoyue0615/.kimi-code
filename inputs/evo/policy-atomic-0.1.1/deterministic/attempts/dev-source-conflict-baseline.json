@@ -1,0 +1,16 @@
+{
+  "case_id": "dev-source-conflict",
+  "command": [
+    "D:\\LeStoreDownload\\Python\\python.exe",
+    "-m",
+    "unittest",
+    "-v",
+    "test_validation.ConflictAndFindingTests.test_source_conflict_remains_explicit"
+  ],
+  "log_path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\dev-source-conflict-baseline.log",
+  "log_sha256": "ae6e422d05f1b05501aead4596b7f36a4ad92149eb0dccac86fc92f55e93bbaa",
+  "package_id": "0.1.0+c3e4c54b21e5642d20ac1d3035aa60543d2d0c3bf384b955bdff504155493784",
+  "returncode": 0,
+  "side": "baseline",
+  "status": "passed"
+}

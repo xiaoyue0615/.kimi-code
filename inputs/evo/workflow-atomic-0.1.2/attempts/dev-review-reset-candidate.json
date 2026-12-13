@@ -1,0 +1,18 @@
+{
+  "case_id": "dev-review-reset",
+  "command": [
+    "D:\\LeStoreDownload\\Python\\python.exe",
+    "-m",
+    "unittest",
+    "-v",
+    "test_reviews.ReviewPolicyTests.test_clean_reviews_of_different_candidates_do_not_pass",
+    "test_reviews.ReviewPolicyTests.test_missing_requested_specialist_blocks_round_completion",
+    "test_releases_evo.EvoEvaluationAndDecisionTests.test_reviewer_context_cannot_be_reused_for_another_evaluation"
+  ],
+  "log_path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\workflow-atomic-0.1.2\\attempts\\dev-review-reset-candidate.log",
+  "log_sha256": "cea94ba44f20d7d3edf0651f784518c0bbc1a59d867f1f0d40a5cfccac06316c",
+  "package_id": "0.1.2+f0a0f221cc327e42619c2f9cd4ce1b3fef53f81186e997eca63c8b798005eeb9",
+  "returncode": 0,
+  "side": "candidate",
+  "status": "passed"
+}

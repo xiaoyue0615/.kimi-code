@@ -32,20 +32,30 @@ except ImportError:
 
 
 ANALYST_ROLES = ("data-researcher", "business-analyst", "financial-analyst", "valuation-analyst")
-CRITIC_ROLES = ("source-critic", "calculation-critic", "valuation-critic", "analytical-critic")
+CONSOLIDATED_CRITIC_ROLE = "critic-lead"
+SPECIALIST_CRITIC_ROLES = ("source-critic", "calculation-critic", "valuation-critic", "analytical-critic")
+CRITIC_ROLES = (CONSOLIDATED_CRITIC_ROLE, *SPECIALIST_CRITIC_ROLES)
+DEFAULT_BUDGETS = {
+    "review_rounds": 3,
+    "repair_allowance_per_task": 1,
+    "task_wait_minutes": 10,
+    "total_elapsed_minutes": 30,
+}
+MAX_BUDGETS = dict(DEFAULT_BUDGETS)
+FINALIZATION_RESERVE_SECONDS = 5 * 60
 DEFAULT_REQUIRED_CHECKS = (
     "source-locators-and-hashes",
     "reported-assumption-derived-separation",
-    "three-independent-ratio-recalculations",
+    "targeted-calculation-recalculations",
     "period-currency-unit-definition-consistency",
     "valuation-method-selection-and-assumptions",
-    "four-critic-full-review",
+    "consolidated-review-with-targeted-specialists",
     "two-clean-reviews-identical-candidate-and-evidence",
     "final-package-validation",
     "human-approval",
 )
 DEFAULT_REVIEW_POLICY = {
-    "required_critics": list(CRITIC_ROLES),
+    "required_critics": [CONSOLIDATED_CRITIC_ROLE],
     "minimum_independent_ratio_recalculations": 3,
     "consecutive_clean_full_reviews": 2,
     "blocking_severities": ["critical", "major"],
@@ -139,20 +149,17 @@ class Controller:
         if config.get("schema_version") != "zxy.research-config/v1":
             raise ValidationError("Unsupported config schema_version")
         budgets = require_dict(config.get("budgets", {}), "budgets")
-        frozen_budgets = {
-            "review_rounds": budgets.get("review_rounds", 3),
-            "repair_allowance_per_task": budgets.get("repair_allowance_per_task", 1),
-            "task_wait_minutes": budgets.get("task_wait_minutes", 10),
-            "total_elapsed_minutes": budgets.get("total_elapsed_minutes", 60),
-        }
+        frozen_budgets = {name: budgets.get(name, default) for name, default in DEFAULT_BUDGETS.items()}
         for name, value in frozen_budgets.items():
             require_nonnegative_int(value, name)
             if value < 1:
                 raise ValidationError(f"{name} must be positive")
+            if value > MAX_BUDGETS[name]:
+                raise ValidationError(f"{name} exceeds the approved maximum of {MAX_BUDGETS[name]}")
         review_policy = dict(DEFAULT_REVIEW_POLICY)
         review_policy.update(require_dict(config.get("review_policy", {}), "review_policy"))
-        if review_policy.get("required_critics") != list(CRITIC_ROLES):
-            raise ValidationError("V1 requires source, calculation, valuation, and analytical critics")
+        if review_policy.get("required_critics") != [CONSOLIDATED_CRITIC_ROLE]:
+            raise ValidationError("V1 requires a consolidated critic-lead review with targeted specialists")
         if review_policy.get("minimum_independent_ratio_recalculations") != 3:
             raise ValidationError("V1 requires three independent ratio recalculations")
         if review_policy.get("consecutive_clean_full_reviews") != 2:
@@ -271,6 +278,7 @@ class Controller:
             clean_review_streak=checkpoint["clean_review_streak"],
             repair_usage=checkpoint["repair_usage"], outcome=checkpoint["outcome"],
             package_id=checkpoint["package_id"], input_snapshot_id=checkpoint["input_snapshot_id"],
+            deadline_at=self._deadline_at(checkpoint), remaining_seconds=self._remaining_seconds(checkpoint),
         )
 
     def _artifact_id(self, checkpoint: dict[str, Any], role: str) -> str:
@@ -293,11 +301,31 @@ class Controller:
         raise ValidationError(f"Unsupported role: {role}")
 
     def _next_action(self, checkpoint: dict[str, Any]) -> dict[str, Any] | None:
+        remaining = self._remaining_seconds(checkpoint)
+        if remaining <= 0 and checkpoint["status"] in {"ACTIVE", "PAUSED"}:
+            return {"operation": "enforce-deadline"}
         if checkpoint["active_request_id"]:
             request = checkpoint["requests"][checkpoint["active_request_id"]]
+            if (
+                checkpoint["status"] == "ACTIVE"
+                and remaining <= FINALIZATION_RESERVE_SECONDS
+                and checkpoint["phase"] != "AWAITING_HUMAN_APPROVAL"
+            ):
+                return {
+                    "operation": "finalize", "time_limited": True,
+                    "active_request_id": checkpoint["active_request_id"],
+                    "remaining_seconds": remaining,
+                }
             return {"operation": "submit", "request": request["request"], "parent_agent_id": request["parent_agent_id"]}
         if checkpoint["status"] != "ACTIVE":
             return None
+        if checkpoint.get("finalization_reason"):
+            return {
+                "operation": "finalize", "time_limited": True,
+                "reason": checkpoint["finalization_reason"], "remaining_seconds": remaining,
+            }
+        if remaining <= FINALIZATION_RESERVE_SECONDS and checkpoint["phase"] != "AWAITING_HUMAN_APPROVAL":
+            return {"operation": "finalize", "time_limited": True, "remaining_seconds": remaining}
         phase = checkpoint["phase"]
         if phase == "SOURCE_COLLECTION":
             if "data-researcher" not in checkpoint["committed_tasks"]:
@@ -313,7 +341,12 @@ class Controller:
         if phase == "REVIEW":
             review = checkpoint.get("review_in_progress")
             if review:
-                for role in CRITIC_ROLES:
+                if CONSOLIDATED_CRITIC_ROLE not in review["reports"]:
+                    return {
+                        "operation": "dispatch", "role": CONSOLIDATED_CRITIC_ROLE,
+                        "task_id": f"{CONSOLIDATED_CRITIC_ROLE}-round-{review['round']}", "kind": "critic",
+                    }
+                for role in review["specialist_requests"]:
                     if role not in review["reports"]:
                         return {"operation": "dispatch", "role": role, "task_id": f"{role}-round-{review['round']}", "kind": "critic"}
                 return {"operation": "complete-review", "round": review["round"]}
@@ -330,7 +363,23 @@ class Controller:
 
     def next(self) -> dict[str, Any]:
         checkpoint = self._checkpoint()
-        return self._response(checkpoint, "next", next=self._next_action(checkpoint), outcome=checkpoint.get("outcome"))
+        return self._response(
+            checkpoint, "next", next=self._next_action(checkpoint), outcome=checkpoint.get("outcome"),
+            deadline_at=self._deadline_at(checkpoint), remaining_seconds=self._remaining_seconds(checkpoint),
+        )
+
+    def enforce_deadline(self) -> dict[str, Any]:
+        current = self._checkpoint()
+        if self._remaining_seconds(current) > 0 or current["status"] not in {"ACTIVE", "PAUSED"}:
+            return self._response(current, "enforce-deadline", next=self._next_action(current), outcome=current.get("outcome"))
+
+        def transition(checkpoint: dict[str, Any]) -> None:
+            self._touch(checkpoint)
+            if self._remaining_seconds(checkpoint) <= 0 and checkpoint["status"] in {"ACTIVE", "PAUSED"}:
+                self._exhausted(checkpoint, "Total elapsed budget reached before a final report was committed")
+
+        checkpoint, _ = self.store.mutate(current["revision"], "deadline-enforced", {}, transition)
+        return self._response(checkpoint, "enforce-deadline", next=self._next_action(checkpoint), outcome=checkpoint.get("outcome"))
 
     def _exhausted(self, checkpoint: dict[str, Any], reason: str) -> None:
         checkpoint["status"] = "EXHAUSTED"
@@ -339,10 +388,26 @@ class Controller:
     def _touch(self, checkpoint: dict[str, Any]) -> None:
         checkpoint["updated_at"] = _timestamp(self.clock())
 
+    def _deadline(self, checkpoint: dict[str, Any]) -> dt.datetime:
+        return _parse_time(checkpoint["created_at"]) + dt.timedelta(minutes=checkpoint["budgets"]["total_elapsed_minutes"])
+
+    def _deadline_at(self, checkpoint: dict[str, Any]) -> str:
+        return _timestamp(self._deadline(checkpoint))
+
+    def _remaining_seconds(self, checkpoint: dict[str, Any]) -> int:
+        return max(0, int((self._deadline(checkpoint) - self.clock()).total_seconds()))
+
+    def _scope(self, checkpoint: dict[str, Any]) -> str:
+        remaining = self._remaining_seconds(checkpoint)
+        if remaining > 20 * 60:
+            return "full"
+        if remaining > 10 * 60:
+            return "reduced"
+        return "essential"
+
     def _elapsed_guard(self, checkpoint: dict[str, Any]) -> bool:
-        elapsed = self.clock() - _parse_time(checkpoint["created_at"])
-        if elapsed.total_seconds() > checkpoint["budgets"]["total_elapsed_minutes"] * 60:
-            self._exhausted(checkpoint, "Total elapsed budget exhausted at a Controller transition")
+        if self._remaining_seconds(checkpoint) <= 0:
+            self._exhausted(checkpoint, "Total elapsed budget reached before a final report was committed")
             return True
         return False
 
@@ -356,6 +421,8 @@ class Controller:
                 raise ValidationError("An active request must reach a collection boundary before another dispatch")
             if self._elapsed_guard(checkpoint):
                 return {"request": None, "outcome": checkpoint["outcome"]}
+            if self._remaining_seconds(checkpoint) <= FINALIZATION_RESERVE_SECONDS:
+                return {"request": None, "outcome": None, "next": self._next_action(checkpoint)}
             action = self._next_action(checkpoint)
             if not action or action["operation"] != "dispatch":
                 raise ValidationError("No work is eligible for dispatch in the committed state")
@@ -397,12 +464,24 @@ class Controller:
                 repair_allowance=checkpoint["repair_usage"].get(role, 0),
                 output_path=f"attempts/{attempt_id}/artifact.json",
             )
+            remaining = self._remaining_seconds(checkpoint)
+            effective_task_seconds = min(
+                checkpoint["budgets"]["task_wait_minutes"] * 60,
+                max(0, remaining - FINALIZATION_RESERVE_SECONDS),
+            )
+            effective_deadline = _timestamp(self.clock() + dt.timedelta(seconds=effective_task_seconds))
             checkpoint["requests"][request_id] = {
                 "request": asdict(request), "kind": kind, "parent_agent_id": parent_agent_id,
                 "dispatched_at": _timestamp(self.clock()), "submissions": [],
+                "effective_deadline_at": effective_deadline, "scope": self._scope(checkpoint),
             }
             checkpoint["active_request_id"] = request_id
-            return {"request": asdict(request), "parent_agent_id": parent_agent_id, "outcome": None}
+            return {
+                "request": asdict(request), "parent_agent_id": parent_agent_id, "outcome": None,
+                "deadline_at": self._deadline_at(checkpoint), "remaining_seconds": remaining,
+                "effective_task_seconds": effective_task_seconds, "effective_deadline_at": effective_deadline,
+                "scope": self._scope(checkpoint),
+            }
 
         checkpoint, result = self.store.mutate(expected_revision, "dispatch", {}, transition)
         return self._response(checkpoint, "dispatch", **result)
@@ -506,6 +585,28 @@ class Controller:
                 resolution["verification_status"] = "rejected"
 
     @staticmethod
+    def _validate_consolidated_critic(artifact: dict[str, Any]) -> None:
+        requested = artifact.get("specialist_requests")
+        concerns = artifact.get("material_concerns")
+        if not isinstance(requested, list) or not all(isinstance(item, str) for item in requested):
+            raise ValidationError("Consolidated review specialist_requests must be a string list")
+        if len(set(requested)) != len(requested) or not set(requested) <= set(SPECIALIST_CRITIC_ROLES):
+            raise ValidationError("Consolidated review requested an invalid or duplicate specialist")
+        if not isinstance(concerns, list):
+            raise ValidationError("Consolidated review material_concerns must be a list")
+        concern_roles = set()
+        for concern in concerns:
+            concern = require_dict(concern, "material concern")
+            role = require_text(concern.get("critic_role"), "material concern critic_role")
+            require_text(concern.get("issue"), "material concern issue")
+            refs = concern.get("evidence_refs")
+            if not isinstance(refs, list) or not refs or not all(isinstance(item, str) and item for item in refs):
+                raise ValidationError("Material concerns require evidence references")
+            concern_roles.add(role)
+        if concern_roles != set(requested):
+            raise ValidationError("Material concerns and specialist requests must identify the same roles")
+
+    @staticmethod
     def _validate_calculation_critic(artifact: dict[str, Any], checkpoint: dict[str, Any], findings: list[Finding]) -> None:
         request = artifact.get("recalculation_request")
         returned = artifact.get("recalculation_result")
@@ -549,6 +650,8 @@ class Controller:
             parsed_calculations = [calculation_from_dict(item) for item in calculations]
             if request_record["kind"] == "worker" and request.role == "financial-analyst" and len(parsed_calculations) < 3:
                 raise ValidationError("Financial analysis requires at least three source-bound calculations")
+            if request_record["kind"] == "critic" and request.role == CONSOLIDATED_CRITIC_ROLE:
+                self._validate_consolidated_critic(artifact)
             if request_record["kind"] == "critic" and request.role == "calculation-critic":
                 self._validate_calculation_critic(artifact, checkpoint, findings)
             reference = {"path": request.output_path, "sha256": report.artifact_sha256}
@@ -585,6 +688,8 @@ class Controller:
                     "request_id": request.request_id, "attempt_id": request.attempt_id,
                     "parent_agent_id": report.parent_agent_id, "child_agent_id": report.child_agent_id,
                 }
+                if request.role == CONSOLIDATED_CRITIC_ROLE:
+                    review["specialist_requests"] = list(artifact["specialist_requests"])
                 finding_tasks = artifact.get("finding_tasks", {})
                 if not isinstance(finding_tasks, dict):
                     raise ValidationError("finding_tasks must be an object")
@@ -593,7 +698,11 @@ class Controller:
                         raise ValidationError(f"Duplicate finding identity: {finding.finding_id}")
                     checkpoint["findings"][finding.finding_id] = asdict(finding)
                     checkpoint["finding_critic_roles"][finding.finding_id] = request.role
-                    target = finding_tasks.get(finding.finding_id, REPAIR_ROLE_FOR_CRITIC[request.role])
+                    target = finding_tasks.get(finding.finding_id)
+                    if target is None and request.role == CONSOLIDATED_CRITIC_ROLE:
+                        raise ValidationError("Consolidated findings require an explicit analyst repair target")
+                    if target is None:
+                        target = REPAIR_ROLE_FOR_CRITIC[request.role]
                     if target not in ANALYST_ROLES:
                         raise ValidationError("Repair target must be an analyst role")
                     checkpoint["finding_tasks"][finding.finding_id] = target
@@ -622,11 +731,17 @@ class Controller:
                 elif request.role == "valuation-analyst":
                     checkpoint["phase"] = "INTEGRATION"
             elapsed_task = self.clock() - _parse_time(record["dispatched_at"])
+            finalization_required = False
             if elapsed_task.total_seconds() > checkpoint["budgets"]["task_wait_minutes"] * 60:
-                self._exhausted(checkpoint, f"Task wait budget exhausted at collection boundary: {request.task_id}")
-            else:
-                self._elapsed_guard(checkpoint)
-            return {"artifact_id": artifact_id, "artifact_sha256": reference["sha256"], "finding_count": len(findings)}
+                checkpoint["phase"] = "INTEGRATION"
+                checkpoint["finalization_reason"] = f"Task wait budget exceeded at collection boundary: {request.task_id}"
+                finalization_required = True
+            elif self._remaining_seconds(checkpoint) <= 0:
+                self._exhausted(checkpoint, "Total elapsed budget reached before a final report was committed")
+            return {
+                "artifact_id": artifact_id, "artifact_sha256": reference["sha256"],
+                "finding_count": len(findings), "finalization_required": finalization_required,
+            }
 
         try:
             checkpoint, result = self.store.mutate(
@@ -678,7 +793,7 @@ class Controller:
 
         checkpoint = self._checkpoint()
         validate(checkpoint)
-        if self.clock() - _parse_time(checkpoint["created_at"]) > dt.timedelta(minutes=checkpoint["budgets"]["total_elapsed_minutes"]):
+        if self._remaining_seconds(checkpoint) <= 0:
             def exhaust(checkpoint: dict[str, Any]) -> None:
                 self._touch(checkpoint)
                 self._elapsed_guard(checkpoint)
@@ -729,7 +844,7 @@ class Controller:
             round_number = checkpoint["current_review_round"]
             checkpoint["review_in_progress"] = {
                 "round": round_number, "candidate_sha256": candidate.candidate_sha256,
-                "evidence_snapshot_id": candidate.evidence_snapshot_id, "reports": {},
+                "evidence_snapshot_id": candidate.evidence_snapshot_id, "reports": {}, "specialist_requests": [],
             }
             checkpoint["review_parent_agent_id"] = f"critic-lead-r{round_number}-{candidate.candidate_sha256[:12]}-{checkpoint['revision'] + 1}"
             checkpoint["clean_review_streak"] = 0
@@ -757,8 +872,9 @@ class Controller:
             if self._elapsed_guard(checkpoint):
                 return {"review_status": "exhausted"}
             review = checkpoint.get("review_in_progress")
-            if not review or set(review["reports"]) != set(CRITIC_ROLES):
-                raise ValidationError("All four critics must commit against the same candidate and evidence")
+            required_roles = {CONSOLIDATED_CRITIC_ROLE, *review["specialist_requests"]} if review else set()
+            if not review or set(review["reports"]) != required_roles:
+                raise ValidationError("The consolidated Critic and all requested specialists must commit against the same candidate and evidence")
             candidate = checkpoint["candidate"]
             if review["candidate_sha256"] != candidate["candidate_sha256"] or review["evidence_snapshot_id"] != candidate["evidence_snapshot_id"]:
                 raise ValidationError("Review candidate or evidence is not identical to the frozen candidate")
@@ -818,6 +934,102 @@ class Controller:
 
         checkpoint, result = self.store.mutate(expected_revision, "complete-review", {}, transition)
         return self._response(checkpoint, "complete-review", **result)
+
+    def finalize(self, expected_revision: int, report_path: str | Path) -> dict[str, Any]:
+        report_bytes = Path(report_path).read_bytes()
+        report_text = report_bytes.decode("utf-8")
+        headings = {"Verified findings", "Estimates", "Unresolved issues", "Omitted analyses"}
+        report_headings = {line[3:] for line in report_text.splitlines() if line.startswith("## ")}
+        if not headings <= report_headings:
+            raise ValidationError("Time-limited report requires Verified findings, Estimates, Unresolved issues, and Omitted analyses headings")
+
+        def validate(checkpoint: dict[str, Any]) -> None:
+            if checkpoint["status"] != "ACTIVE":
+                raise ValidationError("Time-limited finalization requires an active, unpaused run")
+            if checkpoint["phase"] == "AWAITING_HUMAN_APPROVAL":
+                raise ValidationError("Verified package approval must use the normal approval path")
+            if self._remaining_seconds(checkpoint) <= 0:
+                raise ValidationError("Total elapsed budget reached before the final report was committed")
+
+        checkpoint = self._checkpoint()
+        validate(checkpoint)
+        finalized_at = _timestamp(self.clock())
+        cancelled_request_id = checkpoint["active_request_id"]
+        report_reference = {"path": "final/time-limited-report.md", "sha256": sha256_bytes(report_bytes)}
+        manifest = {
+            "schema_version": "zxy.time-limited-delivery/v1",
+            "run_id": checkpoint["run_id"],
+            "package_id": checkpoint["package_id"],
+            "input_snapshot_id": checkpoint["input_snapshot_id"],
+            "config_id": checkpoint["config_id"],
+            "package_sha256": checkpoint["package_sha256"],
+            "input_sha256": checkpoint["input_sha256"],
+            "config_sha256": checkpoint["config_sha256"],
+            "workflow_status": "time_limited",
+            "verification_status": "not_verified",
+            "financial_conclusion": "inconclusive",
+            "report_sha256": report_reference["sha256"],
+            "available_artifact_ids": sorted(
+                task["artifact_id"] for task in checkpoint["committed_tasks"].values()
+            ),
+            "calculation_artifact_ids": sorted(
+                identifier for identifier, reference in checkpoint["artifact_index"].items()
+                if reference.get("kind") == "calculation"
+            ),
+            "completed_reviews": checkpoint["reviews"],
+            "streamlined_review": checkpoint["review_in_progress"],
+            "findings": [checkpoint["findings"][key] for key in sorted(checkpoint["findings"])],
+            "resolutions": checkpoint["resolutions"],
+            "open_findings": [
+                checkpoint["findings"][key] for key in sorted(checkpoint["findings"])
+                if checkpoint["findings"][key]["status"] == "open"
+            ],
+            "omitted_analyst_roles": [
+                role for role in ANALYST_ROLES if role not in checkpoint["committed_tasks"]
+            ],
+            "executed_checks": [
+                {"check_id": check_id, "status": "not_verified"}
+                for check_id in checkpoint["required_checks"]
+            ],
+            "deadline_at": self._deadline_at(checkpoint),
+            "finalized_at": finalized_at,
+            "finalization_reason": checkpoint.get("finalization_reason") or "Run time reserved for available-work delivery",
+            "cancelled_request_id": cancelled_request_id,
+        }
+        manifest_bytes = canonical_json(manifest)
+        manifest_reference = {"path": "final/manifest.json", "sha256": sha256_bytes(manifest_bytes)}
+
+        def transition(checkpoint: dict[str, Any]) -> dict[str, Any]:
+            self._touch(checkpoint)
+            validate(checkpoint)
+            if cancelled_request_id:
+                request = checkpoint["requests"][cancelled_request_id]
+                request["status"] = "cancelled"
+                request["cancelled_at"] = finalized_at
+                request["cancellation_reason"] = "Host task stopped for time-limited finalization"
+                checkpoint["active_request_id"] = None
+            checkpoint["artifact_index"]["time-limited-report"] = {**report_reference, "kind": "time-limited-report"}
+            checkpoint["artifact_index"]["time-limited-final-manifest"] = {**manifest_reference, "kind": "time-limited-manifest"}
+            checkpoint["final_manifest"] = manifest_reference
+            checkpoint["phase"] = "DELIVERED"
+            checkpoint["status"] = "COMPLETED"
+            checkpoint["outcome"] = {
+                "status": "COMPLETED", "workflow_status": "time_limited",
+                "verification_status": "not_verified", "financial_conclusion": "inconclusive",
+            }
+            return {"report": report_reference, "final_manifest": manifest_reference}
+
+        checkpoint, result = self.store.mutate(
+            expected_revision,
+            "time-limited-finalization",
+            {"cancelled_request_id": cancelled_request_id, "finalized_at": finalized_at},
+            transition,
+            artifacts=[
+                (report_reference["path"], report_bytes),
+                (manifest_reference["path"], manifest_bytes),
+            ],
+        )
+        return self._response(checkpoint, "finalize", outcome=checkpoint["outcome"], **result)
 
     def migrate(
         self,
@@ -983,6 +1195,10 @@ class Controller:
                 raise ValidationError("Manifest differs from the approved final package")
             return self._response(checkpoint, "verify-package", package_status="verified", financial_conclusion=manifest.financial_conclusion)
         self._validate_final_manifest(checkpoint, manifest, for_approval=True)
+        if self._remaining_seconds(checkpoint) <= 0:
+            self.enforce_deadline()
+            checkpoint = self._checkpoint()
+            raise ValidationError("Total elapsed budget reached before final package approval")
         return self._response(checkpoint, "verify-package", package_status="verified", financial_conclusion=manifest.financial_conclusion)
 
     def approve(self, expected_revision: int, manifest_path: str | Path, identity: str) -> dict[str, Any]:
@@ -992,7 +1208,7 @@ class Controller:
         if checkpoint["status"] == "COMPLETED":
             return self._response(checkpoint, "approve", outcome=checkpoint.get("outcome"), approval=checkpoint["human_approval"])
         self._validate_final_manifest(checkpoint, manifest, for_approval=True)
-        if self.clock() - _parse_time(checkpoint["created_at"]) > dt.timedelta(minutes=checkpoint["budgets"]["total_elapsed_minutes"]):
+        if self._remaining_seconds(checkpoint) <= 0:
             def exhaust(checkpoint: dict[str, Any]) -> None:
                 self._touch(checkpoint)
                 self._elapsed_guard(checkpoint)

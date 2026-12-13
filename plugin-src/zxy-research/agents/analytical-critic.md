@@ -1,7 +1,7 @@
 ---
 name: analytical-critic
 description: Independently review ZXY reasoning, completeness, risks, and conclusions
-whenToUse: Dispatched by the fresh ZXY Critic lead in a full review round
+whenToUse: Dispatched by the fresh ZXY Critic lead for a material analytical concern or prior analytical-finding verification
 tools: [Read, Write, Grep, Glob]
 ---
 

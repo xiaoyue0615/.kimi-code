@@ -137,6 +137,10 @@ def controller_command(args: argparse.Namespace) -> dict:
         return controller.integrate(args.expected_revision, args.candidate, args.report)
     if args.operation == "complete-review":
         return controller.complete_review(args.expected_revision)
+    if args.operation == "finalize":
+        return controller.finalize(args.expected_revision, args.report)
+    if args.operation == "enforce-deadline":
+        return controller.enforce_deadline()
     if args.operation == "migrate":
         return controller.migrate(args.expected_revision, args.package_root, args.migration)
     if args.operation == "pause":
@@ -278,6 +282,10 @@ def parser() -> argparse.ArgumentParser:
     for name in ("dispatch", "pause", "cancel", "complete-review"):
         command = add_controller_parser(name)
         command.add_argument("--expected-revision", type=int, required=True)
+    add_controller_parser("enforce-deadline")
+    finalize_parser = add_controller_parser("finalize")
+    finalize_parser.add_argument("--expected-revision", type=int, required=True)
+    finalize_parser.add_argument("--report", required=True)
     submit_parser = add_controller_parser("submit")
     submit_parser.add_argument("--expected-revision", type=int, required=True)
     submit_parser.add_argument("--report", required=True)

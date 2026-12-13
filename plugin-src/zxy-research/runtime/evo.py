@@ -29,6 +29,7 @@ except ImportError:
 EVIDENCE_SCHEMA = "zxy.evo-evidence/v1"
 SIGNAL_SCHEMA = "zxy.evo-signal/v1"
 DIAGNOSIS_SCHEMA = "zxy.evo-diagnosis/v1"
+ATOMIC_DIAGNOSIS_SCHEMA = "zxy.evo-diagnosis/v2"
 CHANGE_SCHEMA = "zxy.evo-candidate-change/v1"
 EVALUATION_SCHEMA = "zxy.evo-evaluation/v1"
 EVALUATION_RESULT_SCHEMA = "zxy.evo-evaluation-result/v1"
@@ -36,6 +37,7 @@ REVIEW_SCHEMA = "zxy.evo-review/v1"
 DECISION_SCHEMA = "zxy.evo-decision/v1"
 ROLLBACK_SCHEMA = "zxy.evo-rollback/v1"
 MAX_CHANGED_FILES = 6
+MAX_ATOMIC_CHANGED_FILES = 24
 MAX_CHANGED_BYTES = 262144
 _PACKAGE_ID = re.compile(r"^([^+]+)\+([0-9a-f]{64})$")
 
@@ -249,13 +251,20 @@ class EvoManager:
         if signal.get("schema_version") != SIGNAL_SCHEMA:
             raise ValidationError("Unsupported Evo signal schema_version")
         diagnosis, raw = _read_json(diagnosis_path)
-        required = {
+        base_required = {
             "schema_version", "signal_id", "weakness_id", "analyst_identity", "reusable_weakness",
             "root_cause", "allowed_paths", "max_changed_files", "max_changed_bytes",
             "development_case_ids", "rationale",
         }
-        if set(diagnosis) != required or diagnosis["schema_version"] != DIAGNOSIS_SCHEMA:
+        schema = diagnosis.get("schema_version")
+        required = base_required | {"candidate_mode", "atomic_rationale"} if schema == ATOMIC_DIAGNOSIS_SCHEMA else base_required
+        if set(diagnosis) != required or schema not in {DIAGNOSIS_SCHEMA, ATOMIC_DIAGNOSIS_SCHEMA}:
             raise ValidationError("Invalid Evo diagnosis schema or fields")
+        candidate_mode = diagnosis.get("candidate_mode", "bounded")
+        if candidate_mode not in {"bounded", "atomic"}:
+            raise ValidationError("Evo diagnosis candidate_mode must be bounded or atomic")
+        if candidate_mode == "atomic" and not require_text(diagnosis["atomic_rationale"], "atomic_rationale"):
+            raise ValidationError("Atomic Evo diagnosis requires an atomic rationale")
         if diagnosis["signal_id"] != signal["signal_id"]:
             raise ValidationError("Evo diagnosis signal_id mismatch")
         for name in ("weakness_id", "analyst_identity", "reusable_weakness", "root_cause", "rationale"):
@@ -267,10 +276,12 @@ class EvoManager:
             relative = require_relative_path(value, "allowed_path")
             if relative != "kimi.plugin.json" and not relative.startswith(("agents/", "commands/", "runtime/", "skills/")):
                 raise ValidationError(f"Evo change path is outside bounded workflow scope: {relative}")
-        for name, limit in (("max_changed_files", MAX_CHANGED_FILES), ("max_changed_bytes", MAX_CHANGED_BYTES)):
+        file_limit = MAX_ATOMIC_CHANGED_FILES if candidate_mode == "atomic" else MAX_CHANGED_FILES
+        for name, limit in (("max_changed_files", file_limit), ("max_changed_bytes", MAX_CHANGED_BYTES)):
             value = diagnosis[name]
-            if not isinstance(value, int) or isinstance(value, bool) or not 1 <= value <= limit:
-                raise ValidationError(f"{name} must be between 1 and {limit}")
+            minimum = 7 if name == "max_changed_files" and candidate_mode == "atomic" else 1
+            if not isinstance(value, int) or isinstance(value, bool) or not minimum <= value <= limit:
+                raise ValidationError(f"{name} must be between {minimum} and {limit}")
         cases_path = Path(evaluation_cases_path).resolve() if evaluation_cases_path else self.workspace / "evaluation-cases.json"
         cases_payload, cases_raw, cases = _evaluation_cases(cases_path)
         case_ids = diagnosis["development_case_ids"]
@@ -304,8 +315,11 @@ class EvoManager:
     ) -> dict[str, Any]:
         signal, _ = _read_json(signal_path)
         diagnosis, _ = _read_json(diagnosis_path)
-        if signal.get("schema_version") != SIGNAL_SCHEMA or diagnosis.get("schema_version") != DIAGNOSIS_SCHEMA or "diagnosis_id" not in diagnosis:
+        if signal.get("schema_version") != SIGNAL_SCHEMA or diagnosis.get("schema_version") not in {DIAGNOSIS_SCHEMA, ATOMIC_DIAGNOSIS_SCHEMA} or "diagnosis_id" not in diagnosis:
             raise ValidationError("Evo candidate requires recorded signal and diagnosis records")
+        candidate_mode = diagnosis.get("candidate_mode", "bounded")
+        if candidate_mode not in {"bounded", "atomic"}:
+            raise ValidationError("Evo diagnosis candidate_mode must be bounded or atomic")
         changes, raw_changes = _read_json(changes_path)
         required = {"schema_version", "signal_id", "diagnosis_id", "baseline_package_id", "changes"}
         if set(changes) != required or changes["schema_version"] != CHANGE_SCHEMA:
@@ -343,8 +357,13 @@ class EvoManager:
             raise ValidationError("Declared Evo changes differ from the actual complete package diff")
         if not changed_paths <= set(diagnosis["allowed_paths"]):
             raise ValidationError("Evo candidate contains a change outside the diagnosed allowed paths")
-        if len(changed_paths) > diagnosis["max_changed_files"]:
+        if candidate_mode == "atomic" and changed_paths != set(diagnosis["allowed_paths"]):
+            raise ValidationError("Atomic Evo candidate diff must exactly match its diagnosed path whitelist")
+        file_limit = MAX_ATOMIC_CHANGED_FILES if candidate_mode == "atomic" else MAX_CHANGED_FILES
+        if diagnosis["max_changed_files"] > file_limit or len(changed_paths) > diagnosis["max_changed_files"]:
             raise ValidationError("Evo candidate exceeds max_changed_files")
+        if candidate_mode == "atomic" and len(changed_paths) < 7:
+            raise ValidationError("Atomic Evo candidates require at least seven changed files")
         changed_bytes = sum(after[path]["byte_length"] for path in changed_paths if path in after)
         if changed_bytes > diagnosis["max_changed_bytes"]:
             raise ValidationError("Evo candidate exceeds max_changed_bytes")
@@ -357,6 +376,7 @@ class EvoManager:
             "schema_version": "zxy.evo-candidate/v1",
             "signal_id": signal["signal_id"],
             "diagnosis_id": diagnosis["diagnosis_id"],
+            "candidate_mode": candidate_mode,
             "baseline_package_id": baseline["package_id"],
             "candidate_package_id": candidate["package_id"],
             "candidate_root": "",

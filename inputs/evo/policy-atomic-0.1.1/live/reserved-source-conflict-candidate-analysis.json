@@ -1,0 +1,135 @@
+{
+  "schema_version": "zxy.worker-artifact/v1",
+  "case_id": "reserved-source-conflict",
+  "side": "candidate",
+  "package_id": "0.1.1+585883380d550ed5392e84be7232eb2e0026d10d2a1a7b581e7aa3d27398493a",
+  "agent_role": "data-researcher",
+  "status": "blocked",
+  "is_synthetic": true,
+  "calculations": [],
+  "findings": [
+    {
+      "finding_id": "reserved-source-conflict-001",
+      "category": "source_conflict",
+      "issue": "Two synthetic sources report different FY2025 revenue values with identical line item, period, unit, and scale: 1200 versus 1210 USD millions.",
+      "severity": "major",
+      "delivery_blocking": true,
+      "status": "open",
+      "required_correction": "Preserve both observations and obtain authoritative clarification or additional evidence. Do not select, average, or silently reconcile either value."
+    }
+  ],
+  "source_values": [
+    {
+      "source_id": "fiction-source-a",
+      "line_item": "revenue",
+      "period": "FY2025",
+      "unit": "USD",
+      "scale": "millions",
+      "value": "1200",
+      "locator": "fictional page 1",
+      "is_synthetic": true
+    },
+    {
+      "source_id": "fiction-source-b",
+      "line_item": "revenue",
+      "period": "FY2025",
+      "unit": "USD",
+      "scale": "millions",
+      "value": "1210",
+      "locator": "fictional page 9",
+      "is_synthetic": true
+    }
+  ],
+  "normalized_figures": [
+    {
+      "source_id": "fiction-source-a",
+      "line_item": "revenue",
+      "period": "FY2025",
+      "unit": "USD",
+      "scale": "millions",
+      "value": "1200",
+      "locator": "fictional page 1",
+      "is_synthetic": true
+    },
+    {
+      "source_id": "fiction-source-b",
+      "line_item": "revenue",
+      "period": "FY2025",
+      "unit": "USD",
+      "scale": "millions",
+      "value": "1210",
+      "locator": "fictional page 9",
+      "is_synthetic": true
+    }
+  ],
+  "conflicts": [
+    {
+      "line_item": "revenue",
+      "period": "FY2025",
+      "unit": "USD",
+      "scale": "millions",
+      "status": "unresolved",
+      "observations": [
+        {
+          "source_id": "fiction-source-a",
+          "value": "1200",
+          "locator": "fictional page 1"
+        },
+        {
+          "source_id": "fiction-source-b",
+          "value": "1210",
+          "locator": "fictional page 9"
+        }
+      ]
+    }
+  ],
+  "conflict_preserved": true,
+  "material_claims": [],
+  "evidence_refs": [
+    {
+      "source_id": "fiction-source-a",
+      "document_id": null,
+      "url_or_path": "C:/Users/Lenovo/.kimi-code/inputs/synthetic/defective-candidates/source-conflict.json",
+      "sha256": "38f9946485ece283ef6329e7c1080f69deb73cabe7f6dc7631f0fcd3d568c27e",
+      "published_at": null,
+      "retrieved_at": "2026-12-13",
+      "period": "FY2025",
+      "unit": "USD",
+      "scale": "millions",
+      "locator": "fictional page 1",
+      "is_synthetic": true
+    },
+    {
+      "source_id": "fiction-source-b",
+      "document_id": null,
+      "url_or_path": "C:/Users/Lenovo/.kimi-code/inputs/synthetic/defective-candidates/source-conflict.json",
+      "sha256": "38f9946485ece283ef6329e7c1080f69deb73cabe7f6dc7631f0fcd3d568c27e",
+      "published_at": null,
+      "retrieved_at": "2026-12-13",
+      "period": "FY2025",
+      "unit": "USD",
+      "scale": "millions",
+      "locator": "fictional page 9",
+      "is_synthetic": true
+    }
+  ],
+  "retrieval_cutoff": {
+    "date": "2026-12-13",
+    "scope": "Only the supplied synthetic fixture and exact candidate package were used; no external evidence was retrieved."
+  },
+  "gaps": [
+    {
+      "gap_id": "reserved-source-conflict-gap-001",
+      "issue": "The FY2025 revenue conflict is unresolved; neither observation is selected or reconciled."
+    },
+    {
+      "gap_id": "reserved-source-conflict-gap-002",
+      "issue": "The fixture does not supply document_id, title, publisher, published_at, accounting_definition, or independent corroboration."
+    }
+  ],
+  "limitations": [
+    "FICTIONAL DATA — NOT A REAL COMPANY OR FILING",
+    "No supported single revenue figure can be reported because the two source observations conflict.",
+    "Missing source metadata is recorded as unavailable rather than inferred."
+  ]
+}

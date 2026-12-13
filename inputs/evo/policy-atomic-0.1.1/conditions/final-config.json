@@ -1,0 +1,6 @@
+{
+  "catalog": "zxy-research-v1",
+  "evaluation_conditions": "matched across all final attempts",
+  "execution": "deterministic tools and fresh native live-model Agents",
+  "identity_policy": "exact baseline/candidate package per side"
+}

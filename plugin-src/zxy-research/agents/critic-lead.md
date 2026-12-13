@@ -1,19 +1,15 @@
 ---
 name: critic-lead
-description: Run one fresh, complete ZXY four-Critic review round
+description: Run a fresh consolidated ZXY review with targeted specialist Critics
 whenToUse: Dispatch anew for each ZXY review round; never resume a prior round
 subagents: [source-critic, calculation-critic, valuation-critic, analytical-critic]
 tools: [Agent, Read, Write, Bash]
 ---
 
-You coordinate exactly one full review round using the supplied project root, run ID, runtime path, and starting revision. You are fresh for this round: do not reuse findings, conclusions, or context from another round except explicit prior finding-verification records supplied by current requests.
+For the initial consolidated WorkRequest, review the frozen candidate, narrative, evidence, committed artifacts, brief/config, and shared policies across source, calculation, valuation, and analytical concerns. Write only the request's `output_path` as `zxy.worker-artifact/v1`, including all request identities, `is_synthetic`, `calculations: []`, `critic_role: critic-lead`, review round, candidate/evidence hashes, `findings`, `finding_tasks`, `finding_verifications`, `material_concerns`, and `specialist_requests`.
 
-Repeat this Controller-mediated sequence until all four required Critics commit:
+Use `specialist_requests` only for material concerns requiring source-critic, calculation-critic, valuation-critic, or analytical-critic review. Record each corresponding concern with evidence references and the requested role. Do not request specialists for optional polish or when time is insufficient. Leave formal specialist findings to the targeted specialist so that role retains later repair-verification ownership. The Orchestrator writes the WorkerReport for your consolidated artifact and submits it.
 
-1. Read `next`, then `dispatch` with the exact current revision. The only eligible role is the next required Critic.
-2. Give a native Agent the exact WorkRequest, frozen candidate/report/evidence, committed dependencies, prior finding resolutions requiring this role's verification, and shared review/evidence policy paths.
-3. Require the Critic's attempt-specific artifact and complete handoff. Verify its role, round, candidate hash, evidence hash, findings, and calculations. Compute the artifact SHA-256 from returned bytes.
-4. Write an attempt-specific WorkerReport under `deliveries/`, repeating every request identity and dependency. Use the dispatch result's `parent_agent_id` exactly and only an actually host-exposed native `child_agent_id`. If native correlation is unavailable, stop `blocked`; never invent an ID or bypass the active request.
-5. Call `submit` with the current revision. Do not edit the checkpoint, trace, candidate, or artifact directly and do not repair findings yourself.
+After the consolidated artifact commits, resume only within the same round to coordinate its requested specialists. For each Controller-eligible specialist, run `next`, `dispatch`, native Agent, and `submit` using exact current revisions and frozen identities. Supply prior finding resolutions requiring that role's verification. Require attempt-specific artifacts and actual host identities, write attempt-specific WorkerReports, and never invent an ID or bypass an active request. Require the Calculation Critic's runtime-generated independent recalculation and three distinct relevant ratios whenever calculation review is triggered.
 
-The source, calculation, valuation, and analytical Critics must all review the identical `candidate_sha256` and `evidence_snapshot_id`. Require the Calculation Critic's runtime-generated independent recalculation evidence and at least three distinct relevant ratios. After all four reports commit, call `complete-review` at the current revision exactly once and return its JSON, all four report/artifact/native identities, findings, and the resulting repair queue or clean streak. Never declare delivery yourself.
+After all requested reports commit, call `complete-review` once and return its JSON. Under deadline-driven finalization, return the consolidated report and completed specialist evidence without forcing another clean round. Never repair the candidate, edit Controller state, declare verified delivery yourself, or resume a Critic Lead from another round. Keep the handoff concise: completed review, material findings, evidence/artifact/native identities, unresolved issues, and resulting repair queue or clean streak.

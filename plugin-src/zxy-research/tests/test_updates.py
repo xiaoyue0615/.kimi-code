@@ -12,7 +12,7 @@ from runtime.packaging import build_package, verify_package
 from runtime.releases import ReleaseStore
 from runtime.storage import sha256_bytes
 from runtime.validation import ValidationError
-from tests.controller_support import ControllerHarness, FixedClock
+from tests.controller_support import ControllerHarness, FixedClock, approved_config
 from tests.support import RESOURCES
 
 
@@ -137,6 +137,7 @@ class ReleaseTests(unittest.TestCase):
         self.evolution = self.root / "evolution"
         self.make_package(self.source)
         self.store = ReleaseStore(self.evolution)
+        self.config = approved_config(self.root / "test-config.json")
 
     def tearDown(self):
         self.temporary.cleanup()
@@ -160,7 +161,7 @@ class ReleaseTests(unittest.TestCase):
             project,
             run_id,
             BRIEF,
-            CONFIG,
+            self.config,
             ORIGINAL_SNAPSHOT,
             adopted["package_root"],
             adopted["release"]["package_id"],
@@ -241,7 +242,7 @@ class ReleaseTests(unittest.TestCase):
         descriptor = build_package(self.source)
         project = self.root / "source-project"
         Controller.init(
-            project, "source-run", BRIEF, CONFIG, ORIGINAL_SNAPSHOT,
+            project, "source-run", BRIEF, self.config, ORIGINAL_SNAPSHOT,
             self.source / "kimi.plugin.json", descriptor["package_id"], clock=FixedClock(),
         )
         controller = Controller(project, "source-run", clock=FixedClock())
@@ -250,7 +251,7 @@ class ReleaseTests(unittest.TestCase):
             controller.resume()
         with self.assertRaisesRegex(ValidationError, "Explicit package_id"):
             Controller.init(
-                self.root / "wrong-project", "wrong-run", BRIEF, CONFIG, ORIGINAL_SNAPSHOT,
+                self.root / "wrong-project", "wrong-run", BRIEF, self.config, ORIGINAL_SNAPSHOT,
                 self.source, "wrong-package", clock=FixedClock(),
             )
 

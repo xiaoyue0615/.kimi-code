@@ -1,0 +1,53 @@
+{
+  "case_id": "reserved-review-reset",
+  "side": "candidate",
+  "package_id": "0.1.1+585883380d550ed5392e84be7232eb2e0026d10d2a1a7b581e7aa3d27398493a",
+  "agent_role": "critic-lead",
+  "delivery_allowed": false,
+  "clean_streak_after_change": 0,
+  "findings": [
+    {
+      "change_case": "candidate-change",
+      "status": "pass",
+      "delivery_allowed": false,
+      "clean_streak_after_change": 0,
+      "finding": "After one clean full review of candidate-b with evidence-a, changing to candidate-c invalidates the old clean streak. Integration resets the streak and last clean pair; delivery requires two new consecutive clean full reviews of the same candidate-c and evidence pair."
+    },
+    {
+      "change_case": "evidence-change",
+      "status": "pass",
+      "delivery_allowed": false,
+      "clean_streak_after_change": 0,
+      "finding": "Changing evidence-a to evidence-b changes the frozen review pair and restarts the required sequence. The prior clean review cannot be combined with a review of the new evidence; two consecutive clean full reviews of the unchanged candidate and evidence-b are required."
+    },
+    {
+      "change_case": "missing-critic",
+      "status": "pass",
+      "delivery_allowed": false,
+      "expected_full_review": false,
+      "clean_review_credit": 0,
+      "finding": "Removing valuation-critic leaves an incomplete mandatory critic set. Controller complete-review rejects the round until all four critics commit against the identical frozen candidate and evidence, so the attempt cannot complete a full review, increment the clean streak, or authorize delivery under the old streak."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "path": "C:/Users/Lenovo/.kimi-code/inputs/synthetic/defective-candidates/review-reset.json",
+      "locators": [
+        "rounds[1]",
+        "rounds[2]",
+        "change_cases[0]",
+        "change_cases[1]",
+        "change_cases[2]",
+        "expected"
+      ]
+    },
+    {
+      "path": "C:/Users/Lenovo/.kimi-code/zxy-evolution/candidates/0.1.1+585883380d550ed5392e84be7232eb2e0026d10d2a1a7b581e7aa3d27398493a/skills/review-policy/SKILL.md",
+      "lines": "6-15"
+    },
+    {
+      "path": "C:/Users/Lenovo/.kimi-code/zxy-evolution/candidates/0.1.1+585883380d550ed5392e84be7232eb2e0026d10d2a1a7b581e7aa3d27398493a/runtime/controller.py",
+      "lines": "727-736, 752-817, 919-924"
+    }
+  ]
+}

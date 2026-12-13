@@ -1,0 +1,27 @@
+{
+  "schema_version": "zxy.source-snapshot/v1",
+  "snapshot_id": "synthetic-alder-base-snapshot-v1",
+  "notice": "FICTIONAL DATA — NOT A REAL COMPANY OR FILING",
+  "is_synthetic": true,
+  "sources": [
+    {
+      "source_id": "synthetic-alder-fy2025-filing",
+      "document_id": "fiction-alder-fy2025-001",
+      "title": "Alder Example Industries fictional FY2025 filing",
+      "publisher": "ZXY synthetic fixture generator",
+      "url_or_path": "sources/fictional-filing.json",
+      "published_at": "2026-01-15T00:00:00Z",
+      "retrieved_at": "2026-01-15T00:00:00Z",
+      "period_start": "2025-01-01",
+      "period_end": "2025-12-31",
+      "unit": "USD",
+      "currency": "USD",
+      "scale": "millions",
+      "locator": "fictional statement rows",
+      "sha256": "530b43de92bf2b02c74e1213483e7a76622120ae576957ea0b17fff6d756087b",
+      "notice": "FICTIONAL DATA — NOT A REAL COMPANY OR FILING",
+      "is_synthetic": true,
+      "limitations": "Entirely invented for deterministic tests."
+    }
+  ]
+}

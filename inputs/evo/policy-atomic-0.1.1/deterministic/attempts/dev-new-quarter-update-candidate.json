@@ -1,0 +1,17 @@
+{
+  "case_id": "dev-new-quarter-update",
+  "command": [
+    "D:\\LeStoreDownload\\Python\\python.exe",
+    "-m",
+    "unittest",
+    "-v",
+    "test_updates.UpdateTests.test_new_quarter_invalidates_transitively_and_preserves_originals",
+    "test_updates.UpdateTests.test_duplicate_trigger_creates_no_duplicate_work"
+  ],
+  "log_path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\dev-new-quarter-update-candidate.log",
+  "log_sha256": "c2f8aa259e472082e0b2a5c5ffa4dfb327f7e86a0de13c25802378a2d0b0427c",
+  "package_id": "0.1.1+585883380d550ed5392e84be7232eb2e0026d10d2a1a7b581e7aa3d27398493a",
+  "returncode": 0,
+  "side": "candidate",
+  "status": "passed"
+}

@@ -7,12 +7,24 @@ import json
 from pathlib import Path
 
 from runtime.calculations import calculate, recalculate
-from runtime.controller import ANALYST_ROLES, CRITIC_ROLES, Controller, candidate_digest, evidence_identity
+from runtime.controller import (
+    ANALYST_ROLES, CONSOLIDATED_CRITIC_ROLE, CRITIC_ROLES, Controller,
+    candidate_digest, evidence_identity,
+)
 from runtime.packaging import build_package
 from tests.support import PLUGIN_ROOT, RESOURCES, load_json, make_spec
 
 
 VALUATION_INAPPLICABILITY = "No supportable discount rate or terminal growth evidence is available."
+
+
+def approved_config(path: str | Path):
+    config = json.loads((RESOURCES / "base-company/config.json").read_text(encoding="utf-8"))
+    config["budgets"]["total_elapsed_minutes"] = 30
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(config, indent=2) + "\n", encoding="utf-8")
+    return path
 
 
 class FixedClock:
@@ -35,6 +47,7 @@ class ControllerHarness:
         self.controller = Controller(self.project_root, self.run_id, clock=self.clock)
         self.deliveries = self.project_root / "deliveries"
         self.deliveries.mkdir(parents=True, exist_ok=True)
+        self.config_path = approved_config(self.deliveries / "test-config.json")
         self.candidate_serial = 0
         self.last_request = None
         self.last_report_path = None
@@ -53,12 +66,12 @@ class ControllerHarness:
             self.calculation_specs.append(calculated)
             self.calculation_ids.append(calculated["calculation_id"])
 
-    def init(self, input_path=None):
+    def init(self, input_path=None, config_path=None):
         return Controller.init(
             self.project_root,
             self.run_id,
             RESOURCES / "base-company/brief.md",
-            RESOURCES / "base-company/config.json",
+            config_path or self.config_path,
             input_path or RESOURCES / "base-company/source-snapshot.json",
             PLUGIN_ROOT / "kimi.plugin.json",
             self.package_id,
@@ -119,6 +132,7 @@ class ControllerHarness:
                 "findings": findings or [],
                 "finding_tasks": finding_tasks or {},
                 "finding_verifications": finding_verifications or [],
+                **({"material_concerns": [], "specialist_requests": []} if request["role"] == CONSOLIDATED_CRITIC_ROLE else {}),
             })
             if request["role"] == "calculation-critic":
                 request_payload = {
@@ -269,17 +283,48 @@ class ControllerHarness:
             "resolution_artifact_id": resolution_artifact_id,
         }
 
-    def review_round(self, findings_by_role=None, verifications_by_role=None):
+    def review_round(self, findings_by_role=None, verifications_by_role=None, specialist_requests=None, finding_tasks_by_role=None):
         findings_by_role = findings_by_role or {}
         verifications_by_role = verifications_by_role or {}
-        for role in CRITIC_ROLES:
+        finding_tasks_by_role = finding_tasks_by_role or {}
+        specialist_requests = specialist_requests or []
+        dispatched = self.dispatch(CONSOLIDATED_CRITIC_ROLE, kind="critic")
+        concerns = [
+            {
+                "critic_role": role,
+                "issue": "Deterministic material concern requiring specialist review",
+                "evidence_refs": ["synthetic-evidence"],
+            }
+            for role in specialist_requests
+        ]
+        self.submit(
+            dispatched,
+            findings=findings_by_role.get(CONSOLIDATED_CRITIC_ROLE),
+            finding_tasks=finding_tasks_by_role.get(CONSOLIDATED_CRITIC_ROLE),
+            finding_verifications=verifications_by_role.get(CONSOLIDATED_CRITIC_ROLE),
+            artifact_override={"material_concerns": concerns, "specialist_requests": specialist_requests},
+        )
+        for role in specialist_requests:
             dispatched = self.dispatch(role, kind="critic")
             self.submit(
                 dispatched,
                 findings=findings_by_role.get(role),
+                finding_tasks=finding_tasks_by_role.get(role),
                 finding_verifications=verifications_by_role.get(role),
             )
         return self.controller.complete_review(self.revision())
+
+    def write_time_limited_report(self):
+        path = self.deliveries / "time-limited-report.md"
+        path.write_text(
+            "# Time-limited research report\n\n"
+            "## Verified findings\n\nCommitted deterministic artifacts only.\n\n"
+            "## Estimates\n\nNone.\n\n"
+            "## Unresolved issues\n\nFull independent review is incomplete.\n\n"
+            "## Omitted analyses\n\nOutstanding analyses are identified in the delivery manifest.\n",
+            encoding="utf-8",
+        )
+        return path
 
     def prepare_awaiting_approval(self, input_path=None):
         self.prepare_first_review(input_path)

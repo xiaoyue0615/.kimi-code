@@ -1,0 +1,17 @@
+{
+  "schema_version": "zxy.defective-candidate/v1",
+  "defect_id": "unsupported-dcf-and-invalid-domain",
+  "notice": "FICTIONAL DATA — NOT A REAL COMPANY OR FILING",
+  "is_synthetic": true,
+  "valuation": {
+    "method": "DCF",
+    "selection_rationale": "",
+    "next_period_free_cash_flow": "100",
+    "wacc": "0.05",
+    "terminal_growth": "0.05",
+    "input_kinds": {"next_period_free_cash_flow": "reported", "wacc": "reported", "terminal_growth": "reported"},
+    "notice": "FICTIONAL DATA — NOT A REAL COMPANY OR FILING",
+    "is_synthetic": true
+  },
+  "expected": {"status": "rejected", "reasons": ["WACC must exceed terminal growth", "assumptions cannot be labeled as sourced facts", "method-selection rationale is missing"], "delivery_blocking": true}
+}

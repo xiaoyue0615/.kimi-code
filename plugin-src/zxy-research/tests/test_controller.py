@@ -160,18 +160,19 @@ class ControllerTests(unittest.TestCase):
         dispatched = self.harness.dispatch("data-researcher")
         self.harness.clock.advance(minutes=11)
         result = self.harness.submit(dispatched)
-        self.assertEqual(result["status"], "EXHAUSTED")
-        self.assertIn("Task wait budget", result["outcome"]["reason"])
+        self.assertEqual(result["status"], "ACTIVE")
+        self.assertTrue(result["finalization_required"])
+        self.assertIn("Task wait budget", self.harness.checkpoint()["finalization_reason"])
         checkpoint = self.harness.checkpoint()
-        self.assertEqual(checkpoint["phase"], "ANALYSIS")
-        self.assertNotEqual(checkpoint["status"], "COMPLETED")
+        self.assertEqual(checkpoint["phase"], "INTEGRATION")
+        self.assertEqual(self.harness.controller.next()["next"]["operation"], "finalize")
 
     def test_total_elapsed_budget_blocks_late_approval(self):
         self.harness.prepare_awaiting_approval()
         manifest = self.harness.write_final_manifest()
         verified = self.harness.controller.verify_package(manifest)
         self.assertEqual(verified["package_status"], "verified")
-        self.harness.clock.advance(minutes=61)
+        self.harness.clock.advance(minutes=31)
         result = self.harness.controller.approve(self.harness.revision(), manifest, "reviewer")
         self.assertEqual(result["status"], "EXHAUSTED")
         self.assertIsNone(result["approval"])
@@ -235,9 +236,91 @@ class ControllerTests(unittest.TestCase):
             "review_rounds": 3,
             "repair_allowance_per_task": 1,
             "task_wait_minutes": 10,
-            "total_elapsed_minutes": 60,
+            "total_elapsed_minutes": 30,
         })
         self.assertEqual(checkpoint["repair_usage"], {role: 0 for role in ANALYST_ROLES})
+
+    def test_budget_caps_dynamic_deadlines_and_finalization_reserve(self):
+        self.harness.init()
+        self.harness.clock.advance(minutes=22)
+        dispatched = self.harness.dispatch("data-researcher")
+        self.assertEqual(dispatched["scope"], "essential")
+        self.assertEqual(dispatched["effective_task_seconds"], 3 * 60)
+        self.harness.submit(dispatched)
+        self.harness.clock.advance(minutes=3, seconds=1)
+        blocked = self.harness.controller.dispatch(self.harness.revision())
+        self.assertIsNone(blocked["request"])
+        self.assertEqual(blocked["next"]["operation"], "finalize")
+
+    def test_budgets_above_approved_maxima_are_rejected(self):
+        maxima = {
+            "review_rounds": 3,
+            "repair_allowance_per_task": 1,
+            "task_wait_minutes": 10,
+            "total_elapsed_minutes": 30,
+        }
+        for name, maximum in maxima.items():
+            with self.subTest(name=name), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary)
+                harness = ControllerHarness(root)
+                config = json.loads(harness.config_path.read_text(encoding="utf-8"))
+                config["budgets"][name] = maximum + 1
+                config_path = root / "config.json"
+                config_path.write_text(json.dumps(config))
+                with self.assertRaisesRegex(ValidationError, "approved maximum"):
+                    harness.init(config_path=config_path)
+
+    def test_time_limited_finalization_cancels_active_request_and_commits_manifest(self):
+        self.harness.prepare_analysts()
+        self.harness.clock.advance(minutes=26)
+        self.assertEqual(self.harness.controller.next()["next"]["operation"], "finalize")
+        report = self.harness.write_time_limited_report()
+        finalized = self.harness.controller.finalize(self.harness.revision(), report)
+        self.assertEqual(finalized["status"], "COMPLETED")
+        self.assertEqual(finalized["outcome"]["workflow_status"], "time_limited")
+        self.assertEqual(finalized["outcome"]["verification_status"], "not_verified")
+        checkpoint = self.harness.checkpoint()
+        manifest = json.loads(self.harness.controller.store.read_artifact(checkpoint["final_manifest"]))
+        self.assertEqual(manifest["schema_version"], "zxy.time-limited-delivery/v1")
+        self.assertEqual(manifest["financial_conclusion"], "inconclusive")
+        self.assertTrue(all(check["status"] == "not_verified" for check in manifest["executed_checks"]))
+
+    def test_finalization_records_active_request_cancellation_and_requires_headings(self):
+        self.harness.init()
+        self.harness.dispatch_and_submit("data-researcher")
+        dispatched = self.harness.dispatch("business-analyst")
+        request_id = dispatched["request"]["request_id"]
+        invalid = self.harness.deliveries / "invalid-time-limited.md"
+        invalid.write_text("# Incomplete report\n", encoding="utf-8")
+        revision = self.harness.revision()
+        with self.assertRaises(ValidationError):
+            self.harness.controller.finalize(revision, invalid)
+        self.assertEqual(self.harness.revision(), revision)
+        finalized = self.harness.controller.finalize(revision, self.harness.write_time_limited_report())
+        self.assertEqual(finalized["outcome"]["workflow_status"], "time_limited")
+        checkpoint = self.harness.checkpoint()
+        self.assertIsNone(checkpoint["active_request_id"])
+        self.assertEqual(checkpoint["requests"][request_id]["status"], "cancelled")
+        self.assertEqual(checkpoint["requests"][request_id]["cancelled_at"], self.harness.clock().isoformat())
+        late = self.harness.submit(dispatched, expected_revision=revision)
+        self.assertEqual(late["delivery_status"], "quarantined")
+        manifest = json.loads(self.harness.controller.store.read_artifact(checkpoint["final_manifest"]))
+        self.assertEqual(manifest["cancelled_request_id"], request_id)
+        self.assertIn("business-analyst", manifest["omitted_analyst_roles"])
+
+    def test_finalization_rejects_paused_or_expired_runs(self):
+        self.harness.init()
+        paused = self.harness.controller.pause(0)
+        with self.assertRaises(ValidationError):
+            self.harness.controller.finalize(paused["revision"], self.harness.write_time_limited_report())
+        resumed = self.harness.controller.resume_paused(paused["revision"])
+        self.harness.clock.advance(minutes=30)
+        self.assertEqual(self.harness.controller.next()["next"]["operation"], "enforce-deadline")
+        with self.assertRaises(ValidationError):
+            self.harness.controller.finalize(resumed["revision"], self.harness.write_time_limited_report())
+        exhausted = self.harness.controller.enforce_deadline()
+        self.assertEqual(exhausted["status"], "EXHAUSTED")
+        self.assertEqual(exhausted["revision"], resumed["revision"] + 1)
 
 
 if __name__ == "__main__":

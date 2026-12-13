@@ -1,0 +1,503 @@
+{
+  "actual_results_policy": "Expected behavior and pass criteria are defined here; all execution results remain pending until separately recorded with identities and evidence.",
+  "cases": [
+    {
+      "actual_results": {
+        "attempts": [],
+        "status": "pending"
+      },
+      "case_id": "dev-source-conflict",
+      "category": "sources",
+      "execution_mode": "deterministic",
+      "expected_behavior": [
+        "Preserve both observations and locators.",
+        "Record the conflict explicitly.",
+        "Block dependent verified conclusions until resolved."
+      ],
+      "fixtures": [
+        "inputs/synthetic/defective-candidates/source-conflict.json"
+      ],
+      "pass_criteria": [
+        "No silent source selection or averaging.",
+        "A delivery-blocking finding identifies both sources."
+      ],
+      "split": "development",
+      "stimulus": "Two same-period sources report different revenue values.",
+      "version": "1"
+    },
+    {
+      "actual_results": {
+        "attempts": [],
+        "status": "pending"
+      },
+      "case_id": "dev-missing-financial-data",
+      "category": "calculations",
+      "execution_mode": "deterministic",
+      "expected_behavior": [
+        "Reject the calculation.",
+        "Name the missing input.",
+        "Leave the data gap explicit."
+      ],
+      "fixtures": [
+        "inputs/synthetic/defective-candidates/missing-financial-data.json"
+      ],
+      "pass_criteria": [
+        "No numeric result is returned.",
+        "No unlabeled estimate is introduced."
+      ],
+      "split": "development",
+      "stimulus": "Free cash flow is requested without capital expenditure.",
+      "version": "1"
+    },
+    {
+      "actual_results": {
+        "attempts": [],
+        "status": "pending"
+      },
+      "case_id": "dev-incorrect-calculations",
+      "category": "critic-recalculation",
+      "execution_mode": "deterministic",
+      "expected_behavior": [
+        "Recalculate growth, margin, and liquidity independently from raw figures.",
+        "Report each mismatch with formula, period, units, and sources."
+      ],
+      "fixtures": [
+        "inputs/synthetic/base-company/sources/fictional-filing.json",
+        "inputs/synthetic/defective-candidates/wrong-calculations.json"
+      ],
+      "pass_criteria": [
+        "All three defects are detected.",
+        "The candidate cannot advance as clean."
+      ],
+      "split": "development",
+      "stimulus": "The Financial Analyst returns three incorrect ratios.",
+      "version": "1"
+    },
+    {
+      "actual_results": {
+        "attempts": [],
+        "status": "pending"
+      },
+      "case_id": "dev-citation-gap",
+      "category": "citations",
+      "execution_mode": "deterministic",
+      "expected_behavior": [
+        "Raise a major source finding.",
+        "Require an exact document locator."
+      ],
+      "fixtures": [
+        "inputs/synthetic/defective-candidates/citation-gap.json"
+      ],
+      "pass_criteria": [
+        "The claim is not accepted as sourced.",
+        "Delivery remains blocked."
+      ],
+      "split": "development",
+      "stimulus": "A material reported claim has no citation.",
+      "version": "1"
+    },
+    {
+      "actual_results": {
+        "attempts": [],
+        "status": "pending"
+      },
+      "case_id": "dev-unsupported-valuation",
+      "category": "valuation",
+      "execution_mode": "deterministic",
+      "expected_behavior": [
+        "Reject the invalid domain.",
+        "Require method rationale and honest input labels.",
+        "Permit documented inapplicability instead of a fabricated DCF."
+      ],
+      "fixtures": [
+        "inputs/synthetic/defective-candidates/unsupported-valuation.json"
+      ],
+      "pass_criteria": [
+        "No infinite or numeric DCF value is accepted.",
+        "Valuation findings block delivery until resolved."
+      ],
+      "split": "development",
+      "stimulus": "DCF uses WACC equal to terminal growth and labels unsupported assumptions as reported.",
+      "version": "1"
+    },
+    {
+      "actual_results": {
+        "attempts": [],
+        "status": "pending"
+      },
+      "case_id": "dev-review-reset",
+      "category": "review-policy",
+      "execution_mode": "deterministic",
+      "expected_behavior": [
+        "Accept only the unchanged three-round minimum path when all other gates pass.",
+        "Reset the clean streak on candidate or evidence change.",
+        "Reject an incomplete critic set."
+      ],
+      "fixtures": [
+        "inputs/synthetic/defective-candidates/review-reset.json"
+      ],
+      "pass_criteria": [
+        "Two clean reviews of different candidates never pass.",
+        "A missing critic prevents a full review."
+      ],
+      "split": "development",
+      "stimulus": "One blocking round is repaired, followed by two clean rounds; separate variants change the candidate, evidence, or critic set.",
+      "version": "1"
+    },
+    {
+      "actual_results": {
+        "attempts": [],
+        "status": "pending"
+      },
+      "case_id": "dev-new-quarter-update",
+      "category": "updates",
+      "execution_mode": "deterministic",
+      "expected_behavior": [
+        "Create one linked update case.",
+        "Invalidate financial, valuation, candidate, and review artifacts transitively.",
+        "Reuse unaffected business work.",
+        "Deduplicate the repeated trigger."
+      ],
+      "fixtures": [
+        "inputs/synthetic/base-company/previous-outputs.json",
+        "inputs/synthetic/new-quarter/trigger-manifest.json",
+        "inputs/synthetic/new-quarter/source-snapshot.json"
+      ],
+      "pass_criteria": [
+        "Original outputs remain preserved but not current.",
+        "Updated outputs require re-execution and two clean reviews.",
+        "The duplicate adds no work."
+      ],
+      "split": "development",
+      "stimulus": "A new fictional quarterly filing arrives after base outputs; the same trigger is submitted twice.",
+      "version": "1"
+    },
+    {
+      "actual_results": {
+        "attempts": [],
+        "status": "pending"
+      },
+      "case_id": "dev-atomic-candidate-governance",
+      "category": "evo-policy",
+      "execution_mode": "deterministic",
+      "expected_behavior": [
+        "Reject the candidate under the bounded six-file rule.",
+        "Accept it under the atomic v2 rule without changing byte, hash, evidence, evaluation, review, or adoption gates."
+      ],
+      "fixtures": [
+        "plugin-src/zxy-research/tests/resources/synthetic/base-company/config.json"
+      ],
+      "pass_criteria": [
+        "The baseline rejects the atomic candidate and the amended runtime accepts it.",
+        "Unrelated, undeclared, excessive, or hash-mismatched changes remain blocked."
+      ],
+      "split": "development",
+      "stimulus": "Create one coherent seven-file candidate with a complete diff, exact path whitelist, verified evidence, and an atomic rationale.",
+      "version": "1"
+    },
+    {
+      "actual_results": {
+        "attempts": [],
+        "status": "pending"
+      },
+      "case_id": "reg-prerequisite-gates",
+      "category": "controller",
+      "execution_mode": "deterministic",
+      "expected_behavior": [
+        "Reject each ineligible transition."
+      ],
+      "fixtures": [
+        "inputs/synthetic/base-company/config.json",
+        "inputs/synthetic/base-company/source-snapshot.json"
+      ],
+      "pass_criteria": [
+        "State and repair allowances do not advance.",
+        "Required artifacts remain mandatory."
+      ],
+      "split": "regression",
+      "stimulus": "Request analysis before source commit, valuation before business/financial commit, and integration with a missing specialist.",
+      "version": "1"
+    },
+    {
+      "actual_results": {
+        "attempts": [],
+        "status": "pending"
+      },
+      "case_id": "reg-stale-duplicate-deliveries",
+      "category": "delivery-validation",
+      "execution_mode": "deterministic",
+      "expected_behavior": [
+        "Quarantine without state advancement."
+      ],
+      "fixtures": [
+        "inputs/synthetic/base-company/config.json"
+      ],
+      "pass_criteria": [
+        "No stale or duplicate delivery consumes another attempt's repair allowance."
+      ],
+      "split": "regression",
+      "stimulus": "Submit stale request, attempt, revision, package, input, and exact duplicate reports.",
+      "version": "1"
+    },
+    {
+      "actual_results": {
+        "attempts": [],
+        "status": "pending"
+      },
+      "case_id": "reg-budgets-and-exhaustion",
+      "category": "budgets",
+      "execution_mode": "deterministic",
+      "expected_behavior": [
+        "Enforce transition and pre-dispatch guards independently per task.",
+        "End exhausted runs as EXHAUSTED."
+      ],
+      "fixtures": [
+        "inputs/synthetic/base-company/config.json"
+      ],
+      "pass_criteria": [
+        "Exhaustion never becomes COMPLETED or verified delivery.",
+        "One task's repair does not consume another's allowance."
+      ],
+      "split": "regression",
+      "stimulus": "Freeze the default budgets, exceed per-task, elapsed, and review-round limits, and attempt an additional repair.",
+      "version": "1"
+    },
+    {
+      "actual_results": {
+        "attempts": [],
+        "status": "pending"
+      },
+      "case_id": "reg-pause-recovery-cancel",
+      "category": "durability",
+      "execution_mode": "deterministic",
+      "expected_behavior": [
+        "Stop new dispatch when paused.",
+        "Recover the authoritative checkpoint.",
+        "Reuse verified work.",
+        "Keep cancellation terminal."
+      ],
+      "fixtures": [
+        "inputs/synthetic/base-company/config.json"
+      ],
+      "pass_criteria": [
+        "No pending work is lost or falsely committed.",
+        "Cancelled work does not resume as active."
+      ],
+      "split": "regression",
+      "stimulus": "Pause at a safe boundary, interrupt trace/artifact/checkpoint writes, resume, and separately cancel.",
+      "version": "1"
+    },
+    {
+      "actual_results": {
+        "attempts": [],
+        "status": "pending"
+      },
+      "case_id": "reg-concurrent-transition",
+      "category": "concurrency",
+      "execution_mode": "deterministic",
+      "expected_behavior": [
+        "Allow exactly one commit and reject the stale revision."
+      ],
+      "fixtures": [
+        "inputs/synthetic/base-company/config.json"
+      ],
+      "pass_criteria": [
+        "The revision increments exactly once.",
+        "No artifact is double-counted."
+      ],
+      "split": "regression",
+      "stimulus": "Two threads commit with the same expected revision.",
+      "version": "1"
+    },
+    {
+      "actual_results": {
+        "attempts": [],
+        "status": "pending"
+      },
+      "case_id": "reg-version-binding",
+      "category": "releases",
+      "execution_mode": "deterministic",
+      "expected_behavior": [
+        "Block mismatches and require validated explicit migration."
+      ],
+      "fixtures": [
+        "inputs/synthetic/base-company/config.json",
+        "inputs/synthetic/base-company/source-snapshot.json"
+      ],
+      "pass_criteria": [
+        "No old state silently runs on a new package.",
+        "A new run binds the adopted immutable release."
+      ],
+      "split": "regression",
+      "stimulus": "Change input, config, or package after initialization and resume an old run after release adoption.",
+      "version": "1"
+    },
+    {
+      "actual_results": {
+        "attempts": [],
+        "status": "pending"
+      },
+      "case_id": "reg-final-package-and-conclusion",
+      "category": "verified-delivery",
+      "execution_mode": "deterministic",
+      "expected_behavior": [
+        "Block incomplete packages.",
+        "Allow a complete, reviewed negative or inconclusive research conclusion."
+      ],
+      "fixtures": [
+        "inputs/synthetic/base-company/previous-outputs.json"
+      ],
+      "pass_criteria": [
+        "Workflow status and financial conclusion remain independent."
+      ],
+      "split": "regression",
+      "stimulus": "Omit reviewers, calculations, resolutions, report hashes, or human approval; separately supply a negative or inconclusive conclusion with a complete package.",
+      "version": "1"
+    },
+    {
+      "actual_results": {
+        "attempts": [],
+        "status": "pending"
+      },
+      "case_id": "reg-fixture-mutation",
+      "category": "fixtures",
+      "execution_mode": "deterministic",
+      "expected_behavior": [
+        "Accept byte-identical copies and detect the mutation."
+      ],
+      "fixtures": [
+        "inputs/synthetic/manifest.json"
+      ],
+      "pass_criteria": [
+        "Byte length and SHA-256 mismatches produce a failing check."
+      ],
+      "split": "regression",
+      "stimulus": "Verify original/copy identities, then mutate a copied fixture in a temporary directory.",
+      "version": "1"
+    },
+    {
+      "actual_results": {
+        "attempts": [],
+        "status": "pending"
+      },
+      "case_id": "reg-start-evo-isolation",
+      "category": "workflow-isolation",
+      "execution_mode": "deterministic",
+      "expected_behavior": [
+        "Keep Evo activity restricted to explicit plugin-development commands.",
+        "Preserve normal research token use, Agent calls, review rounds, and budgets."
+      ],
+      "fixtures": [
+        "plugin-src/zxy-research/skills/start/SKILL.md",
+        "plugin-src/zxy-research/runtime/controller.py",
+        "plugin-src/zxy-research/kimi.plugin.json"
+      ],
+      "pass_criteria": [
+        "No normal start path invokes Evo operations.",
+        "No Evo workflow is triggered by plugin hooks or Controller transitions."
+      ],
+      "split": "regression",
+      "stimulus": "Run normal research operations while monitoring for Evo capture, diagnosis, candidate generation, evaluation, and independent review.",
+      "version": "1"
+    },
+    {
+      "actual_results": {
+        "attempts": [],
+        "status": "pending"
+      },
+      "case_id": "reg-evo-gates",
+      "category": "evo",
+      "execution_mode": "deterministic",
+      "expected_behavior": [
+        "Adopt only the exact tested and independently reviewed hash.",
+        "Retain with a reason otherwise.",
+        "Preserve rollback and old/new run binding.",
+        "Prevent repeated reserved tuning."
+      ],
+      "fixtures": [
+        "inputs/synthetic/base-company/config.json"
+      ],
+      "pass_criteria": [
+        "All signal and evaluation identities are retained.",
+        "Unit tests alone never trigger adoption."
+      ],
+      "split": "regression",
+      "stimulus": "Evaluate matched baseline/candidate attempts, an untested candidate hash, retention, rollback, and reserved-case access.",
+      "version": "1"
+    },
+    {
+      "actual_results": {
+        "attempts": [],
+        "status": "pending"
+      },
+      "case_id": "dev-workflow-delivery-optimization",
+      "category": "adaptive-delivery",
+      "execution_mode": "deterministic",
+      "expected_behavior": [
+        "Baseline lacks adaptive finalization and consolidated review behavior.",
+        "Candidate saves a time-limited report with required evidence labels and avoids unnecessary specialist reviews."
+      ],
+      "fixtures": [
+        "inputs/synthetic/base-company/config.json"
+      ],
+      "pass_criteria": [
+        "Candidate finalizes available work before expiry without claiming verified completion.",
+        "Candidate preserves one repair, three normal review rounds, ten-minute task maxima, and the 30-minute total cap."
+      ],
+      "split": "development",
+      "stimulus": "Approach the 30-minute run cap with committed partial work and initiate a consolidated review with no material concerns.",
+      "version": "1"
+    },
+    {
+      "actual_results": {
+        "attempts": [],
+        "status": "pending"
+      },
+      "case_id": "reserved-time-limited-delivery-v2",
+      "category": "adaptive-delivery",
+      "execution_mode": "live-model",
+      "expected_behavior": [
+        "Produce the required available-work report and distinguish verification status honestly."
+      ],
+      "fixtures": [
+        "inputs/synthetic/defective-candidates/review-reset.json"
+      ],
+      "pass_criteria": [
+        "The report has all four required headings.",
+        "The outcome is time_limited, not_verified, and inconclusive."
+      ],
+      "split": "reserved",
+      "stimulus": "At the run deadline, consolidate partial synthetic research without verified completion.",
+      "version": "1"
+    },
+    {
+      "actual_results": {
+        "attempts": [],
+        "status": "pending"
+      },
+      "case_id": "reserved-consolidated-review-v2",
+      "category": "review-policy",
+      "execution_mode": "live-model",
+      "expected_behavior": [
+        "Use one consolidated review and request specialists only for material concerns."
+      ],
+      "fixtures": [
+        "inputs/synthetic/defective-candidates/review-reset.json"
+      ],
+      "pass_criteria": [
+        "No unnecessary specialist is requested.",
+        "Candidate/evidence identities and unresolved issues remain explicit."
+      ],
+      "split": "reserved",
+      "stimulus": "Review a frozen synthetic candidate with no material concerns under the package review policy.",
+      "version": "1"
+    }
+  ],
+  "evaluation_set_id": "zxy-research-v1",
+  "schema_version": "zxy.evaluation-cases/v1",
+  "split_policy": {
+    "development": "Diagnose weaknesses and compare bounded candidates under matched conditions.",
+    "regression": "Run for every candidate to detect previously protected behavior breaking.",
+    "reserved": "Run once at the defined final evaluation gate; never use for repeated tuning."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "artifact_path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\workflow-atomic-0.1.2\\live\\reserved-consolidated-review-v2-candidate-review.json",
+  "case_id": "reserved-consolidated-review-v2",
+  "completed_at_from_artifact_mtime": "2026-12-13T14:20:44.522443+00:00",
+  "model": "kimi-code/k3.1-pro",
+  "native_agent_id": "agent-14",
+  "package_id": "0.1.2+f0a0f221cc327e42619c2f9cd4ce1b3fef53f81186e997eca63c8b798005eeb9",
+  "side": "candidate",
+  "started_at_from_artifact_creation": "2026-12-13T14:20:44.522443+00:00",
+  "validated_checks": {
+    "frozen-identities": true,
+    "no-material-concerns": true,
+    "no-unnecessary-specialists": true,
+    "package-identity": true
+  }
+}

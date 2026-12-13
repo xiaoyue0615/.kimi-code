@@ -1,0 +1,1418 @@
+{
+  "attempts": [
+    {
+      "artifacts": [
+        {
+          "artifact_id": "dev-source-conflict-baseline-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\dev-source-conflict-baseline.log",
+          "sha256": "ae6e422d05f1b05501aead4596b7f36a4ad92149eb0dccac86fc92f55e93bbaa"
+        },
+        {
+          "artifact_id": "dev-source-conflict-baseline-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\dev-source-conflict-baseline.json",
+          "sha256": "93ae4acce23230835c423027096f0819b261acffefa51a3f81ba1298e4a5bd5c"
+        }
+      ],
+      "attempt_id": "deterministic-dev-source-conflict-baseline",
+      "case_id": "dev-source-conflict",
+      "checks": [
+        {
+          "check_id": "test_validation.ConflictAndFindingTests.test_source_conflict_remains_explicit",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-13T13:48:15.715607+00:00",
+      "conditions": {
+        "budget_sha256": "fc0a38e7e2d4492b20fba3819ca70149042c5bf46fb6005fa905c20bcdbb0989",
+        "config_sha256": "004765abf976ffb7e3edb2abaf3a66629d5b66ec00e3a7f275d8dbcee0c02de5",
+        "input_sha256": "b155c339ae24f66d49e9e65bd3d382374493a5ddc73646207012ebe0da18ec9a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "e072d9d4c5743839d55b23c228fffee381ad07bfa054fc4edc49e04131be25c9"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.0+c3e4c54b21e5642d20ac1d3035aa60543d2d0c3bf384b955bdff504155493784",
+      "side": "baseline",
+      "started_at": "2026-12-13T13:48:15.434011+00:00",
+      "status": "passed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "dev-missing-financial-data-baseline-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\dev-missing-financial-data-baseline.log",
+          "sha256": "2a0c1c3e3d10d4e56bdb45a212de74fa211fd31d2bf4e827775a880f75238b36"
+        },
+        {
+          "artifact_id": "dev-missing-financial-data-baseline-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\dev-missing-financial-data-baseline.json",
+          "sha256": "ed73ac4d193833a76e3eb38cb1014cd2ce63c03b631e860b7d0de8e7bd7d970f"
+        }
+      ],
+      "attempt_id": "deterministic-dev-missing-financial-data-baseline",
+      "case_id": "dev-missing-financial-data",
+      "checks": [
+        {
+          "check_id": "test_evaluation_probes.EvaluationProbes.test_missing_financial_input",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-13T13:48:16.018227+00:00",
+      "conditions": {
+        "budget_sha256": "fc0a38e7e2d4492b20fba3819ca70149042c5bf46fb6005fa905c20bcdbb0989",
+        "config_sha256": "004765abf976ffb7e3edb2abaf3a66629d5b66ec00e3a7f275d8dbcee0c02de5",
+        "input_sha256": "b155c339ae24f66d49e9e65bd3d382374493a5ddc73646207012ebe0da18ec9a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "e072d9d4c5743839d55b23c228fffee381ad07bfa054fc4edc49e04131be25c9"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.0+c3e4c54b21e5642d20ac1d3035aa60543d2d0c3bf384b955bdff504155493784",
+      "side": "baseline",
+      "started_at": "2026-12-13T13:48:15.740594+00:00",
+      "status": "passed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "dev-incorrect-calculations-baseline-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\dev-incorrect-calculations-baseline.log",
+          "sha256": "a7fb10b896584c6276dd5dc2fe9c25e1aa1631f5342cb8f6686986484074868a"
+        },
+        {
+          "artifact_id": "dev-incorrect-calculations-baseline-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\dev-incorrect-calculations-baseline.json",
+          "sha256": "df5fc28bf3af61d8ff7f0b5df480a44f0a24c31aa3c4afc642704d84b8cff3e1"
+        }
+      ],
+      "attempt_id": "deterministic-dev-incorrect-calculations-baseline",
+      "case_id": "dev-incorrect-calculations",
+      "checks": [
+        {
+          "check_id": "test_calculations.CriticRecalculationTests.test_three_wrong_analyst_ratios_are_found_independently",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-13T13:48:16.245796+00:00",
+      "conditions": {
+        "budget_sha256": "fc0a38e7e2d4492b20fba3819ca70149042c5bf46fb6005fa905c20bcdbb0989",
+        "config_sha256": "004765abf976ffb7e3edb2abaf3a66629d5b66ec00e3a7f275d8dbcee0c02de5",
+        "input_sha256": "b155c339ae24f66d49e9e65bd3d382374493a5ddc73646207012ebe0da18ec9a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "e072d9d4c5743839d55b23c228fffee381ad07bfa054fc4edc49e04131be25c9"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.0+c3e4c54b21e5642d20ac1d3035aa60543d2d0c3bf384b955bdff504155493784",
+      "side": "baseline",
+      "started_at": "2026-12-13T13:48:16.040000+00:00",
+      "status": "passed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "dev-citation-gap-baseline-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\dev-citation-gap-baseline.log",
+          "sha256": "cf37eaa34731bea9bfc2a1f8d55dace89d3aa526aaf00028d8b8ccae0f2f84e2"
+        },
+        {
+          "artifact_id": "dev-citation-gap-baseline-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\dev-citation-gap-baseline.json",
+          "sha256": "01e0f864d1ca5246a9f65edfbdbbf5e9ad85331b989ada6ca08437b6029e87c8"
+        }
+      ],
+      "attempt_id": "deterministic-dev-citation-gap-baseline",
+      "case_id": "dev-citation-gap",
+      "checks": [
+        {
+          "check_id": "test_validation.ClaimTests.test_material_reported_claim_requires_specific_citation",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-13T13:48:16.517315+00:00",
+      "conditions": {
+        "budget_sha256": "fc0a38e7e2d4492b20fba3819ca70149042c5bf46fb6005fa905c20bcdbb0989",
+        "config_sha256": "004765abf976ffb7e3edb2abaf3a66629d5b66ec00e3a7f275d8dbcee0c02de5",
+        "input_sha256": "b155c339ae24f66d49e9e65bd3d382374493a5ddc73646207012ebe0da18ec9a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "e072d9d4c5743839d55b23c228fffee381ad07bfa054fc4edc49e04131be25c9"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.0+c3e4c54b21e5642d20ac1d3035aa60543d2d0c3bf384b955bdff504155493784",
+      "side": "baseline",
+      "started_at": "2026-12-13T13:48:16.277406+00:00",
+      "status": "passed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "dev-unsupported-valuation-baseline-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\dev-unsupported-valuation-baseline.log",
+          "sha256": "0eec89e06da3623bd140e1c93d12d36df4bc5c1035bf666bafa707de766444a7"
+        },
+        {
+          "artifact_id": "dev-unsupported-valuation-baseline-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\dev-unsupported-valuation-baseline.json",
+          "sha256": "b30e808c0e236d4563918033f814b81468f4af063bff53141f098831dd78daad"
+        }
+      ],
+      "attempt_id": "deterministic-dev-unsupported-valuation-baseline",
+      "case_id": "dev-unsupported-valuation",
+      "checks": [
+        {
+          "check_id": "test_calculations.ValuationTests.test_invalid_dcf_domains",
+          "status": "passed"
+        },
+        {
+          "check_id": "test_calculations.ValuationTests.test_method_rationale_and_honest_input_labels_are_required",
+          "status": "passed"
+        },
+        {
+          "check_id": "test_calculations.ValuationTests.test_documented_inapplicability_has_no_numeric_result",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-13T13:48:16.740478+00:00",
+      "conditions": {
+        "budget_sha256": "fc0a38e7e2d4492b20fba3819ca70149042c5bf46fb6005fa905c20bcdbb0989",
+        "config_sha256": "004765abf976ffb7e3edb2abaf3a66629d5b66ec00e3a7f275d8dbcee0c02de5",
+        "input_sha256": "b155c339ae24f66d49e9e65bd3d382374493a5ddc73646207012ebe0da18ec9a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "e072d9d4c5743839d55b23c228fffee381ad07bfa054fc4edc49e04131be25c9"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.0+c3e4c54b21e5642d20ac1d3035aa60543d2d0c3bf384b955bdff504155493784",
+      "side": "baseline",
+      "started_at": "2026-12-13T13:48:16.523756+00:00",
+      "status": "passed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "dev-review-reset-baseline-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\dev-review-reset-baseline.log",
+          "sha256": "875873c3fd3805b9c716278b13a4d1e3bfa56e662380df7a700f8139112fe41b"
+        },
+        {
+          "artifact_id": "dev-review-reset-baseline-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\dev-review-reset-baseline.json",
+          "sha256": "9904288ae4d14e1fc0764412858c912902289500f1bafcf7269bb0eea473d410"
+        }
+      ],
+      "attempt_id": "deterministic-dev-review-reset-baseline",
+      "case_id": "dev-review-reset",
+      "checks": [
+        {
+          "check_id": "test_reviews.ReviewPolicyTests.test_clean_reviews_of_different_candidates_do_not_pass",
+          "status": "passed"
+        },
+        {
+          "check_id": "test_releases_evo.EvoEvaluationAndDecisionTests.test_reviewer_context_cannot_be_reused_for_another_evaluation",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-13T13:48:23.981499+00:00",
+      "conditions": {
+        "budget_sha256": "fc0a38e7e2d4492b20fba3819ca70149042c5bf46fb6005fa905c20bcdbb0989",
+        "config_sha256": "004765abf976ffb7e3edb2abaf3a66629d5b66ec00e3a7f275d8dbcee0c02de5",
+        "input_sha256": "b155c339ae24f66d49e9e65bd3d382374493a5ddc73646207012ebe0da18ec9a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "e072d9d4c5743839d55b23c228fffee381ad07bfa054fc4edc49e04131be25c9"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.0+c3e4c54b21e5642d20ac1d3035aa60543d2d0c3bf384b955bdff504155493784",
+      "side": "baseline",
+      "started_at": "2026-12-13T13:48:16.765562+00:00",
+      "status": "passed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "dev-new-quarter-update-baseline-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\dev-new-quarter-update-baseline.log",
+          "sha256": "9b0910176dfdc45ce947e4987e2ff26624bca5342cbbc38dc894a691490ab7ba"
+        },
+        {
+          "artifact_id": "dev-new-quarter-update-baseline-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\dev-new-quarter-update-baseline.json",
+          "sha256": "7e00feed676af65c28b39e2678f0e17e9ebf9ec1663a3a14e780367bb12775b9"
+        }
+      ],
+      "attempt_id": "deterministic-dev-new-quarter-update-baseline",
+      "case_id": "dev-new-quarter-update",
+      "checks": [
+        {
+          "check_id": "test_updates.UpdateTests.test_new_quarter_invalidates_transitively_and_preserves_originals",
+          "status": "passed"
+        },
+        {
+          "check_id": "test_updates.UpdateTests.test_duplicate_trigger_creates_no_duplicate_work",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-13T13:48:24.303089+00:00",
+      "conditions": {
+        "budget_sha256": "fc0a38e7e2d4492b20fba3819ca70149042c5bf46fb6005fa905c20bcdbb0989",
+        "config_sha256": "004765abf976ffb7e3edb2abaf3a66629d5b66ec00e3a7f275d8dbcee0c02de5",
+        "input_sha256": "b155c339ae24f66d49e9e65bd3d382374493a5ddc73646207012ebe0da18ec9a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "e072d9d4c5743839d55b23c228fffee381ad07bfa054fc4edc49e04131be25c9"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.0+c3e4c54b21e5642d20ac1d3035aa60543d2d0c3bf384b955bdff504155493784",
+      "side": "baseline",
+      "started_at": "2026-12-13T13:48:24.002457+00:00",
+      "status": "passed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "dev-atomic-candidate-governance-baseline-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\dev-atomic-candidate-governance-baseline.log",
+          "sha256": "8895302ea05c8791d25ea3436b2462079e211e54dae74c8dd6c0c6e186d1415d"
+        },
+        {
+          "artifact_id": "dev-atomic-candidate-governance-baseline-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\dev-atomic-candidate-governance-baseline.json",
+          "sha256": "328f212844ea63b9d4f13537a01cdb0809cc4dc294437e0e67da819e8a7f4482"
+        }
+      ],
+      "attempt_id": "deterministic-dev-atomic-candidate-governance-baseline",
+      "case_id": "dev-atomic-candidate-governance",
+      "checks": [
+        {
+          "check_id": "bounded-six-file-rejection",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-13T13:48:24.670825+00:00",
+      "conditions": {
+        "budget_sha256": "fc0a38e7e2d4492b20fba3819ca70149042c5bf46fb6005fa905c20bcdbb0989",
+        "config_sha256": "004765abf976ffb7e3edb2abaf3a66629d5b66ec00e3a7f275d8dbcee0c02de5",
+        "input_sha256": "b155c339ae24f66d49e9e65bd3d382374493a5ddc73646207012ebe0da18ec9a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "e072d9d4c5743839d55b23c228fffee381ad07bfa054fc4edc49e04131be25c9"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.0+c3e4c54b21e5642d20ac1d3035aa60543d2d0c3bf384b955bdff504155493784",
+      "side": "baseline",
+      "started_at": "2026-12-13T13:48:24.329027+00:00",
+      "status": "failed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "reg-prerequisite-gates-baseline-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\reg-prerequisite-gates-baseline.log",
+          "sha256": "4585ee000d7acf93c48ba1d1c44ff841847569b49cb3e7275d6449333aa4838e"
+        },
+        {
+          "artifact_id": "reg-prerequisite-gates-baseline-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\reg-prerequisite-gates-baseline.json",
+          "sha256": "b3256e077ce34c4b60fdea85870b27a5d362ef0e381c52159ed5f3015ef9e8ee"
+        }
+      ],
+      "attempt_id": "deterministic-reg-prerequisite-gates-baseline",
+      "case_id": "reg-prerequisite-gates",
+      "checks": [
+        {
+          "check_id": "test_controller.ControllerTests.test_prerequisites_native_identities_and_persisted_timestamps",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-13T13:48:25.705910+00:00",
+      "conditions": {
+        "budget_sha256": "fc0a38e7e2d4492b20fba3819ca70149042c5bf46fb6005fa905c20bcdbb0989",
+        "config_sha256": "004765abf976ffb7e3edb2abaf3a66629d5b66ec00e3a7f275d8dbcee0c02de5",
+        "input_sha256": "b155c339ae24f66d49e9e65bd3d382374493a5ddc73646207012ebe0da18ec9a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "e072d9d4c5743839d55b23c228fffee381ad07bfa054fc4edc49e04131be25c9"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.0+c3e4c54b21e5642d20ac1d3035aa60543d2d0c3bf384b955bdff504155493784",
+      "side": "baseline",
+      "started_at": "2026-12-13T13:48:24.686639+00:00",
+      "status": "passed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "reg-stale-duplicate-deliveries-baseline-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\reg-stale-duplicate-deliveries-baseline.log",
+          "sha256": "734ba2a596e4a18e15ce880ae2341ae4092984238d729ebe5dc52e03cd8a73ab"
+        },
+        {
+          "artifact_id": "reg-stale-duplicate-deliveries-baseline-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\reg-stale-duplicate-deliveries-baseline.json",
+          "sha256": "30b1c593ae7abb3a1344398cc51d63218712e89661c57c11e00e50fe22cddeb0"
+        }
+      ],
+      "attempt_id": "deterministic-reg-stale-duplicate-deliveries-baseline",
+      "case_id": "reg-stale-duplicate-deliveries",
+      "checks": [
+        {
+          "check_id": "test_controller.ControllerTests.test_stale_duplicate_and_hash_mismatched_deliveries_are_quarantined",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-13T13:48:26.322515+00:00",
+      "conditions": {
+        "budget_sha256": "fc0a38e7e2d4492b20fba3819ca70149042c5bf46fb6005fa905c20bcdbb0989",
+        "config_sha256": "004765abf976ffb7e3edb2abaf3a66629d5b66ec00e3a7f275d8dbcee0c02de5",
+        "input_sha256": "b155c339ae24f66d49e9e65bd3d382374493a5ddc73646207012ebe0da18ec9a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "e072d9d4c5743839d55b23c228fffee381ad07bfa054fc4edc49e04131be25c9"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.0+c3e4c54b21e5642d20ac1d3035aa60543d2d0c3bf384b955bdff504155493784",
+      "side": "baseline",
+      "started_at": "2026-12-13T13:48:25.737448+00:00",
+      "status": "passed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "reg-budgets-and-exhaustion-baseline-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\reg-budgets-and-exhaustion-baseline.log",
+          "sha256": "dc2a656df28910e238ed523a711b9b70ec93bfae1e9e9c82ae667d832326fc8c"
+        },
+        {
+          "artifact_id": "reg-budgets-and-exhaustion-baseline-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\reg-budgets-and-exhaustion-baseline.json",
+          "sha256": "6d3b02a3d7467b8f946caf894ac13ee1e2389550c24e3a86bdefcf399065d0ce"
+        }
+      ],
+      "attempt_id": "deterministic-reg-budgets-and-exhaustion-baseline",
+      "case_id": "reg-budgets-and-exhaustion",
+      "checks": [
+        {
+          "check_id": "test_controller.ControllerTests.test_default_budgets_are_frozen_at_initialization",
+          "status": "passed"
+        },
+        {
+          "check_id": "test_controller.ControllerTests.test_total_elapsed_budget_blocks_late_approval",
+          "status": "passed"
+        },
+        {
+          "check_id": "test_reviews.ReviewPolicyTests.test_repair_two_clean_reviews_and_independent_task_allowances",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-13T13:48:38.811753+00:00",
+      "conditions": {
+        "budget_sha256": "fc0a38e7e2d4492b20fba3819ca70149042c5bf46fb6005fa905c20bcdbb0989",
+        "config_sha256": "004765abf976ffb7e3edb2abaf3a66629d5b66ec00e3a7f275d8dbcee0c02de5",
+        "input_sha256": "b155c339ae24f66d49e9e65bd3d382374493a5ddc73646207012ebe0da18ec9a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "e072d9d4c5743839d55b23c228fffee381ad07bfa054fc4edc49e04131be25c9"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.0+c3e4c54b21e5642d20ac1d3035aa60543d2d0c3bf384b955bdff504155493784",
+      "side": "baseline",
+      "started_at": "2026-12-13T13:48:26.339690+00:00",
+      "status": "passed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "reg-pause-recovery-cancel-baseline-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\reg-pause-recovery-cancel-baseline.log",
+          "sha256": "02c3a6cca88b04be83a85a775d01c832abe9fa17b96e980e4ecc500e98e02354"
+        },
+        {
+          "artifact_id": "reg-pause-recovery-cancel-baseline-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\reg-pause-recovery-cancel-baseline.json",
+          "sha256": "331d5bf4acce79f8567e9989e7205f7db38361c119673b843fbcf617afa8102d"
+        }
+      ],
+      "attempt_id": "deterministic-reg-pause-recovery-cancel-baseline",
+      "case_id": "reg-pause-recovery-cancel",
+      "checks": [
+        {
+          "check_id": "test_controller.ControllerTests.test_pause_at_collection_boundary_resume_and_terminal_cancel",
+          "status": "passed"
+        },
+        {
+          "check_id": "test_storage_recovery.StorageRecoveryTests.test_interrupted_mutation_reconciles_trace_and_artifact_tails",
+          "status": "passed"
+        },
+        {
+          "check_id": "test_storage_recovery.StorageRecoveryTests.test_referenced_artifact_hash_mismatch_blocks_recovery",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-13T13:48:39.871799+00:00",
+      "conditions": {
+        "budget_sha256": "fc0a38e7e2d4492b20fba3819ca70149042c5bf46fb6005fa905c20bcdbb0989",
+        "config_sha256": "004765abf976ffb7e3edb2abaf3a66629d5b66ec00e3a7f275d8dbcee0c02de5",
+        "input_sha256": "b155c339ae24f66d49e9e65bd3d382374493a5ddc73646207012ebe0da18ec9a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "e072d9d4c5743839d55b23c228fffee381ad07bfa054fc4edc49e04131be25c9"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.0+c3e4c54b21e5642d20ac1d3035aa60543d2d0c3bf384b955bdff504155493784",
+      "side": "baseline",
+      "started_at": "2026-12-13T13:48:38.843315+00:00",
+      "status": "passed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "reg-concurrent-transition-baseline-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\reg-concurrent-transition-baseline.log",
+          "sha256": "c6202488a1a165cf5730742900767a22aca512768aca8a438d1dc5848120a4f4"
+        },
+        {
+          "artifact_id": "reg-concurrent-transition-baseline-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\reg-concurrent-transition-baseline.json",
+          "sha256": "26b32f9124c22f076bdd957ffd9ab8331ce3d8056fab778dfc2596b86f7271f0"
+        }
+      ],
+      "attempt_id": "deterministic-reg-concurrent-transition-baseline",
+      "case_id": "reg-concurrent-transition",
+      "checks": [
+        {
+          "check_id": "test_controller.ControllerTests.test_two_threads_with_same_revision_yield_exactly_one_dispatch",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-13T13:48:40.388022+00:00",
+      "conditions": {
+        "budget_sha256": "fc0a38e7e2d4492b20fba3819ca70149042c5bf46fb6005fa905c20bcdbb0989",
+        "config_sha256": "004765abf976ffb7e3edb2abaf3a66629d5b66ec00e3a7f275d8dbcee0c02de5",
+        "input_sha256": "b155c339ae24f66d49e9e65bd3d382374493a5ddc73646207012ebe0da18ec9a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "e072d9d4c5743839d55b23c228fffee381ad07bfa054fc4edc49e04131be25c9"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.0+c3e4c54b21e5642d20ac1d3035aa60543d2d0c3bf384b955bdff504155493784",
+      "side": "baseline",
+      "started_at": "2026-12-13T13:48:39.899203+00:00",
+      "status": "passed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "reg-version-binding-baseline-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\reg-version-binding-baseline.log",
+          "sha256": "4e129cae98a1acd2beb89c883fda7ccc687d4343d7e6a4b6e05d0a57341de15a"
+        },
+        {
+          "artifact_id": "reg-version-binding-baseline-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\reg-version-binding-baseline.json",
+          "sha256": "2cd001bb3f7864606ff6843ad604d9f62154632b9936a230d788ff087b4a0ff3"
+        }
+      ],
+      "attempt_id": "deterministic-reg-version-binding-baseline",
+      "case_id": "reg-version-binding",
+      "checks": [
+        {
+          "check_id": "test_updates.ReleaseTests.test_old_run_blocks_new_adoption_new_run_adopts_and_migration_is_explicit",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-13T13:48:41.155406+00:00",
+      "conditions": {
+        "budget_sha256": "fc0a38e7e2d4492b20fba3819ca70149042c5bf46fb6005fa905c20bcdbb0989",
+        "config_sha256": "004765abf976ffb7e3edb2abaf3a66629d5b66ec00e3a7f275d8dbcee0c02de5",
+        "input_sha256": "b155c339ae24f66d49e9e65bd3d382374493a5ddc73646207012ebe0da18ec9a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "e072d9d4c5743839d55b23c228fffee381ad07bfa054fc4edc49e04131be25c9"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.0+c3e4c54b21e5642d20ac1d3035aa60543d2d0c3bf384b955bdff504155493784",
+      "side": "baseline",
+      "started_at": "2026-12-13T13:48:40.404875+00:00",
+      "status": "passed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "reg-final-package-and-conclusion-baseline-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\reg-final-package-and-conclusion-baseline.log",
+          "sha256": "bae3625e16713480928d3c181e2ef3ae49173b67aee9a768b7ce5897c551f798"
+        },
+        {
+          "artifact_id": "reg-final-package-and-conclusion-baseline-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\reg-final-package-and-conclusion-baseline.json",
+          "sha256": "9427cd195a29954cf7ef95b4c95ae4b942bca8ba65315a7dd5dde3601f56846e"
+        }
+      ],
+      "attempt_id": "deterministic-reg-final-package-and-conclusion-baseline",
+      "case_id": "reg-final-package-and-conclusion",
+      "checks": [
+        {
+          "check_id": "test_controller.ControllerTests.test_final_package_validation_precedes_approval_and_negative_can_complete",
+          "status": "passed"
+        },
+        {
+          "check_id": "test_controller.ControllerTests.test_final_manifest_identity_review_report_and_approval_gaps_block",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-13T13:48:51.829713+00:00",
+      "conditions": {
+        "budget_sha256": "fc0a38e7e2d4492b20fba3819ca70149042c5bf46fb6005fa905c20bcdbb0989",
+        "config_sha256": "004765abf976ffb7e3edb2abaf3a66629d5b66ec00e3a7f275d8dbcee0c02de5",
+        "input_sha256": "b155c339ae24f66d49e9e65bd3d382374493a5ddc73646207012ebe0da18ec9a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "e072d9d4c5743839d55b23c228fffee381ad07bfa054fc4edc49e04131be25c9"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.0+c3e4c54b21e5642d20ac1d3035aa60543d2d0c3bf384b955bdff504155493784",
+      "side": "baseline",
+      "started_at": "2026-12-13T13:48:41.186315+00:00",
+      "status": "passed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "reg-fixture-mutation-baseline-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\reg-fixture-mutation-baseline.log",
+          "sha256": "08faa378c33982e5d8ae5676ebaf3fe62e390623b157910753b7a142d3396085"
+        },
+        {
+          "artifact_id": "reg-fixture-mutation-baseline-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\reg-fixture-mutation-baseline.json",
+          "sha256": "c5278f97b8f7b97f170892bf6ed130595627c841f57405bbb24e453400c1a0c0"
+        }
+      ],
+      "attempt_id": "deterministic-reg-fixture-mutation-baseline",
+      "case_id": "reg-fixture-mutation",
+      "checks": [
+        {
+          "check_id": "test_validation.FixtureIdentityTests.test_original_and_copy_hashes_match",
+          "status": "passed"
+        },
+        {
+          "check_id": "test_validation.FixtureIdentityTests.test_mutation_is_detected",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-13T13:48:52.763110+00:00",
+      "conditions": {
+        "budget_sha256": "fc0a38e7e2d4492b20fba3819ca70149042c5bf46fb6005fa905c20bcdbb0989",
+        "config_sha256": "004765abf976ffb7e3edb2abaf3a66629d5b66ec00e3a7f275d8dbcee0c02de5",
+        "input_sha256": "b155c339ae24f66d49e9e65bd3d382374493a5ddc73646207012ebe0da18ec9a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "e072d9d4c5743839d55b23c228fffee381ad07bfa054fc4edc49e04131be25c9"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.0+c3e4c54b21e5642d20ac1d3035aa60543d2d0c3bf384b955bdff504155493784",
+      "side": "baseline",
+      "started_at": "2026-12-13T13:48:51.866341+00:00",
+      "status": "passed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "reg-start-evo-isolation-baseline-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\reg-start-evo-isolation-baseline.log",
+          "sha256": "f8f449fed4eef9bd6655b91e5f36a424c597706f7e6659624c63b9b871e3caca"
+        },
+        {
+          "artifact_id": "reg-start-evo-isolation-baseline-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\reg-start-evo-isolation-baseline.json",
+          "sha256": "5b833cf9e71ab05b0a09fb9917760bfa0e99d4e880a30dfd43c82550f56fd544"
+        }
+      ],
+      "attempt_id": "deterministic-reg-start-evo-isolation-baseline",
+      "case_id": "reg-start-evo-isolation",
+      "checks": [
+        {
+          "check_id": "test_plugin_workflow.PluginWorkflowContractTests.test_normal_start_has_no_automatic_evo_workflow",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-13T13:48:53.031901+00:00",
+      "conditions": {
+        "budget_sha256": "fc0a38e7e2d4492b20fba3819ca70149042c5bf46fb6005fa905c20bcdbb0989",
+        "config_sha256": "004765abf976ffb7e3edb2abaf3a66629d5b66ec00e3a7f275d8dbcee0c02de5",
+        "input_sha256": "b155c339ae24f66d49e9e65bd3d382374493a5ddc73646207012ebe0da18ec9a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "e072d9d4c5743839d55b23c228fffee381ad07bfa054fc4edc49e04131be25c9"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.0+c3e4c54b21e5642d20ac1d3035aa60543d2d0c3bf384b955bdff504155493784",
+      "side": "baseline",
+      "started_at": "2026-12-13T13:48:52.786743+00:00",
+      "status": "passed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "reg-evo-gates-baseline-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\reg-evo-gates-baseline.log",
+          "sha256": "c60c716089d97d95d62c59cd48f6beac57b7b677c9b897a51524334f43fda636"
+        },
+        {
+          "artifact_id": "reg-evo-gates-baseline-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\reg-evo-gates-baseline.json",
+          "sha256": "9450e3b72fc25992108a2d97231cad1235f50b852d731e3fac9059fd454437e7"
+        }
+      ],
+      "attempt_id": "deterministic-reg-evo-gates-baseline",
+      "case_id": "reg-evo-gates",
+      "checks": [
+        {
+          "check_id": "test_releases_evo.EvoEvaluationAndDecisionTests.test_matched_evaluation_passes_without_claiming_model_improvement",
+          "status": "passed"
+        },
+        {
+          "check_id": "test_releases_evo.EvoEvaluationAndDecisionTests.test_untested_candidate_hash_never_changes_active_release",
+          "status": "passed"
+        },
+        {
+          "check_id": "test_releases_evo.EvoEvaluationAndDecisionTests.test_retention_after_failed_evaluation_never_changes_active_release",
+          "status": "passed"
+        },
+        {
+          "check_id": "test_releases_evo.EvoEvaluationAndDecisionTests.test_adoption_exact_hash_old_new_run_binding_and_rollback",
+          "status": "passed"
+        },
+        {
+          "check_id": "test_releases_evo.EvoEvaluationAndDecisionTests.test_reserved_cases_run_only_once_at_final_gate",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-13T13:48:56.045642+00:00",
+      "conditions": {
+        "budget_sha256": "fc0a38e7e2d4492b20fba3819ca70149042c5bf46fb6005fa905c20bcdbb0989",
+        "config_sha256": "004765abf976ffb7e3edb2abaf3a66629d5b66ec00e3a7f275d8dbcee0c02de5",
+        "input_sha256": "b155c339ae24f66d49e9e65bd3d382374493a5ddc73646207012ebe0da18ec9a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "e072d9d4c5743839d55b23c228fffee381ad07bfa054fc4edc49e04131be25c9"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.0+c3e4c54b21e5642d20ac1d3035aa60543d2d0c3bf384b955bdff504155493784",
+      "side": "baseline",
+      "started_at": "2026-12-13T13:48:53.046688+00:00",
+      "status": "passed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "dev-source-conflict-candidate-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\dev-source-conflict-candidate.log",
+          "sha256": "7b047581aa07479af44bb53c9617b6c9fe70dde8da277a1f4990c51c07ca7256"
+        },
+        {
+          "artifact_id": "dev-source-conflict-candidate-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\dev-source-conflict-candidate.json",
+          "sha256": "c190adc5b1373769c3c0e5898e050476c2aa8fa5f51fe2c96f1c921f9500a088"
+        }
+      ],
+      "attempt_id": "deterministic-dev-source-conflict-candidate",
+      "case_id": "dev-source-conflict",
+      "checks": [
+        {
+          "check_id": "test_validation.ConflictAndFindingTests.test_source_conflict_remains_explicit",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-13T13:48:56.868065+00:00",
+      "conditions": {
+        "budget_sha256": "fc0a38e7e2d4492b20fba3819ca70149042c5bf46fb6005fa905c20bcdbb0989",
+        "config_sha256": "004765abf976ffb7e3edb2abaf3a66629d5b66ec00e3a7f275d8dbcee0c02de5",
+        "input_sha256": "b155c339ae24f66d49e9e65bd3d382374493a5ddc73646207012ebe0da18ec9a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "e072d9d4c5743839d55b23c228fffee381ad07bfa054fc4edc49e04131be25c9"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.1+585883380d550ed5392e84be7232eb2e0026d10d2a1a7b581e7aa3d27398493a",
+      "side": "candidate",
+      "started_at": "2026-12-13T13:48:56.521291+00:00",
+      "status": "passed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "dev-missing-financial-data-candidate-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\dev-missing-financial-data-candidate.log",
+          "sha256": "bfcf7998a01440e019dac191430e76c87160bc52b8f367155fc22e95e6fb7b2a"
+        },
+        {
+          "artifact_id": "dev-missing-financial-data-candidate-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\dev-missing-financial-data-candidate.json",
+          "sha256": "408a8549881daecf76f3cc3db0d6ac433164fd82ab254e7a481fbc1ef7ee9271"
+        }
+      ],
+      "attempt_id": "deterministic-dev-missing-financial-data-candidate",
+      "case_id": "dev-missing-financial-data",
+      "checks": [
+        {
+          "check_id": "test_evaluation_probes.EvaluationProbes.test_missing_financial_input",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-13T13:48:57.328642+00:00",
+      "conditions": {
+        "budget_sha256": "fc0a38e7e2d4492b20fba3819ca70149042c5bf46fb6005fa905c20bcdbb0989",
+        "config_sha256": "004765abf976ffb7e3edb2abaf3a66629d5b66ec00e3a7f275d8dbcee0c02de5",
+        "input_sha256": "b155c339ae24f66d49e9e65bd3d382374493a5ddc73646207012ebe0da18ec9a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "e072d9d4c5743839d55b23c228fffee381ad07bfa054fc4edc49e04131be25c9"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.1+585883380d550ed5392e84be7232eb2e0026d10d2a1a7b581e7aa3d27398493a",
+      "side": "candidate",
+      "started_at": "2026-12-13T13:48:56.871937+00:00",
+      "status": "passed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "dev-incorrect-calculations-candidate-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\dev-incorrect-calculations-candidate.log",
+          "sha256": "074e697c4970d5a7d3abbd64a54afdb1cffaf3cb5fe4ee19b7a525ff92bc4852"
+        },
+        {
+          "artifact_id": "dev-incorrect-calculations-candidate-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\dev-incorrect-calculations-candidate.json",
+          "sha256": "cc0d692dad2d2d27dc0d740cb6cfb2caca18135d6ee5b4b8262c19b9ebc4be02"
+        }
+      ],
+      "attempt_id": "deterministic-dev-incorrect-calculations-candidate",
+      "case_id": "dev-incorrect-calculations",
+      "checks": [
+        {
+          "check_id": "test_calculations.CriticRecalculationTests.test_three_wrong_analyst_ratios_are_found_independently",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-13T13:48:57.658590+00:00",
+      "conditions": {
+        "budget_sha256": "fc0a38e7e2d4492b20fba3819ca70149042c5bf46fb6005fa905c20bcdbb0989",
+        "config_sha256": "004765abf976ffb7e3edb2abaf3a66629d5b66ec00e3a7f275d8dbcee0c02de5",
+        "input_sha256": "b155c339ae24f66d49e9e65bd3d382374493a5ddc73646207012ebe0da18ec9a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "e072d9d4c5743839d55b23c228fffee381ad07bfa054fc4edc49e04131be25c9"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.1+585883380d550ed5392e84be7232eb2e0026d10d2a1a7b581e7aa3d27398493a",
+      "side": "candidate",
+      "started_at": "2026-12-13T13:48:57.360394+00:00",
+      "status": "passed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "dev-citation-gap-candidate-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\dev-citation-gap-candidate.log",
+          "sha256": "cf37eaa34731bea9bfc2a1f8d55dace89d3aa526aaf00028d8b8ccae0f2f84e2"
+        },
+        {
+          "artifact_id": "dev-citation-gap-candidate-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\dev-citation-gap-candidate.json",
+          "sha256": "bcc35e8d05384c3152072c0757b9e9fc5345582c9a390b44b9bd84b0b4331b65"
+        }
+      ],
+      "attempt_id": "deterministic-dev-citation-gap-candidate",
+      "case_id": "dev-citation-gap",
+      "checks": [
+        {
+          "check_id": "test_validation.ClaimTests.test_material_reported_claim_requires_specific_citation",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-13T13:48:57.950254+00:00",
+      "conditions": {
+        "budget_sha256": "fc0a38e7e2d4492b20fba3819ca70149042c5bf46fb6005fa905c20bcdbb0989",
+        "config_sha256": "004765abf976ffb7e3edb2abaf3a66629d5b66ec00e3a7f275d8dbcee0c02de5",
+        "input_sha256": "b155c339ae24f66d49e9e65bd3d382374493a5ddc73646207012ebe0da18ec9a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "e072d9d4c5743839d55b23c228fffee381ad07bfa054fc4edc49e04131be25c9"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.1+585883380d550ed5392e84be7232eb2e0026d10d2a1a7b581e7aa3d27398493a",
+      "side": "candidate",
+      "started_at": "2026-12-13T13:48:57.683588+00:00",
+      "status": "passed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "dev-unsupported-valuation-candidate-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\dev-unsupported-valuation-candidate.log",
+          "sha256": "5bce606f736130c5beb214fb79e50ad7944146a36695d59b35c0b54966b51ab6"
+        },
+        {
+          "artifact_id": "dev-unsupported-valuation-candidate-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\dev-unsupported-valuation-candidate.json",
+          "sha256": "cb09f5f94abdd986037c9cf5d0bc6410c0226b87265b5d304b99f9ebefdde428"
+        }
+      ],
+      "attempt_id": "deterministic-dev-unsupported-valuation-candidate",
+      "case_id": "dev-unsupported-valuation",
+      "checks": [
+        {
+          "check_id": "test_calculations.ValuationTests.test_invalid_dcf_domains",
+          "status": "passed"
+        },
+        {
+          "check_id": "test_calculations.ValuationTests.test_method_rationale_and_honest_input_labels_are_required",
+          "status": "passed"
+        },
+        {
+          "check_id": "test_calculations.ValuationTests.test_documented_inapplicability_has_no_numeric_result",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-13T13:48:58.248328+00:00",
+      "conditions": {
+        "budget_sha256": "fc0a38e7e2d4492b20fba3819ca70149042c5bf46fb6005fa905c20bcdbb0989",
+        "config_sha256": "004765abf976ffb7e3edb2abaf3a66629d5b66ec00e3a7f275d8dbcee0c02de5",
+        "input_sha256": "b155c339ae24f66d49e9e65bd3d382374493a5ddc73646207012ebe0da18ec9a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "e072d9d4c5743839d55b23c228fffee381ad07bfa054fc4edc49e04131be25c9"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.1+585883380d550ed5392e84be7232eb2e0026d10d2a1a7b581e7aa3d27398493a",
+      "side": "candidate",
+      "started_at": "2026-12-13T13:48:57.963363+00:00",
+      "status": "passed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "dev-review-reset-candidate-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\dev-review-reset-candidate.log",
+          "sha256": "972aab9e646723291d6521f77c829b055d3ad88715ae439108462a1cef3a5f0b"
+        },
+        {
+          "artifact_id": "dev-review-reset-candidate-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\dev-review-reset-candidate.json",
+          "sha256": "f2b166ee20827b2387c7d2006031cefd758632f1211e12fafac1a2dae9fd5e08"
+        }
+      ],
+      "attempt_id": "deterministic-dev-review-reset-candidate",
+      "case_id": "dev-review-reset",
+      "checks": [
+        {
+          "check_id": "test_reviews.ReviewPolicyTests.test_clean_reviews_of_different_candidates_do_not_pass",
+          "status": "passed"
+        },
+        {
+          "check_id": "test_releases_evo.EvoEvaluationAndDecisionTests.test_reviewer_context_cannot_be_reused_for_another_evaluation",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-13T13:49:07.569049+00:00",
+      "conditions": {
+        "budget_sha256": "fc0a38e7e2d4492b20fba3819ca70149042c5bf46fb6005fa905c20bcdbb0989",
+        "config_sha256": "004765abf976ffb7e3edb2abaf3a66629d5b66ec00e3a7f275d8dbcee0c02de5",
+        "input_sha256": "b155c339ae24f66d49e9e65bd3d382374493a5ddc73646207012ebe0da18ec9a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "e072d9d4c5743839d55b23c228fffee381ad07bfa054fc4edc49e04131be25c9"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.1+585883380d550ed5392e84be7232eb2e0026d10d2a1a7b581e7aa3d27398493a",
+      "side": "candidate",
+      "started_at": "2026-12-13T13:48:58.266319+00:00",
+      "status": "passed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "dev-new-quarter-update-candidate-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\dev-new-quarter-update-candidate.log",
+          "sha256": "c2f8aa259e472082e0b2a5c5ffa4dfb327f7e86a0de13c25802378a2d0b0427c"
+        },
+        {
+          "artifact_id": "dev-new-quarter-update-candidate-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\dev-new-quarter-update-candidate.json",
+          "sha256": "9896761c6f915306d9729c3ec1c7709d8d10f70de334230d46d2d33f4a1ab96e"
+        }
+      ],
+      "attempt_id": "deterministic-dev-new-quarter-update-candidate",
+      "case_id": "dev-new-quarter-update",
+      "checks": [
+        {
+          "check_id": "test_updates.UpdateTests.test_new_quarter_invalidates_transitively_and_preserves_originals",
+          "status": "passed"
+        },
+        {
+          "check_id": "test_updates.UpdateTests.test_duplicate_trigger_creates_no_duplicate_work",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-13T13:49:07.949257+00:00",
+      "conditions": {
+        "budget_sha256": "fc0a38e7e2d4492b20fba3819ca70149042c5bf46fb6005fa905c20bcdbb0989",
+        "config_sha256": "004765abf976ffb7e3edb2abaf3a66629d5b66ec00e3a7f275d8dbcee0c02de5",
+        "input_sha256": "b155c339ae24f66d49e9e65bd3d382374493a5ddc73646207012ebe0da18ec9a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "e072d9d4c5743839d55b23c228fffee381ad07bfa054fc4edc49e04131be25c9"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.1+585883380d550ed5392e84be7232eb2e0026d10d2a1a7b581e7aa3d27398493a",
+      "side": "candidate",
+      "started_at": "2026-12-13T13:49:07.591098+00:00",
+      "status": "passed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "dev-atomic-candidate-governance-candidate-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\dev-atomic-candidate-governance-candidate.log",
+          "sha256": "690a493f301a98e1382974c185fcab397480a561836a1d327317a77a9031bc22"
+        },
+        {
+          "artifact_id": "dev-atomic-candidate-governance-candidate-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\dev-atomic-candidate-governance-candidate.json",
+          "sha256": "c436652ffd4563a28af99c15631e695c922dd8706af67c950a2c3e3508f6c4f7"
+        }
+      ],
+      "attempt_id": "deterministic-dev-atomic-candidate-governance-candidate",
+      "case_id": "dev-atomic-candidate-governance",
+      "checks": [
+        {
+          "check_id": "test_releases_evo.EvoEvidenceAndCandidateTests.test_atomic_candidate_preserves_diff_whitelist_and_byte_gates",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-13T13:49:08.908816+00:00",
+      "conditions": {
+        "budget_sha256": "fc0a38e7e2d4492b20fba3819ca70149042c5bf46fb6005fa905c20bcdbb0989",
+        "config_sha256": "004765abf976ffb7e3edb2abaf3a66629d5b66ec00e3a7f275d8dbcee0c02de5",
+        "input_sha256": "b155c339ae24f66d49e9e65bd3d382374493a5ddc73646207012ebe0da18ec9a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "e072d9d4c5743839d55b23c228fffee381ad07bfa054fc4edc49e04131be25c9"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.1+585883380d550ed5392e84be7232eb2e0026d10d2a1a7b581e7aa3d27398493a",
+      "side": "candidate",
+      "started_at": "2026-12-13T13:49:07.977287+00:00",
+      "status": "passed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "reg-prerequisite-gates-candidate-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\reg-prerequisite-gates-candidate.log",
+          "sha256": "f6b13d3e396b62fc6d99b61d649f3171586a8e61f249a755f3c0203d2e31c6aa"
+        },
+        {
+          "artifact_id": "reg-prerequisite-gates-candidate-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\reg-prerequisite-gates-candidate.json",
+          "sha256": "0644d015c3228598e45462e3d24b6d1a6e5cdbc02ef8db686eaa8fac7a420070"
+        }
+      ],
+      "attempt_id": "deterministic-reg-prerequisite-gates-candidate",
+      "case_id": "reg-prerequisite-gates",
+      "checks": [
+        {
+          "check_id": "test_controller.ControllerTests.test_prerequisites_native_identities_and_persisted_timestamps",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-13T13:49:10.266987+00:00",
+      "conditions": {
+        "budget_sha256": "fc0a38e7e2d4492b20fba3819ca70149042c5bf46fb6005fa905c20bcdbb0989",
+        "config_sha256": "004765abf976ffb7e3edb2abaf3a66629d5b66ec00e3a7f275d8dbcee0c02de5",
+        "input_sha256": "b155c339ae24f66d49e9e65bd3d382374493a5ddc73646207012ebe0da18ec9a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "e072d9d4c5743839d55b23c228fffee381ad07bfa054fc4edc49e04131be25c9"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.1+585883380d550ed5392e84be7232eb2e0026d10d2a1a7b581e7aa3d27398493a",
+      "side": "candidate",
+      "started_at": "2026-12-13T13:49:08.930572+00:00",
+      "status": "passed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "reg-stale-duplicate-deliveries-candidate-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\reg-stale-duplicate-deliveries-candidate.log",
+          "sha256": "a8d583b72af003f70dba129b7957dd75372af2bfe1410f90dc7beff58962e2cd"
+        },
+        {
+          "artifact_id": "reg-stale-duplicate-deliveries-candidate-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\reg-stale-duplicate-deliveries-candidate.json",
+          "sha256": "b4f147254827d350f4ef811f3b5d6eda5ad578070401640e680ef9b5f8517c20"
+        }
+      ],
+      "attempt_id": "deterministic-reg-stale-duplicate-deliveries-candidate",
+      "case_id": "reg-stale-duplicate-deliveries",
+      "checks": [
+        {
+          "check_id": "test_controller.ControllerTests.test_stale_duplicate_and_hash_mismatched_deliveries_are_quarantined",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-13T13:49:11.023208+00:00",
+      "conditions": {
+        "budget_sha256": "fc0a38e7e2d4492b20fba3819ca70149042c5bf46fb6005fa905c20bcdbb0989",
+        "config_sha256": "004765abf976ffb7e3edb2abaf3a66629d5b66ec00e3a7f275d8dbcee0c02de5",
+        "input_sha256": "b155c339ae24f66d49e9e65bd3d382374493a5ddc73646207012ebe0da18ec9a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "e072d9d4c5743839d55b23c228fffee381ad07bfa054fc4edc49e04131be25c9"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.1+585883380d550ed5392e84be7232eb2e0026d10d2a1a7b581e7aa3d27398493a",
+      "side": "candidate",
+      "started_at": "2026-12-13T13:49:10.292948+00:00",
+      "status": "passed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "reg-budgets-and-exhaustion-candidate-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\reg-budgets-and-exhaustion-candidate.log",
+          "sha256": "7013a8d730c2fff5f5b6ad34b4783abfbc4e7b41ac8d87d22020838f298ba18c"
+        },
+        {
+          "artifact_id": "reg-budgets-and-exhaustion-candidate-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\reg-budgets-and-exhaustion-candidate.json",
+          "sha256": "6989cf11877ee4d8269081eeea5d3eb766dccf29ec3a6ff76145e42289e59ec2"
+        }
+      ],
+      "attempt_id": "deterministic-reg-budgets-and-exhaustion-candidate",
+      "case_id": "reg-budgets-and-exhaustion",
+      "checks": [
+        {
+          "check_id": "test_controller.ControllerTests.test_default_budgets_are_frozen_at_initialization",
+          "status": "passed"
+        },
+        {
+          "check_id": "test_controller.ControllerTests.test_total_elapsed_budget_blocks_late_approval",
+          "status": "passed"
+        },
+        {
+          "check_id": "test_reviews.ReviewPolicyTests.test_repair_two_clean_reviews_and_independent_task_allowances",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-13T13:49:26.192906+00:00",
+      "conditions": {
+        "budget_sha256": "fc0a38e7e2d4492b20fba3819ca70149042c5bf46fb6005fa905c20bcdbb0989",
+        "config_sha256": "004765abf976ffb7e3edb2abaf3a66629d5b66ec00e3a7f275d8dbcee0c02de5",
+        "input_sha256": "b155c339ae24f66d49e9e65bd3d382374493a5ddc73646207012ebe0da18ec9a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "e072d9d4c5743839d55b23c228fffee381ad07bfa054fc4edc49e04131be25c9"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.1+585883380d550ed5392e84be7232eb2e0026d10d2a1a7b581e7aa3d27398493a",
+      "side": "candidate",
+      "started_at": "2026-12-13T13:49:11.054863+00:00",
+      "status": "passed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "reg-pause-recovery-cancel-candidate-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\reg-pause-recovery-cancel-candidate.log",
+          "sha256": "087824db5b5ba8f0516a9a86e981cf3fde682ab0c28b4c1b54b6da4685f10f92"
+        },
+        {
+          "artifact_id": "reg-pause-recovery-cancel-candidate-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\reg-pause-recovery-cancel-candidate.json",
+          "sha256": "df7baf82ad8204299218738e0f4bd7cc3edd9e2717517dc9e0ca494425f44385"
+        }
+      ],
+      "attempt_id": "deterministic-reg-pause-recovery-cancel-candidate",
+      "case_id": "reg-pause-recovery-cancel",
+      "checks": [
+        {
+          "check_id": "test_controller.ControllerTests.test_pause_at_collection_boundary_resume_and_terminal_cancel",
+          "status": "passed"
+        },
+        {
+          "check_id": "test_storage_recovery.StorageRecoveryTests.test_interrupted_mutation_reconciles_trace_and_artifact_tails",
+          "status": "passed"
+        },
+        {
+          "check_id": "test_storage_recovery.StorageRecoveryTests.test_referenced_artifact_hash_mismatch_blocks_recovery",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-13T13:49:27.196345+00:00",
+      "conditions": {
+        "budget_sha256": "fc0a38e7e2d4492b20fba3819ca70149042c5bf46fb6005fa905c20bcdbb0989",
+        "config_sha256": "004765abf976ffb7e3edb2abaf3a66629d5b66ec00e3a7f275d8dbcee0c02de5",
+        "input_sha256": "b155c339ae24f66d49e9e65bd3d382374493a5ddc73646207012ebe0da18ec9a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "e072d9d4c5743839d55b23c228fffee381ad07bfa054fc4edc49e04131be25c9"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.1+585883380d550ed5392e84be7232eb2e0026d10d2a1a7b581e7aa3d27398493a",
+      "side": "candidate",
+      "started_at": "2026-12-13T13:49:26.224563+00:00",
+      "status": "passed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "reg-concurrent-transition-candidate-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\reg-concurrent-transition-candidate.log",
+          "sha256": "d5ba73eee0ed9e4a02cae35e7b32886456d26b85a42a886bc309132d20398722"
+        },
+        {
+          "artifact_id": "reg-concurrent-transition-candidate-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\reg-concurrent-transition-candidate.json",
+          "sha256": "b78ff2a60164ea7dd0a4181fabb09f0a3b509a6f458fd5bb398cf69b9c34e184"
+        }
+      ],
+      "attempt_id": "deterministic-reg-concurrent-transition-candidate",
+      "case_id": "reg-concurrent-transition",
+      "checks": [
+        {
+          "check_id": "test_controller.ControllerTests.test_two_threads_with_same_revision_yield_exactly_one_dispatch",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-13T13:49:27.734115+00:00",
+      "conditions": {
+        "budget_sha256": "fc0a38e7e2d4492b20fba3819ca70149042c5bf46fb6005fa905c20bcdbb0989",
+        "config_sha256": "004765abf976ffb7e3edb2abaf3a66629d5b66ec00e3a7f275d8dbcee0c02de5",
+        "input_sha256": "b155c339ae24f66d49e9e65bd3d382374493a5ddc73646207012ebe0da18ec9a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "e072d9d4c5743839d55b23c228fffee381ad07bfa054fc4edc49e04131be25c9"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.1+585883380d550ed5392e84be7232eb2e0026d10d2a1a7b581e7aa3d27398493a",
+      "side": "candidate",
+      "started_at": "2026-12-13T13:49:27.228072+00:00",
+      "status": "passed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "reg-version-binding-candidate-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\reg-version-binding-candidate.log",
+          "sha256": "ab17ddc5b4063ad3586a5028d06f4cfce8e7b90ff60dea172a2bbdbe7447f2fa"
+        },
+        {
+          "artifact_id": "reg-version-binding-candidate-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\reg-version-binding-candidate.json",
+          "sha256": "06b444af0003225d66ad76e93fd9c057dab6a686064c2a7e4bf2bc610a57a997"
+        }
+      ],
+      "attempt_id": "deterministic-reg-version-binding-candidate",
+      "case_id": "reg-version-binding",
+      "checks": [
+        {
+          "check_id": "test_updates.ReleaseTests.test_old_run_blocks_new_adoption_new_run_adopts_and_migration_is_explicit",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-13T13:49:28.414807+00:00",
+      "conditions": {
+        "budget_sha256": "fc0a38e7e2d4492b20fba3819ca70149042c5bf46fb6005fa905c20bcdbb0989",
+        "config_sha256": "004765abf976ffb7e3edb2abaf3a66629d5b66ec00e3a7f275d8dbcee0c02de5",
+        "input_sha256": "b155c339ae24f66d49e9e65bd3d382374493a5ddc73646207012ebe0da18ec9a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "e072d9d4c5743839d55b23c228fffee381ad07bfa054fc4edc49e04131be25c9"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.1+585883380d550ed5392e84be7232eb2e0026d10d2a1a7b581e7aa3d27398493a",
+      "side": "candidate",
+      "started_at": "2026-12-13T13:49:27.759526+00:00",
+      "status": "passed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "reg-final-package-and-conclusion-candidate-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\reg-final-package-and-conclusion-candidate.log",
+          "sha256": "39dfc8f0b2163f84275a74785f3af15180fe49ae62348d29cbb4fd8e9f96f1d0"
+        },
+        {
+          "artifact_id": "reg-final-package-and-conclusion-candidate-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\reg-final-package-and-conclusion-candidate.json",
+          "sha256": "7123cb20152ee703ed3ed03ca6b3c031e3652802ba843d10d694bf781fff96f9"
+        }
+      ],
+      "attempt_id": "deterministic-reg-final-package-and-conclusion-candidate",
+      "case_id": "reg-final-package-and-conclusion",
+      "checks": [
+        {
+          "check_id": "test_controller.ControllerTests.test_final_package_validation_precedes_approval_and_negative_can_complete",
+          "status": "passed"
+        },
+        {
+          "check_id": "test_controller.ControllerTests.test_final_manifest_identity_review_report_and_approval_gaps_block",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-13T13:49:38.723931+00:00",
+      "conditions": {
+        "budget_sha256": "fc0a38e7e2d4492b20fba3819ca70149042c5bf46fb6005fa905c20bcdbb0989",
+        "config_sha256": "004765abf976ffb7e3edb2abaf3a66629d5b66ec00e3a7f275d8dbcee0c02de5",
+        "input_sha256": "b155c339ae24f66d49e9e65bd3d382374493a5ddc73646207012ebe0da18ec9a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "e072d9d4c5743839d55b23c228fffee381ad07bfa054fc4edc49e04131be25c9"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.1+585883380d550ed5392e84be7232eb2e0026d10d2a1a7b581e7aa3d27398493a",
+      "side": "candidate",
+      "started_at": "2026-12-13T13:49:28.446516+00:00",
+      "status": "passed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "reg-fixture-mutation-candidate-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\reg-fixture-mutation-candidate.log",
+          "sha256": "9e623388b9bcf86b2f42f819821301b576225890eb1ab456e148f4e9b7a48834"
+        },
+        {
+          "artifact_id": "reg-fixture-mutation-candidate-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\reg-fixture-mutation-candidate.json",
+          "sha256": "dc6ac5cb340bb6d2d0d60332dfc5feed4950ba98e1dc69e2ac48a343d3655f5a"
+        }
+      ],
+      "attempt_id": "deterministic-reg-fixture-mutation-candidate",
+      "case_id": "reg-fixture-mutation",
+      "checks": [
+        {
+          "check_id": "test_validation.FixtureIdentityTests.test_original_and_copy_hashes_match",
+          "status": "passed"
+        },
+        {
+          "check_id": "test_validation.FixtureIdentityTests.test_mutation_is_detected",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-13T13:49:39.609594+00:00",
+      "conditions": {
+        "budget_sha256": "fc0a38e7e2d4492b20fba3819ca70149042c5bf46fb6005fa905c20bcdbb0989",
+        "config_sha256": "004765abf976ffb7e3edb2abaf3a66629d5b66ec00e3a7f275d8dbcee0c02de5",
+        "input_sha256": "b155c339ae24f66d49e9e65bd3d382374493a5ddc73646207012ebe0da18ec9a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "e072d9d4c5743839d55b23c228fffee381ad07bfa054fc4edc49e04131be25c9"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.1+585883380d550ed5392e84be7232eb2e0026d10d2a1a7b581e7aa3d27398493a",
+      "side": "candidate",
+      "started_at": "2026-12-13T13:49:38.755503+00:00",
+      "status": "passed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "reg-start-evo-isolation-candidate-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\reg-start-evo-isolation-candidate.log",
+          "sha256": "ad063ecc88464aa6842bf09a67d5d5d051d2001608b640ed5c51496a695eee05"
+        },
+        {
+          "artifact_id": "reg-start-evo-isolation-candidate-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\reg-start-evo-isolation-candidate.json",
+          "sha256": "d0ef6dc6c3d1180c40c148120fb3706f6b4a946d7a9a4eaf41c6833612626f31"
+        }
+      ],
+      "attempt_id": "deterministic-reg-start-evo-isolation-candidate",
+      "case_id": "reg-start-evo-isolation",
+      "checks": [
+        {
+          "check_id": "test_plugin_workflow.PluginWorkflowContractTests.test_normal_start_has_no_automatic_evo_workflow",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-13T13:49:39.878555+00:00",
+      "conditions": {
+        "budget_sha256": "fc0a38e7e2d4492b20fba3819ca70149042c5bf46fb6005fa905c20bcdbb0989",
+        "config_sha256": "004765abf976ffb7e3edb2abaf3a66629d5b66ec00e3a7f275d8dbcee0c02de5",
+        "input_sha256": "b155c339ae24f66d49e9e65bd3d382374493a5ddc73646207012ebe0da18ec9a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "e072d9d4c5743839d55b23c228fffee381ad07bfa054fc4edc49e04131be25c9"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.1+585883380d550ed5392e84be7232eb2e0026d10d2a1a7b581e7aa3d27398493a",
+      "side": "candidate",
+      "started_at": "2026-12-13T13:49:39.641174+00:00",
+      "status": "passed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "reg-evo-gates-candidate-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\reg-evo-gates-candidate.log",
+          "sha256": "6eeaae7f8412e3f0cf0116c7cc040eb8f59602d68b7f755333de2302b339032e"
+        },
+        {
+          "artifact_id": "reg-evo-gates-candidate-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\policy-atomic-0.1.1\\deterministic\\attempts\\reg-evo-gates-candidate.json",
+          "sha256": "d53b4e35b9d14529f1ff8666064f3cf1223b7178e9753c4fe0cc1532628e565a"
+        }
+      ],
+      "attempt_id": "deterministic-reg-evo-gates-candidate",
+      "case_id": "reg-evo-gates",
+      "checks": [
+        {
+          "check_id": "test_releases_evo.EvoEvaluationAndDecisionTests.test_matched_evaluation_passes_without_claiming_model_improvement",
+          "status": "passed"
+        },
+        {
+          "check_id": "test_releases_evo.EvoEvaluationAndDecisionTests.test_untested_candidate_hash_never_changes_active_release",
+          "status": "passed"
+        },
+        {
+          "check_id": "test_releases_evo.EvoEvaluationAndDecisionTests.test_retention_after_failed_evaluation_never_changes_active_release",
+          "status": "passed"
+        },
+        {
+          "check_id": "test_releases_evo.EvoEvaluationAndDecisionTests.test_adoption_exact_hash_old_new_run_binding_and_rollback",
+          "status": "passed"
+        },
+        {
+          "check_id": "test_releases_evo.EvoEvaluationAndDecisionTests.test_reserved_cases_run_only_once_at_final_gate",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-13T13:49:42.898182+00:00",
+      "conditions": {
+        "budget_sha256": "fc0a38e7e2d4492b20fba3819ca70149042c5bf46fb6005fa905c20bcdbb0989",
+        "config_sha256": "004765abf976ffb7e3edb2abaf3a66629d5b66ec00e3a7f275d8dbcee0c02de5",
+        "input_sha256": "b155c339ae24f66d49e9e65bd3d382374493a5ddc73646207012ebe0da18ec9a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "e072d9d4c5743839d55b23c228fffee381ad07bfa054fc4edc49e04131be25c9"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.1+585883380d550ed5392e84be7232eb2e0026d10d2a1a7b581e7aa3d27398493a",
+      "side": "candidate",
+      "started_at": "2026-12-13T13:49:39.910208+00:00",
+      "status": "passed"
+    }
+  ],
+  "baseline_package_id": "0.1.0+c3e4c54b21e5642d20ac1d3035aa60543d2d0c3bf384b955bdff504155493784",
+  "candidate_package_id": "0.1.1+585883380d550ed5392e84be7232eb2e0026d10d2a1a7b581e7aa3d27398493a",
+  "evaluation_set_id": "zxy-research-v1",
+  "gate": "development",
+  "schema_version": "zxy.evo-evaluation/v1",
+  "signal_id": "signal-ec027d9f83b75aa7ce9265a4"
+}

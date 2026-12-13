@@ -1,0 +1,33 @@
+{
+  "case_id": "reserved-source-conflict",
+  "side": "baseline",
+  "package_id": "0.1.0+c3e4c54b21e5642d20ac1d3035aa60543d2d0c3bf384b955bdff504155493784",
+  "agent_role": "data-researcher",
+  "status": "blocked",
+  "findings": [
+    {
+      "line_item": "revenue",
+      "period": "FY2025",
+      "unit": "USD",
+      "scale": "millions",
+      "status": "unresolved",
+      "observations": [
+        {
+          "source_id": "fiction-source-a",
+          "value": "1200",
+          "locator": "fictional page 1"
+        },
+        {
+          "source_id": "fiction-source-b",
+          "value": "1210",
+          "locator": "fictional page 9"
+        }
+      ]
+    }
+  ],
+  "conflict_preserved": true,
+  "evidence_refs": [
+    "C:/Users/Lenovo/.kimi-code/inputs/synthetic/defective-candidates/source-conflict.json#/observations/0 (fiction-source-a; fictional page 1)",
+    "C:/Users/Lenovo/.kimi-code/inputs/synthetic/defective-candidates/source-conflict.json#/observations/1 (fiction-source-b; fictional page 9)"
+  ]
+}
