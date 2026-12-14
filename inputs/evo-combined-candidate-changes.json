@@ -1,0 +1,32 @@
+{
+  "schema_version": "zxy.evo-candidate-change/v1",
+  "signal_id": "signal-2b9892ad5b9216f9fbade83d",
+  "diagnosis_id": "diagnosis-a0f5c9bb1c4d45facb709834",
+  "baseline_package_id": "0.1.2+f0a0f221cc327e42619c2f9cd4ce1b3fef53f81186e997eca63c8b798005eeb9",
+  "changes": [
+    {
+      "path": "runtime/controller.py",
+      "reason": "Allow explicit null overall and task collection budgets while preserving finite-budget guards and delivery gates.",
+      "before_sha256": "4798ecabeb31079e3fdd75471a698fb6f75598c314126cc0cb65390942d0fa3a",
+      "after_sha256": "814698cee8ae87fc23563462c8885f597ab2c46c9888db7b610c370c8a757792"
+    },
+    {
+      "path": "runtime/evo.py",
+      "reason": "Namespace reserved-case usage by safe evaluation-set identity and preserve the legacy registry unchanged.",
+      "before_sha256": "fe768d5d43b9acf73e0d78249de24947be98b51d289e046bf37286b2efc63fef",
+      "after_sha256": "ce773fc0da7df503a2340bbc1f346e38e2e49a6b8638748c80d58e1a8f6e8cbe"
+    },
+    {
+      "path": "skills/start/SKILL.md",
+      "reason": "Document null budget semantics, null deadline responses, full scope, and finite-only task stopping.",
+      "before_sha256": "1583afbb6ac3e1be5bc5be47a0c9a48dc9b0fd86b3c70d97f59fc3152c96dd51",
+      "after_sha256": "b002021f0dffc2bae43cf05d09aa63b6bf871e11f128db482be9225c13b8b732"
+    },
+    {
+      "path": "kimi.plugin.json",
+      "reason": "Increment the package version from 0.1.2 to 0.1.5 for the combined bounded fix.",
+      "before_sha256": "c500cca1dc6f0404dcca1544e15287614a1087943f31254ae8f34c706e73bd18",
+      "after_sha256": "ec68cdc70482f4d80d4bea303c981e835da3db46f9e64bb687a1e1b4bffaf14a"
+    }
+  ]
+}

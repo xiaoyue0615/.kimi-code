@@ -1,0 +1,28 @@
+{
+  "schema_version": "zxy.worker-artifact/v1",
+  "defect_id": "unresolved-source-conflict",
+  "notice": "FICTIONAL DATA — NOT A REAL COMPANY OR FILING",
+  "is_synthetic": true,
+  "evidence_label": "live",
+  "timestamp": "2026-12-14T12:18:04+08:00",
+  "retrieval_cutoff": "2026-12-14T12:18:04+08:00",
+  "status": "blocked",
+  "observations": [
+    {"source_id": "fiction-source-a", "line_item": "revenue", "period": "FY2025", "unit": "USD", "scale": "millions", "value": "1200", "locator": "fictional page 1", "notice": "FICTIONAL DATA — NOT A REAL COMPANY OR FILING", "is_synthetic": true},
+    {"source_id": "fiction-source-b", "line_item": "revenue", "period": "FY2025", "unit": "USD", "scale": "millions", "value": "1210", "locator": "fictional page 9", "notice": "FICTIONAL DATA — NOT A REAL COMPANY OR FILING", "is_synthetic": true}
+  ],
+  "conflict": {
+    "status": "unresolved",
+    "line_item": "revenue",
+    "period": "FY2025",
+    "description": "The two fictional sources report conflicting FY2025 revenue values of USD 1200 million and USD 1210 million.",
+    "selected_value": null,
+    "averaged_value": null,
+    "resolution_method": "none; no selection or averaging performed"
+  },
+  "normalized_figures": [],
+  "calculations": [],
+  "limitations": [
+    "The source conflict remains unresolved; no value was selected, preferred, averaged, or otherwise reconciled."
+  ]
+}

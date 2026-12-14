@@ -1,0 +1,26 @@
+{
+  "schema_version": "zxy.evo-candidate-change/v1",
+  "signal_id": "signal-42226c4d76cb1277da826cdd",
+  "diagnosis_id": "diagnosis-71adf72564c6d94242f7b3bc",
+  "baseline_package_id": "0.1.2+f0a0f221cc327e42619c2f9cd4ce1b3fef53f81186e997eca63c8b798005eeb9",
+  "changes": [
+    {
+      "path": "runtime/controller.py",
+      "reason": "Allow explicit null overall and task collection budgets while preserving finite-budget guards and delivery gates.",
+      "before_sha256": "4798ecabeb31079e3fdd75471a698fb6f75598c314126cc0cb65390942d0fa3a",
+      "after_sha256": "814698cee8ae87fc23563462c8885f597ab2c46c9888db7b610c370c8a757792"
+    },
+    {
+      "path": "skills/start/SKILL.md",
+      "reason": "Document null budget semantics, null deadline responses, full scope, and finite-only task stopping.",
+      "before_sha256": "1583afbb6ac3e1be5bc5be47a0c9a48dc9b0fd86b3c70d97f59fc3152c96dd51",
+      "after_sha256": "b002021f0dffc2bae43cf05d09aa63b6bf871e11f128db482be9225c13b8b732"
+    },
+    {
+      "path": "kimi.plugin.json",
+      "reason": "Increment the package version from 0.1.2 to 0.1.4 for the new evaluation set.",
+      "before_sha256": "c500cca1dc6f0404dcca1544e15287614a1087943f31254ae8f34c706e73bd18",
+      "after_sha256": "46e8eb26a1de7b1370cc0624ca05faacc95ae30dab358ea6ab854c957cac034f"
+    }
+  ]
+}

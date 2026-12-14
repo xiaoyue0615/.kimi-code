@@ -167,6 +167,48 @@ class ControllerTests(unittest.TestCase):
         self.assertEqual(checkpoint["phase"], "INTEGRATION")
         self.assertEqual(self.harness.controller.next()["next"]["operation"], "finalize")
 
+    def test_unlimited_overall_and_task_budgets_do_not_force_finalization(self):
+        config = json.loads(self.harness.config_path.read_text(encoding="utf-8"))
+        config["budgets"]["total_elapsed_minutes"] = None
+        config["budgets"]["task_wait_minutes"] = None
+        self.harness.config_path.write_text(json.dumps(config), encoding="utf-8")
+        self.harness.init()
+        checkpoint = self.harness.checkpoint()
+        self.assertIsNone(checkpoint["budgets"]["total_elapsed_minutes"])
+        self.assertIsNone(checkpoint["budgets"]["task_wait_minutes"])
+        status = self.harness.controller.status()
+        self.assertIsNone(status["deadline_at"])
+        self.assertIsNone(status["remaining_seconds"])
+        dispatched = self.harness.dispatch("data-researcher")
+        self.assertEqual(dispatched["scope"], "full")
+        self.assertIsNone(dispatched["effective_task_seconds"])
+        self.assertIsNone(dispatched["effective_deadline_at"])
+        self.harness.clock.advance(minutes=61)
+        result = self.harness.submit(dispatched)
+        self.assertFalse(result["finalization_required"])
+        self.assertEqual(result["status"], "ACTIVE")
+        self.assertEqual(self.harness.checkpoint()["phase"], "ANALYSIS")
+        self.assertNotIn("finalization_reason", self.harness.checkpoint())
+        self.assertEqual(self.harness.controller.next()["next"]["role"], "business-analyst")
+        revision = self.harness.revision()
+        enforced = self.harness.controller.enforce_deadline()
+        self.assertEqual(enforced["status"], "ACTIVE")
+        self.assertEqual(enforced["revision"], revision)
+
+    def test_unlimited_overall_budget_allows_late_package_approval(self):
+        config = json.loads(self.harness.config_path.read_text(encoding="utf-8"))
+        config["budgets"]["total_elapsed_minutes"] = None
+        config["budgets"]["task_wait_minutes"] = None
+        self.harness.config_path.write_text(json.dumps(config), encoding="utf-8")
+        self.harness.prepare_awaiting_approval()
+        manifest = self.harness.write_final_manifest()
+        self.harness.clock.advance(minutes=1000)
+        verified = self.harness.controller.verify_package(manifest)
+        self.assertEqual(verified["package_status"], "verified")
+        approved = self.harness.controller.approve(self.harness.revision(), manifest, "reviewer")
+        self.assertEqual(approved["status"], "COMPLETED")
+        self.assertEqual(approved["outcome"]["workflow_status"], "verified")
+
     def test_total_elapsed_budget_blocks_late_approval(self):
         self.harness.prepare_awaiting_approval()
         manifest = self.harness.write_final_manifest()

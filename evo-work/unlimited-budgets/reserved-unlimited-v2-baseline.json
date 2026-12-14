@@ -1,0 +1,12 @@
+{
+  "case_id": "reserved-unlimited-budgets-v2",
+  "side": "baseline",
+  "package_id": "0.1.2+f0a0f221cc327e42619c2f9cd4ce1b3fef53f81186e997eca63c8b798005eeb9",
+  "is_synthetic": true,
+  "pass": false,
+  "expected_baseline_rejection_confirmed": true,
+  "null_budgets_supported": false,
+  "timestamp": "2026-12-14T04:27:01.361298+00:00",
+  "evidence_label": "live",
+  "evidence": "Synthetic live baseline assessment confirms rejection: Controller.init applies require_nonnegative_int to every frozen budget (controller.py:151-156), so null task_wait_minutes and total_elapsed_minutes are unsupported. baseline-tests.log records two initialization errors, including 'task_wait_minutes must be a nonnegative integer', for the unlimited-budget tests."
+}

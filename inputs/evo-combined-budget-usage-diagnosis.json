@@ -1,0 +1,13 @@
+{
+  "schema_version": "zxy.evo-diagnosis/v1",
+  "signal_id": "signal-2b9892ad5b9216f9fbade83d",
+  "weakness_id": "time-budgets-and-cross-set-usage-conflict-block-completion",
+  "analyst_identity": "orchestrator-runtime-inspection-20261214",
+  "reusable_weakness": "Fixed time budgets can force incomplete research, and the single global reserved-usage registry prevents a new evaluation set from reaching the final adoption gate.",
+  "root_cause": "The Controller assumes numeric overall and task budgets, while Evo stores all reserved-case consumption in one file and rejects any identity different from the first recorded set.",
+  "allowed_paths": ["runtime/controller.py", "runtime/evo.py", "skills/start/SKILL.md", "kimi.plugin.json"],
+  "max_changed_files": 4,
+  "max_changed_bytes": 262144,
+  "development_case_ids": ["dev-unlimited-budgets", "dev-evaluation-set-usage-v2"],
+  "rationale": "Null time budgets disable only their respective expiry mechanisms. A namespaced usage registry preserves legacy bytes and same-set consumption checks while allowing independent evaluation sets. Four package files are sufficient; all evidence, review, adoption, verification, and approval gates remain mandatory."
+}

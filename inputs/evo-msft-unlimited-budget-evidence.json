@@ -1,0 +1,36 @@
+{
+  "schema_version": "zxy.evo-evidence/v1",
+  "evidence_id": "msft-time-budget-exhaustion-20261214",
+  "project_id": "researchdemo-microsoft",
+  "project_root": "C:/Users/Lenovo/ZXY-Research/researchdemo",
+  "run_id": "msft-fy2026-20261214-01",
+  "case_id": "microsoft-msft-fy2026-q1fy2027-20261214",
+  "package_id": "0.1.2+f0a0f221cc327e42619c2f9cd4ce1b3fef53f81186e997eca63c8b798005eeb9",
+  "state": {
+    "state_id": "msft-exhausted-revision-3",
+    "path": ".research/runs/msft-fy2026-20261214-01/checkpoint.json",
+    "sha256": "1843b0ed564417ee96f0d638e03da05ae4a59fd03bf1b1ba2232e028e5a31b11"
+  },
+  "artifacts": [
+    {
+      "artifact_id": "attempt-0001-data-researcher-artifact",
+      "path": ".research/runs/msft-fy2026-20261214-01/attempts/attempt-0001-data-researcher/artifact.json",
+      "sha256": "38d1dc787349e67ed1fce9b5cd0ebce7d584330fe6f4b3fbfa1803c937cdee1b"
+    },
+    {
+      "artifact_id": "msft-time-limited-report",
+      "path": ".research/runs/msft-fy2026-20261214-01/deliveries/final/time-limited-report.md",
+      "sha256": "66e56f6025d8cda385c4a07a76514d73a19dc0458ca72c5a5a51ffe732205a09"
+    },
+    {
+      "artifact_id": "msft-calculation-index",
+      "path": ".research/runs/msft-fy2026-20261214-01/deliveries/final/calculations/index.json",
+      "sha256": "d01ac1ab188a0073ca3282c1e85a94e2e893109a24e63c4e771f05df8648f534"
+    }
+  ],
+  "observation": "The real Microsoft run exhausted its 30-minute overall budget before final commitment. Data collection exceeded the 10-minute task collection budget and forced integration/time-limited finalization before Business, Financial, Valuation, and review stages.",
+  "correction": "Support an explicit unlimited overall run budget and prevent a single task collection timeout from forcing premature finalization; retain review, identity, verification, and human-approval gates.",
+  "source_kind": "user_correction",
+  "timestamp": "2026-12-14T04:04:40Z",
+  "evidence_label": "live"
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": "zxy.evo-diagnosis/v1",
+  "signal_id": "signal-42226c4d76cb1277da826cdd",
+  "weakness_id": "fixed-time-budgets-force-incomplete-workflow",
+  "analyst_identity": "orchestrator-runtime-inspection-20261214",
+  "reusable_weakness": "The Controller requires finite overall and task collection budgets, so long-running legitimate research can become EXHAUSTED or be forced into time-limited finalization before required analysts and reviews complete.",
+  "root_cause": "Initialization rejects values above hard-coded maxima, every deadline helper assumes numeric budgets, dispatch always creates a finite effective task deadline, and late collection unconditionally forces finalization.",
+  "allowed_paths": ["runtime/controller.py", "skills/start/SKILL.md", "kimi.plugin.json"],
+  "max_changed_files": 3,
+  "max_changed_bytes": 262144,
+  "development_case_ids": ["dev-unlimited-budgets"],
+  "rationale": "Explicit null overall and task budgets disable only their respective expiry mechanisms. Finite defaults and all identity, evidence, review, verification, and approval gates remain unchanged. Evaluation set v2 introduces a new budget-specific reserved case without reusing consumed v1 cases."
+}

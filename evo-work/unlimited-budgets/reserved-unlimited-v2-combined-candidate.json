@@ -1,0 +1,15 @@
+{
+  "case_id": "reserved-unlimited-budgets-v2",
+  "side": "candidate",
+  "package_id": "0.1.5+bc8c62f79db7d5b00c9ba54b4e2fc13c428e1190e4556ada41860e8af786d3a4",
+  "is_synthetic": true,
+  "pass": true,
+  "null_budgets_supported": true,
+  "no_timeout_finalization": true,
+  "usage_namespaced": true,
+  "legacy_usage_preserved": true,
+  "finite_guards_preserved": true,
+  "delivery_gates_preserved": true,
+  "timestamp": "2026-12-14T12:41:42+08:00",
+  "evidence_label": "live"
+}

@@ -414,6 +414,26 @@ class EvoEvaluationAndDecisionTests(EvoHarness):
         with self.assertRaisesRegex(ValidationError, "already been consumed"):
             self.manager.evaluate(Path(candidate["candidate_root"]), repeated)
 
+    def test_reserved_usage_is_namespaced_and_legacy_record_stays_immutable(self):
+        legacy_path = self.manager.root / "evaluations" / "reserved-usage.json"
+        legacy = {
+            "schema_version": "zxy.evo-reserved-usage/v1",
+            "evaluation_set_id": "evo-synthetic-v1",
+            "cases": {"reserved-citation": {"evaluation_id": "evaluation-old", "recorded_at": "2026-01-15T00:00:00+00:00"}},
+        }
+        self.write_json(legacy_path, legacy)
+        original = legacy_path.read_bytes()
+        v1_path, v1 = self.manager._reserved_usage("evo-synthetic-v1")
+        self.assertEqual(v1, legacy)
+        self.assertEqual(v1_path.name, "evo-synthetic-v1.json")
+        self.assertNotEqual(v1_path, legacy_path)
+        v2_path, v2 = self.manager._reserved_usage("evo-synthetic-v2")
+        self.assertEqual(v2["cases"], {})
+        self.assertEqual(v2_path.name, "evo-synthetic-v2.json")
+        with self.assertRaisesRegex(ValidationError, "safe identifier"):
+            self.manager._reserved_usage("../outside")
+        self.assertEqual(legacy_path.read_bytes(), original)
+
     def test_live_model_case_rejects_deterministic_evidence(self):
         self.write_evaluation_cases(execution_mode="live-model")
         candidate, request = self.evaluation()

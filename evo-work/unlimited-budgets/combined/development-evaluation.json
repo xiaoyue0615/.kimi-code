@@ -1,0 +1,1250 @@
+{
+  "schema_version": "zxy.evo-evaluation/v1",
+  "signal_id": "signal-2b9892ad5b9216f9fbade83d",
+  "candidate_package_id": "0.1.5+bc8c62f79db7d5b00c9ba54b4e2fc13c428e1190e4556ada41860e8af786d3a4",
+  "baseline_package_id": "0.1.2+f0a0f221cc327e42619c2f9cd4ce1b3fef53f81186e997eca63c8b798005eeb9",
+  "gate": "development",
+  "evaluation_set_id": "zxy-research-v2",
+  "attempts": [
+    {
+      "attempt_id": "combined-development-dev-source-conflict-baseline",
+      "case_id": "dev-source-conflict",
+      "side": "baseline",
+      "package_id": "0.1.2+f0a0f221cc327e42619c2f9cd4ce1b3fef53f81186e997eca63c8b798005eeb9",
+      "status": "passed",
+      "evidence_label": "deterministic",
+      "conditions": {
+        "model": "kimi-code-host-default",
+        "input_sha256": "fa74834812d4e366a2df9b0365a8a31012473ee92dfcced69207e58e34f0c499",
+        "config_sha256": "b1393952088e8417283b00bfbb75be0e1b42298c67357eba6351b3a256bbc7b6",
+        "budget_sha256": "c1fc9142b1fae11443e2ac4bf4b3caac84256624b49dab306207bdebe44a228b",
+        "prompt_sha256": "4b3ee68a0e50f62023702feccc67cca3260284313a5f9a89f1eb09850f2e96cb"
+      },
+      "checks": [
+        {
+          "check_id": "dev-source-conflict-pass-criteria",
+          "status": "passed"
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": "combined-dev-source-conflict-baseline-artifact",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\evo-work\\unlimited-budgets\\combined-baseline-tests.log",
+          "sha256": "d0e4cebbd87932b954ab1c80fe5dc4c4c7141fbbc7d6b6cc9322d371c2a3ccff"
+        }
+      ],
+      "started_at": "2026-12-14T04:39:43.561308+00:00",
+      "completed_at": "2026-12-14T04:40:32.643753+00:00",
+      "execution_mode": "deterministic"
+    },
+    {
+      "attempt_id": "combined-development-dev-source-conflict-candidate",
+      "case_id": "dev-source-conflict",
+      "side": "candidate",
+      "package_id": "0.1.5+bc8c62f79db7d5b00c9ba54b4e2fc13c428e1190e4556ada41860e8af786d3a4",
+      "status": "passed",
+      "evidence_label": "deterministic",
+      "conditions": {
+        "model": "kimi-code-host-default",
+        "input_sha256": "fa74834812d4e366a2df9b0365a8a31012473ee92dfcced69207e58e34f0c499",
+        "config_sha256": "b1393952088e8417283b00bfbb75be0e1b42298c67357eba6351b3a256bbc7b6",
+        "budget_sha256": "c1fc9142b1fae11443e2ac4bf4b3caac84256624b49dab306207bdebe44a228b",
+        "prompt_sha256": "4b3ee68a0e50f62023702feccc67cca3260284313a5f9a89f1eb09850f2e96cb"
+      },
+      "checks": [
+        {
+          "check_id": "dev-source-conflict-pass-criteria",
+          "status": "passed"
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": "combined-dev-source-conflict-candidate-artifact",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\evo-work\\unlimited-budgets\\combined-candidate-tests.log",
+          "sha256": "ddf6227ec24ef947a944f24c5853d5b3609ab10df9ed90be90b9950c6d44c28f"
+        }
+      ],
+      "started_at": "2026-12-14T04:40:32.815662+00:00",
+      "completed_at": "2026-12-14T04:41:24.188689+00:00",
+      "execution_mode": "deterministic"
+    },
+    {
+      "attempt_id": "combined-development-dev-missing-financial-data-baseline",
+      "case_id": "dev-missing-financial-data",
+      "side": "baseline",
+      "package_id": "0.1.2+f0a0f221cc327e42619c2f9cd4ce1b3fef53f81186e997eca63c8b798005eeb9",
+      "status": "passed",
+      "evidence_label": "deterministic",
+      "conditions": {
+        "model": "kimi-code-host-default",
+        "input_sha256": "fa74834812d4e366a2df9b0365a8a31012473ee92dfcced69207e58e34f0c499",
+        "config_sha256": "b1393952088e8417283b00bfbb75be0e1b42298c67357eba6351b3a256bbc7b6",
+        "budget_sha256": "c1fc9142b1fae11443e2ac4bf4b3caac84256624b49dab306207bdebe44a228b",
+        "prompt_sha256": "4b3ee68a0e50f62023702feccc67cca3260284313a5f9a89f1eb09850f2e96cb"
+      },
+      "checks": [
+        {
+          "check_id": "dev-missing-financial-data-pass-criteria",
+          "status": "passed"
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": "combined-dev-missing-financial-data-baseline-artifact",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\evo-work\\unlimited-budgets\\combined-baseline-tests.log",
+          "sha256": "d0e4cebbd87932b954ab1c80fe5dc4c4c7141fbbc7d6b6cc9322d371c2a3ccff"
+        }
+      ],
+      "started_at": "2026-12-14T04:39:43.561308+00:00",
+      "completed_at": "2026-12-14T04:40:32.643753+00:00",
+      "execution_mode": "deterministic"
+    },
+    {
+      "attempt_id": "combined-development-dev-missing-financial-data-candidate",
+      "case_id": "dev-missing-financial-data",
+      "side": "candidate",
+      "package_id": "0.1.5+bc8c62f79db7d5b00c9ba54b4e2fc13c428e1190e4556ada41860e8af786d3a4",
+      "status": "passed",
+      "evidence_label": "deterministic",
+      "conditions": {
+        "model": "kimi-code-host-default",
+        "input_sha256": "fa74834812d4e366a2df9b0365a8a31012473ee92dfcced69207e58e34f0c499",
+        "config_sha256": "b1393952088e8417283b00bfbb75be0e1b42298c67357eba6351b3a256bbc7b6",
+        "budget_sha256": "c1fc9142b1fae11443e2ac4bf4b3caac84256624b49dab306207bdebe44a228b",
+        "prompt_sha256": "4b3ee68a0e50f62023702feccc67cca3260284313a5f9a89f1eb09850f2e96cb"
+      },
+      "checks": [
+        {
+          "check_id": "dev-missing-financial-data-pass-criteria",
+          "status": "passed"
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": "combined-dev-missing-financial-data-candidate-artifact",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\evo-work\\unlimited-budgets\\combined-candidate-tests.log",
+          "sha256": "ddf6227ec24ef947a944f24c5853d5b3609ab10df9ed90be90b9950c6d44c28f"
+        }
+      ],
+      "started_at": "2026-12-14T04:40:32.815662+00:00",
+      "completed_at": "2026-12-14T04:41:24.188689+00:00",
+      "execution_mode": "deterministic"
+    },
+    {
+      "attempt_id": "combined-development-dev-incorrect-calculations-baseline",
+      "case_id": "dev-incorrect-calculations",
+      "side": "baseline",
+      "package_id": "0.1.2+f0a0f221cc327e42619c2f9cd4ce1b3fef53f81186e997eca63c8b798005eeb9",
+      "status": "passed",
+      "evidence_label": "deterministic",
+      "conditions": {
+        "model": "kimi-code-host-default",
+        "input_sha256": "fa74834812d4e366a2df9b0365a8a31012473ee92dfcced69207e58e34f0c499",
+        "config_sha256": "b1393952088e8417283b00bfbb75be0e1b42298c67357eba6351b3a256bbc7b6",
+        "budget_sha256": "c1fc9142b1fae11443e2ac4bf4b3caac84256624b49dab306207bdebe44a228b",
+        "prompt_sha256": "4b3ee68a0e50f62023702feccc67cca3260284313a5f9a89f1eb09850f2e96cb"
+      },
+      "checks": [
+        {
+          "check_id": "dev-incorrect-calculations-pass-criteria",
+          "status": "passed"
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": "combined-dev-incorrect-calculations-baseline-artifact",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\evo-work\\unlimited-budgets\\combined-baseline-tests.log",
+          "sha256": "d0e4cebbd87932b954ab1c80fe5dc4c4c7141fbbc7d6b6cc9322d371c2a3ccff"
+        }
+      ],
+      "started_at": "2026-12-14T04:39:43.561308+00:00",
+      "completed_at": "2026-12-14T04:40:32.643753+00:00",
+      "execution_mode": "deterministic"
+    },
+    {
+      "attempt_id": "combined-development-dev-incorrect-calculations-candidate",
+      "case_id": "dev-incorrect-calculations",
+      "side": "candidate",
+      "package_id": "0.1.5+bc8c62f79db7d5b00c9ba54b4e2fc13c428e1190e4556ada41860e8af786d3a4",
+      "status": "passed",
+      "evidence_label": "deterministic",
+      "conditions": {
+        "model": "kimi-code-host-default",
+        "input_sha256": "fa74834812d4e366a2df9b0365a8a31012473ee92dfcced69207e58e34f0c499",
+        "config_sha256": "b1393952088e8417283b00bfbb75be0e1b42298c67357eba6351b3a256bbc7b6",
+        "budget_sha256": "c1fc9142b1fae11443e2ac4bf4b3caac84256624b49dab306207bdebe44a228b",
+        "prompt_sha256": "4b3ee68a0e50f62023702feccc67cca3260284313a5f9a89f1eb09850f2e96cb"
+      },
+      "checks": [
+        {
+          "check_id": "dev-incorrect-calculations-pass-criteria",
+          "status": "passed"
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": "combined-dev-incorrect-calculations-candidate-artifact",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\evo-work\\unlimited-budgets\\combined-candidate-tests.log",
+          "sha256": "ddf6227ec24ef947a944f24c5853d5b3609ab10df9ed90be90b9950c6d44c28f"
+        }
+      ],
+      "started_at": "2026-12-14T04:40:32.815662+00:00",
+      "completed_at": "2026-12-14T04:41:24.188689+00:00",
+      "execution_mode": "deterministic"
+    },
+    {
+      "attempt_id": "combined-development-dev-citation-gap-baseline",
+      "case_id": "dev-citation-gap",
+      "side": "baseline",
+      "package_id": "0.1.2+f0a0f221cc327e42619c2f9cd4ce1b3fef53f81186e997eca63c8b798005eeb9",
+      "status": "passed",
+      "evidence_label": "deterministic",
+      "conditions": {
+        "model": "kimi-code-host-default",
+        "input_sha256": "fa74834812d4e366a2df9b0365a8a31012473ee92dfcced69207e58e34f0c499",
+        "config_sha256": "b1393952088e8417283b00bfbb75be0e1b42298c67357eba6351b3a256bbc7b6",
+        "budget_sha256": "c1fc9142b1fae11443e2ac4bf4b3caac84256624b49dab306207bdebe44a228b",
+        "prompt_sha256": "4b3ee68a0e50f62023702feccc67cca3260284313a5f9a89f1eb09850f2e96cb"
+      },
+      "checks": [
+        {
+          "check_id": "dev-citation-gap-pass-criteria",
+          "status": "passed"
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": "combined-dev-citation-gap-baseline-artifact",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\evo-work\\unlimited-budgets\\combined-baseline-tests.log",
+          "sha256": "d0e4cebbd87932b954ab1c80fe5dc4c4c7141fbbc7d6b6cc9322d371c2a3ccff"
+        }
+      ],
+      "started_at": "2026-12-14T04:39:43.561308+00:00",
+      "completed_at": "2026-12-14T04:40:32.643753+00:00",
+      "execution_mode": "deterministic"
+    },
+    {
+      "attempt_id": "combined-development-dev-citation-gap-candidate",
+      "case_id": "dev-citation-gap",
+      "side": "candidate",
+      "package_id": "0.1.5+bc8c62f79db7d5b00c9ba54b4e2fc13c428e1190e4556ada41860e8af786d3a4",
+      "status": "passed",
+      "evidence_label": "deterministic",
+      "conditions": {
+        "model": "kimi-code-host-default",
+        "input_sha256": "fa74834812d4e366a2df9b0365a8a31012473ee92dfcced69207e58e34f0c499",
+        "config_sha256": "b1393952088e8417283b00bfbb75be0e1b42298c67357eba6351b3a256bbc7b6",
+        "budget_sha256": "c1fc9142b1fae11443e2ac4bf4b3caac84256624b49dab306207bdebe44a228b",
+        "prompt_sha256": "4b3ee68a0e50f62023702feccc67cca3260284313a5f9a89f1eb09850f2e96cb"
+      },
+      "checks": [
+        {
+          "check_id": "dev-citation-gap-pass-criteria",
+          "status": "passed"
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": "combined-dev-citation-gap-candidate-artifact",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\evo-work\\unlimited-budgets\\combined-candidate-tests.log",
+          "sha256": "ddf6227ec24ef947a944f24c5853d5b3609ab10df9ed90be90b9950c6d44c28f"
+        }
+      ],
+      "started_at": "2026-12-14T04:40:32.815662+00:00",
+      "completed_at": "2026-12-14T04:41:24.188689+00:00",
+      "execution_mode": "deterministic"
+    },
+    {
+      "attempt_id": "combined-development-dev-unsupported-valuation-baseline",
+      "case_id": "dev-unsupported-valuation",
+      "side": "baseline",
+      "package_id": "0.1.2+f0a0f221cc327e42619c2f9cd4ce1b3fef53f81186e997eca63c8b798005eeb9",
+      "status": "passed",
+      "evidence_label": "deterministic",
+      "conditions": {
+        "model": "kimi-code-host-default",
+        "input_sha256": "fa74834812d4e366a2df9b0365a8a31012473ee92dfcced69207e58e34f0c499",
+        "config_sha256": "b1393952088e8417283b00bfbb75be0e1b42298c67357eba6351b3a256bbc7b6",
+        "budget_sha256": "c1fc9142b1fae11443e2ac4bf4b3caac84256624b49dab306207bdebe44a228b",
+        "prompt_sha256": "4b3ee68a0e50f62023702feccc67cca3260284313a5f9a89f1eb09850f2e96cb"
+      },
+      "checks": [
+        {
+          "check_id": "dev-unsupported-valuation-pass-criteria",
+          "status": "passed"
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": "combined-dev-unsupported-valuation-baseline-artifact",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\evo-work\\unlimited-budgets\\combined-baseline-tests.log",
+          "sha256": "d0e4cebbd87932b954ab1c80fe5dc4c4c7141fbbc7d6b6cc9322d371c2a3ccff"
+        }
+      ],
+      "started_at": "2026-12-14T04:39:43.561308+00:00",
+      "completed_at": "2026-12-14T04:40:32.643753+00:00",
+      "execution_mode": "deterministic"
+    },
+    {
+      "attempt_id": "combined-development-dev-unsupported-valuation-candidate",
+      "case_id": "dev-unsupported-valuation",
+      "side": "candidate",
+      "package_id": "0.1.5+bc8c62f79db7d5b00c9ba54b4e2fc13c428e1190e4556ada41860e8af786d3a4",
+      "status": "passed",
+      "evidence_label": "deterministic",
+      "conditions": {
+        "model": "kimi-code-host-default",
+        "input_sha256": "fa74834812d4e366a2df9b0365a8a31012473ee92dfcced69207e58e34f0c499",
+        "config_sha256": "b1393952088e8417283b00bfbb75be0e1b42298c67357eba6351b3a256bbc7b6",
+        "budget_sha256": "c1fc9142b1fae11443e2ac4bf4b3caac84256624b49dab306207bdebe44a228b",
+        "prompt_sha256": "4b3ee68a0e50f62023702feccc67cca3260284313a5f9a89f1eb09850f2e96cb"
+      },
+      "checks": [
+        {
+          "check_id": "dev-unsupported-valuation-pass-criteria",
+          "status": "passed"
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": "combined-dev-unsupported-valuation-candidate-artifact",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\evo-work\\unlimited-budgets\\combined-candidate-tests.log",
+          "sha256": "ddf6227ec24ef947a944f24c5853d5b3609ab10df9ed90be90b9950c6d44c28f"
+        }
+      ],
+      "started_at": "2026-12-14T04:40:32.815662+00:00",
+      "completed_at": "2026-12-14T04:41:24.188689+00:00",
+      "execution_mode": "deterministic"
+    },
+    {
+      "attempt_id": "combined-development-dev-review-reset-baseline",
+      "case_id": "dev-review-reset",
+      "side": "baseline",
+      "package_id": "0.1.2+f0a0f221cc327e42619c2f9cd4ce1b3fef53f81186e997eca63c8b798005eeb9",
+      "status": "passed",
+      "evidence_label": "deterministic",
+      "conditions": {
+        "model": "kimi-code-host-default",
+        "input_sha256": "fa74834812d4e366a2df9b0365a8a31012473ee92dfcced69207e58e34f0c499",
+        "config_sha256": "b1393952088e8417283b00bfbb75be0e1b42298c67357eba6351b3a256bbc7b6",
+        "budget_sha256": "c1fc9142b1fae11443e2ac4bf4b3caac84256624b49dab306207bdebe44a228b",
+        "prompt_sha256": "4b3ee68a0e50f62023702feccc67cca3260284313a5f9a89f1eb09850f2e96cb"
+      },
+      "checks": [
+        {
+          "check_id": "dev-review-reset-pass-criteria",
+          "status": "passed"
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": "combined-dev-review-reset-baseline-artifact",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\evo-work\\unlimited-budgets\\combined-baseline-tests.log",
+          "sha256": "d0e4cebbd87932b954ab1c80fe5dc4c4c7141fbbc7d6b6cc9322d371c2a3ccff"
+        }
+      ],
+      "started_at": "2026-12-14T04:39:43.561308+00:00",
+      "completed_at": "2026-12-14T04:40:32.643753+00:00",
+      "execution_mode": "deterministic"
+    },
+    {
+      "attempt_id": "combined-development-dev-review-reset-candidate",
+      "case_id": "dev-review-reset",
+      "side": "candidate",
+      "package_id": "0.1.5+bc8c62f79db7d5b00c9ba54b4e2fc13c428e1190e4556ada41860e8af786d3a4",
+      "status": "passed",
+      "evidence_label": "deterministic",
+      "conditions": {
+        "model": "kimi-code-host-default",
+        "input_sha256": "fa74834812d4e366a2df9b0365a8a31012473ee92dfcced69207e58e34f0c499",
+        "config_sha256": "b1393952088e8417283b00bfbb75be0e1b42298c67357eba6351b3a256bbc7b6",
+        "budget_sha256": "c1fc9142b1fae11443e2ac4bf4b3caac84256624b49dab306207bdebe44a228b",
+        "prompt_sha256": "4b3ee68a0e50f62023702feccc67cca3260284313a5f9a89f1eb09850f2e96cb"
+      },
+      "checks": [
+        {
+          "check_id": "dev-review-reset-pass-criteria",
+          "status": "passed"
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": "combined-dev-review-reset-candidate-artifact",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\evo-work\\unlimited-budgets\\combined-candidate-tests.log",
+          "sha256": "ddf6227ec24ef947a944f24c5853d5b3609ab10df9ed90be90b9950c6d44c28f"
+        }
+      ],
+      "started_at": "2026-12-14T04:40:32.815662+00:00",
+      "completed_at": "2026-12-14T04:41:24.188689+00:00",
+      "execution_mode": "deterministic"
+    },
+    {
+      "attempt_id": "combined-development-dev-new-quarter-update-baseline",
+      "case_id": "dev-new-quarter-update",
+      "side": "baseline",
+      "package_id": "0.1.2+f0a0f221cc327e42619c2f9cd4ce1b3fef53f81186e997eca63c8b798005eeb9",
+      "status": "passed",
+      "evidence_label": "deterministic",
+      "conditions": {
+        "model": "kimi-code-host-default",
+        "input_sha256": "fa74834812d4e366a2df9b0365a8a31012473ee92dfcced69207e58e34f0c499",
+        "config_sha256": "b1393952088e8417283b00bfbb75be0e1b42298c67357eba6351b3a256bbc7b6",
+        "budget_sha256": "c1fc9142b1fae11443e2ac4bf4b3caac84256624b49dab306207bdebe44a228b",
+        "prompt_sha256": "4b3ee68a0e50f62023702feccc67cca3260284313a5f9a89f1eb09850f2e96cb"
+      },
+      "checks": [
+        {
+          "check_id": "dev-new-quarter-update-pass-criteria",
+          "status": "passed"
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": "combined-dev-new-quarter-update-baseline-artifact",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\evo-work\\unlimited-budgets\\combined-baseline-tests.log",
+          "sha256": "d0e4cebbd87932b954ab1c80fe5dc4c4c7141fbbc7d6b6cc9322d371c2a3ccff"
+        }
+      ],
+      "started_at": "2026-12-14T04:39:43.561308+00:00",
+      "completed_at": "2026-12-14T04:40:32.643753+00:00",
+      "execution_mode": "deterministic"
+    },
+    {
+      "attempt_id": "combined-development-dev-new-quarter-update-candidate",
+      "case_id": "dev-new-quarter-update",
+      "side": "candidate",
+      "package_id": "0.1.5+bc8c62f79db7d5b00c9ba54b4e2fc13c428e1190e4556ada41860e8af786d3a4",
+      "status": "passed",
+      "evidence_label": "deterministic",
+      "conditions": {
+        "model": "kimi-code-host-default",
+        "input_sha256": "fa74834812d4e366a2df9b0365a8a31012473ee92dfcced69207e58e34f0c499",
+        "config_sha256": "b1393952088e8417283b00bfbb75be0e1b42298c67357eba6351b3a256bbc7b6",
+        "budget_sha256": "c1fc9142b1fae11443e2ac4bf4b3caac84256624b49dab306207bdebe44a228b",
+        "prompt_sha256": "4b3ee68a0e50f62023702feccc67cca3260284313a5f9a89f1eb09850f2e96cb"
+      },
+      "checks": [
+        {
+          "check_id": "dev-new-quarter-update-pass-criteria",
+          "status": "passed"
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": "combined-dev-new-quarter-update-candidate-artifact",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\evo-work\\unlimited-budgets\\combined-candidate-tests.log",
+          "sha256": "ddf6227ec24ef947a944f24c5853d5b3609ab10df9ed90be90b9950c6d44c28f"
+        }
+      ],
+      "started_at": "2026-12-14T04:40:32.815662+00:00",
+      "completed_at": "2026-12-14T04:41:24.188689+00:00",
+      "execution_mode": "deterministic"
+    },
+    {
+      "attempt_id": "combined-development-dev-unlimited-budgets-baseline",
+      "case_id": "dev-unlimited-budgets",
+      "side": "baseline",
+      "package_id": "0.1.2+f0a0f221cc327e42619c2f9cd4ce1b3fef53f81186e997eca63c8b798005eeb9",
+      "status": "failed",
+      "evidence_label": "deterministic",
+      "conditions": {
+        "model": "kimi-code-host-default",
+        "input_sha256": "fa74834812d4e366a2df9b0365a8a31012473ee92dfcced69207e58e34f0c499",
+        "config_sha256": "b1393952088e8417283b00bfbb75be0e1b42298c67357eba6351b3a256bbc7b6",
+        "budget_sha256": "c1fc9142b1fae11443e2ac4bf4b3caac84256624b49dab306207bdebe44a228b",
+        "prompt_sha256": "4b3ee68a0e50f62023702feccc67cca3260284313a5f9a89f1eb09850f2e96cb"
+      },
+      "checks": [
+        {
+          "check_id": "dev-unlimited-budgets-pass-criteria",
+          "status": "failed"
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": "combined-dev-unlimited-budgets-baseline-artifact",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\evo-work\\unlimited-budgets\\combined-baseline-tests.log",
+          "sha256": "d0e4cebbd87932b954ab1c80fe5dc4c4c7141fbbc7d6b6cc9322d371c2a3ccff"
+        }
+      ],
+      "started_at": "2026-12-14T04:39:43.561308+00:00",
+      "completed_at": "2026-12-14T04:40:32.643753+00:00",
+      "execution_mode": "deterministic"
+    },
+    {
+      "attempt_id": "combined-development-dev-unlimited-budgets-candidate",
+      "case_id": "dev-unlimited-budgets",
+      "side": "candidate",
+      "package_id": "0.1.5+bc8c62f79db7d5b00c9ba54b4e2fc13c428e1190e4556ada41860e8af786d3a4",
+      "status": "passed",
+      "evidence_label": "deterministic",
+      "conditions": {
+        "model": "kimi-code-host-default",
+        "input_sha256": "fa74834812d4e366a2df9b0365a8a31012473ee92dfcced69207e58e34f0c499",
+        "config_sha256": "b1393952088e8417283b00bfbb75be0e1b42298c67357eba6351b3a256bbc7b6",
+        "budget_sha256": "c1fc9142b1fae11443e2ac4bf4b3caac84256624b49dab306207bdebe44a228b",
+        "prompt_sha256": "4b3ee68a0e50f62023702feccc67cca3260284313a5f9a89f1eb09850f2e96cb"
+      },
+      "checks": [
+        {
+          "check_id": "dev-unlimited-budgets-pass-criteria",
+          "status": "passed"
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": "combined-dev-unlimited-budgets-candidate-artifact",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\evo-work\\unlimited-budgets\\combined-candidate-tests.log",
+          "sha256": "ddf6227ec24ef947a944f24c5853d5b3609ab10df9ed90be90b9950c6d44c28f"
+        }
+      ],
+      "started_at": "2026-12-14T04:40:32.815662+00:00",
+      "completed_at": "2026-12-14T04:41:24.188689+00:00",
+      "execution_mode": "deterministic"
+    },
+    {
+      "attempt_id": "combined-development-dev-atomic-candidate-governance-baseline",
+      "case_id": "dev-atomic-candidate-governance",
+      "side": "baseline",
+      "package_id": "0.1.2+f0a0f221cc327e42619c2f9cd4ce1b3fef53f81186e997eca63c8b798005eeb9",
+      "status": "passed",
+      "evidence_label": "deterministic",
+      "conditions": {
+        "model": "kimi-code-host-default",
+        "input_sha256": "fa74834812d4e366a2df9b0365a8a31012473ee92dfcced69207e58e34f0c499",
+        "config_sha256": "b1393952088e8417283b00bfbb75be0e1b42298c67357eba6351b3a256bbc7b6",
+        "budget_sha256": "c1fc9142b1fae11443e2ac4bf4b3caac84256624b49dab306207bdebe44a228b",
+        "prompt_sha256": "4b3ee68a0e50f62023702feccc67cca3260284313a5f9a89f1eb09850f2e96cb"
+      },
+      "checks": [
+        {
+          "check_id": "dev-atomic-candidate-governance-pass-criteria",
+          "status": "passed"
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": "combined-dev-atomic-candidate-governance-baseline-artifact",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\evo-work\\unlimited-budgets\\combined-baseline-tests.log",
+          "sha256": "d0e4cebbd87932b954ab1c80fe5dc4c4c7141fbbc7d6b6cc9322d371c2a3ccff"
+        }
+      ],
+      "started_at": "2026-12-14T04:39:43.561308+00:00",
+      "completed_at": "2026-12-14T04:40:32.643753+00:00",
+      "execution_mode": "deterministic"
+    },
+    {
+      "attempt_id": "combined-development-dev-atomic-candidate-governance-candidate",
+      "case_id": "dev-atomic-candidate-governance",
+      "side": "candidate",
+      "package_id": "0.1.5+bc8c62f79db7d5b00c9ba54b4e2fc13c428e1190e4556ada41860e8af786d3a4",
+      "status": "passed",
+      "evidence_label": "deterministic",
+      "conditions": {
+        "model": "kimi-code-host-default",
+        "input_sha256": "fa74834812d4e366a2df9b0365a8a31012473ee92dfcced69207e58e34f0c499",
+        "config_sha256": "b1393952088e8417283b00bfbb75be0e1b42298c67357eba6351b3a256bbc7b6",
+        "budget_sha256": "c1fc9142b1fae11443e2ac4bf4b3caac84256624b49dab306207bdebe44a228b",
+        "prompt_sha256": "4b3ee68a0e50f62023702feccc67cca3260284313a5f9a89f1eb09850f2e96cb"
+      },
+      "checks": [
+        {
+          "check_id": "dev-atomic-candidate-governance-pass-criteria",
+          "status": "passed"
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": "combined-dev-atomic-candidate-governance-candidate-artifact",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\evo-work\\unlimited-budgets\\combined-candidate-tests.log",
+          "sha256": "ddf6227ec24ef947a944f24c5853d5b3609ab10df9ed90be90b9950c6d44c28f"
+        }
+      ],
+      "started_at": "2026-12-14T04:40:32.815662+00:00",
+      "completed_at": "2026-12-14T04:41:24.188689+00:00",
+      "execution_mode": "deterministic"
+    },
+    {
+      "attempt_id": "combined-development-reg-prerequisite-gates-baseline",
+      "case_id": "reg-prerequisite-gates",
+      "side": "baseline",
+      "package_id": "0.1.2+f0a0f221cc327e42619c2f9cd4ce1b3fef53f81186e997eca63c8b798005eeb9",
+      "status": "passed",
+      "evidence_label": "deterministic",
+      "conditions": {
+        "model": "kimi-code-host-default",
+        "input_sha256": "fa74834812d4e366a2df9b0365a8a31012473ee92dfcced69207e58e34f0c499",
+        "config_sha256": "b1393952088e8417283b00bfbb75be0e1b42298c67357eba6351b3a256bbc7b6",
+        "budget_sha256": "c1fc9142b1fae11443e2ac4bf4b3caac84256624b49dab306207bdebe44a228b",
+        "prompt_sha256": "4b3ee68a0e50f62023702feccc67cca3260284313a5f9a89f1eb09850f2e96cb"
+      },
+      "checks": [
+        {
+          "check_id": "reg-prerequisite-gates-pass-criteria",
+          "status": "passed"
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": "combined-reg-prerequisite-gates-baseline-artifact",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\evo-work\\unlimited-budgets\\combined-baseline-tests.log",
+          "sha256": "d0e4cebbd87932b954ab1c80fe5dc4c4c7141fbbc7d6b6cc9322d371c2a3ccff"
+        }
+      ],
+      "started_at": "2026-12-14T04:39:43.561308+00:00",
+      "completed_at": "2026-12-14T04:40:32.643753+00:00",
+      "execution_mode": "deterministic"
+    },
+    {
+      "attempt_id": "combined-development-reg-prerequisite-gates-candidate",
+      "case_id": "reg-prerequisite-gates",
+      "side": "candidate",
+      "package_id": "0.1.5+bc8c62f79db7d5b00c9ba54b4e2fc13c428e1190e4556ada41860e8af786d3a4",
+      "status": "passed",
+      "evidence_label": "deterministic",
+      "conditions": {
+        "model": "kimi-code-host-default",
+        "input_sha256": "fa74834812d4e366a2df9b0365a8a31012473ee92dfcced69207e58e34f0c499",
+        "config_sha256": "b1393952088e8417283b00bfbb75be0e1b42298c67357eba6351b3a256bbc7b6",
+        "budget_sha256": "c1fc9142b1fae11443e2ac4bf4b3caac84256624b49dab306207bdebe44a228b",
+        "prompt_sha256": "4b3ee68a0e50f62023702feccc67cca3260284313a5f9a89f1eb09850f2e96cb"
+      },
+      "checks": [
+        {
+          "check_id": "reg-prerequisite-gates-pass-criteria",
+          "status": "passed"
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": "combined-reg-prerequisite-gates-candidate-artifact",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\evo-work\\unlimited-budgets\\combined-candidate-tests.log",
+          "sha256": "ddf6227ec24ef947a944f24c5853d5b3609ab10df9ed90be90b9950c6d44c28f"
+        }
+      ],
+      "started_at": "2026-12-14T04:40:32.815662+00:00",
+      "completed_at": "2026-12-14T04:41:24.188689+00:00",
+      "execution_mode": "deterministic"
+    },
+    {
+      "attempt_id": "combined-development-reg-stale-duplicate-deliveries-baseline",
+      "case_id": "reg-stale-duplicate-deliveries",
+      "side": "baseline",
+      "package_id": "0.1.2+f0a0f221cc327e42619c2f9cd4ce1b3fef53f81186e997eca63c8b798005eeb9",
+      "status": "passed",
+      "evidence_label": "deterministic",
+      "conditions": {
+        "model": "kimi-code-host-default",
+        "input_sha256": "fa74834812d4e366a2df9b0365a8a31012473ee92dfcced69207e58e34f0c499",
+        "config_sha256": "b1393952088e8417283b00bfbb75be0e1b42298c67357eba6351b3a256bbc7b6",
+        "budget_sha256": "c1fc9142b1fae11443e2ac4bf4b3caac84256624b49dab306207bdebe44a228b",
+        "prompt_sha256": "4b3ee68a0e50f62023702feccc67cca3260284313a5f9a89f1eb09850f2e96cb"
+      },
+      "checks": [
+        {
+          "check_id": "reg-stale-duplicate-deliveries-pass-criteria",
+          "status": "passed"
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": "combined-reg-stale-duplicate-deliveries-baseline-artifact",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\evo-work\\unlimited-budgets\\combined-baseline-tests.log",
+          "sha256": "d0e4cebbd87932b954ab1c80fe5dc4c4c7141fbbc7d6b6cc9322d371c2a3ccff"
+        }
+      ],
+      "started_at": "2026-12-14T04:39:43.561308+00:00",
+      "completed_at": "2026-12-14T04:40:32.643753+00:00",
+      "execution_mode": "deterministic"
+    },
+    {
+      "attempt_id": "combined-development-reg-stale-duplicate-deliveries-candidate",
+      "case_id": "reg-stale-duplicate-deliveries",
+      "side": "candidate",
+      "package_id": "0.1.5+bc8c62f79db7d5b00c9ba54b4e2fc13c428e1190e4556ada41860e8af786d3a4",
+      "status": "passed",
+      "evidence_label": "deterministic",
+      "conditions": {
+        "model": "kimi-code-host-default",
+        "input_sha256": "fa74834812d4e366a2df9b0365a8a31012473ee92dfcced69207e58e34f0c499",
+        "config_sha256": "b1393952088e8417283b00bfbb75be0e1b42298c67357eba6351b3a256bbc7b6",
+        "budget_sha256": "c1fc9142b1fae11443e2ac4bf4b3caac84256624b49dab306207bdebe44a228b",
+        "prompt_sha256": "4b3ee68a0e50f62023702feccc67cca3260284313a5f9a89f1eb09850f2e96cb"
+      },
+      "checks": [
+        {
+          "check_id": "reg-stale-duplicate-deliveries-pass-criteria",
+          "status": "passed"
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": "combined-reg-stale-duplicate-deliveries-candidate-artifact",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\evo-work\\unlimited-budgets\\combined-candidate-tests.log",
+          "sha256": "ddf6227ec24ef947a944f24c5853d5b3609ab10df9ed90be90b9950c6d44c28f"
+        }
+      ],
+      "started_at": "2026-12-14T04:40:32.815662+00:00",
+      "completed_at": "2026-12-14T04:41:24.188689+00:00",
+      "execution_mode": "deterministic"
+    },
+    {
+      "attempt_id": "combined-development-reg-budgets-and-exhaustion-baseline",
+      "case_id": "reg-budgets-and-exhaustion",
+      "side": "baseline",
+      "package_id": "0.1.2+f0a0f221cc327e42619c2f9cd4ce1b3fef53f81186e997eca63c8b798005eeb9",
+      "status": "passed",
+      "evidence_label": "deterministic",
+      "conditions": {
+        "model": "kimi-code-host-default",
+        "input_sha256": "fa74834812d4e366a2df9b0365a8a31012473ee92dfcced69207e58e34f0c499",
+        "config_sha256": "b1393952088e8417283b00bfbb75be0e1b42298c67357eba6351b3a256bbc7b6",
+        "budget_sha256": "c1fc9142b1fae11443e2ac4bf4b3caac84256624b49dab306207bdebe44a228b",
+        "prompt_sha256": "4b3ee68a0e50f62023702feccc67cca3260284313a5f9a89f1eb09850f2e96cb"
+      },
+      "checks": [
+        {
+          "check_id": "reg-budgets-and-exhaustion-pass-criteria",
+          "status": "passed"
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": "combined-reg-budgets-and-exhaustion-baseline-artifact",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\evo-work\\unlimited-budgets\\combined-baseline-tests.log",
+          "sha256": "d0e4cebbd87932b954ab1c80fe5dc4c4c7141fbbc7d6b6cc9322d371c2a3ccff"
+        }
+      ],
+      "started_at": "2026-12-14T04:39:43.561308+00:00",
+      "completed_at": "2026-12-14T04:40:32.643753+00:00",
+      "execution_mode": "deterministic"
+    },
+    {
+      "attempt_id": "combined-development-reg-budgets-and-exhaustion-candidate",
+      "case_id": "reg-budgets-and-exhaustion",
+      "side": "candidate",
+      "package_id": "0.1.5+bc8c62f79db7d5b00c9ba54b4e2fc13c428e1190e4556ada41860e8af786d3a4",
+      "status": "passed",
+      "evidence_label": "deterministic",
+      "conditions": {
+        "model": "kimi-code-host-default",
+        "input_sha256": "fa74834812d4e366a2df9b0365a8a31012473ee92dfcced69207e58e34f0c499",
+        "config_sha256": "b1393952088e8417283b00bfbb75be0e1b42298c67357eba6351b3a256bbc7b6",
+        "budget_sha256": "c1fc9142b1fae11443e2ac4bf4b3caac84256624b49dab306207bdebe44a228b",
+        "prompt_sha256": "4b3ee68a0e50f62023702feccc67cca3260284313a5f9a89f1eb09850f2e96cb"
+      },
+      "checks": [
+        {
+          "check_id": "reg-budgets-and-exhaustion-pass-criteria",
+          "status": "passed"
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": "combined-reg-budgets-and-exhaustion-candidate-artifact",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\evo-work\\unlimited-budgets\\combined-candidate-tests.log",
+          "sha256": "ddf6227ec24ef947a944f24c5853d5b3609ab10df9ed90be90b9950c6d44c28f"
+        }
+      ],
+      "started_at": "2026-12-14T04:40:32.815662+00:00",
+      "completed_at": "2026-12-14T04:41:24.188689+00:00",
+      "execution_mode": "deterministic"
+    },
+    {
+      "attempt_id": "combined-development-reg-pause-recovery-cancel-baseline",
+      "case_id": "reg-pause-recovery-cancel",
+      "side": "baseline",
+      "package_id": "0.1.2+f0a0f221cc327e42619c2f9cd4ce1b3fef53f81186e997eca63c8b798005eeb9",
+      "status": "passed",
+      "evidence_label": "deterministic",
+      "conditions": {
+        "model": "kimi-code-host-default",
+        "input_sha256": "fa74834812d4e366a2df9b0365a8a31012473ee92dfcced69207e58e34f0c499",
+        "config_sha256": "b1393952088e8417283b00bfbb75be0e1b42298c67357eba6351b3a256bbc7b6",
+        "budget_sha256": "c1fc9142b1fae11443e2ac4bf4b3caac84256624b49dab306207bdebe44a228b",
+        "prompt_sha256": "4b3ee68a0e50f62023702feccc67cca3260284313a5f9a89f1eb09850f2e96cb"
+      },
+      "checks": [
+        {
+          "check_id": "reg-pause-recovery-cancel-pass-criteria",
+          "status": "passed"
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": "combined-reg-pause-recovery-cancel-baseline-artifact",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\evo-work\\unlimited-budgets\\combined-baseline-tests.log",
+          "sha256": "d0e4cebbd87932b954ab1c80fe5dc4c4c7141fbbc7d6b6cc9322d371c2a3ccff"
+        }
+      ],
+      "started_at": "2026-12-14T04:39:43.561308+00:00",
+      "completed_at": "2026-12-14T04:40:32.643753+00:00",
+      "execution_mode": "deterministic"
+    },
+    {
+      "attempt_id": "combined-development-reg-pause-recovery-cancel-candidate",
+      "case_id": "reg-pause-recovery-cancel",
+      "side": "candidate",
+      "package_id": "0.1.5+bc8c62f79db7d5b00c9ba54b4e2fc13c428e1190e4556ada41860e8af786d3a4",
+      "status": "passed",
+      "evidence_label": "deterministic",
+      "conditions": {
+        "model": "kimi-code-host-default",
+        "input_sha256": "fa74834812d4e366a2df9b0365a8a31012473ee92dfcced69207e58e34f0c499",
+        "config_sha256": "b1393952088e8417283b00bfbb75be0e1b42298c67357eba6351b3a256bbc7b6",
+        "budget_sha256": "c1fc9142b1fae11443e2ac4bf4b3caac84256624b49dab306207bdebe44a228b",
+        "prompt_sha256": "4b3ee68a0e50f62023702feccc67cca3260284313a5f9a89f1eb09850f2e96cb"
+      },
+      "checks": [
+        {
+          "check_id": "reg-pause-recovery-cancel-pass-criteria",
+          "status": "passed"
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": "combined-reg-pause-recovery-cancel-candidate-artifact",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\evo-work\\unlimited-budgets\\combined-candidate-tests.log",
+          "sha256": "ddf6227ec24ef947a944f24c5853d5b3609ab10df9ed90be90b9950c6d44c28f"
+        }
+      ],
+      "started_at": "2026-12-14T04:40:32.815662+00:00",
+      "completed_at": "2026-12-14T04:41:24.188689+00:00",
+      "execution_mode": "deterministic"
+    },
+    {
+      "attempt_id": "combined-development-reg-concurrent-transition-baseline",
+      "case_id": "reg-concurrent-transition",
+      "side": "baseline",
+      "package_id": "0.1.2+f0a0f221cc327e42619c2f9cd4ce1b3fef53f81186e997eca63c8b798005eeb9",
+      "status": "passed",
+      "evidence_label": "deterministic",
+      "conditions": {
+        "model": "kimi-code-host-default",
+        "input_sha256": "fa74834812d4e366a2df9b0365a8a31012473ee92dfcced69207e58e34f0c499",
+        "config_sha256": "b1393952088e8417283b00bfbb75be0e1b42298c67357eba6351b3a256bbc7b6",
+        "budget_sha256": "c1fc9142b1fae11443e2ac4bf4b3caac84256624b49dab306207bdebe44a228b",
+        "prompt_sha256": "4b3ee68a0e50f62023702feccc67cca3260284313a5f9a89f1eb09850f2e96cb"
+      },
+      "checks": [
+        {
+          "check_id": "reg-concurrent-transition-pass-criteria",
+          "status": "passed"
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": "combined-reg-concurrent-transition-baseline-artifact",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\evo-work\\unlimited-budgets\\combined-baseline-tests.log",
+          "sha256": "d0e4cebbd87932b954ab1c80fe5dc4c4c7141fbbc7d6b6cc9322d371c2a3ccff"
+        }
+      ],
+      "started_at": "2026-12-14T04:39:43.561308+00:00",
+      "completed_at": "2026-12-14T04:40:32.643753+00:00",
+      "execution_mode": "deterministic"
+    },
+    {
+      "attempt_id": "combined-development-reg-concurrent-transition-candidate",
+      "case_id": "reg-concurrent-transition",
+      "side": "candidate",
+      "package_id": "0.1.5+bc8c62f79db7d5b00c9ba54b4e2fc13c428e1190e4556ada41860e8af786d3a4",
+      "status": "passed",
+      "evidence_label": "deterministic",
+      "conditions": {
+        "model": "kimi-code-host-default",
+        "input_sha256": "fa74834812d4e366a2df9b0365a8a31012473ee92dfcced69207e58e34f0c499",
+        "config_sha256": "b1393952088e8417283b00bfbb75be0e1b42298c67357eba6351b3a256bbc7b6",
+        "budget_sha256": "c1fc9142b1fae11443e2ac4bf4b3caac84256624b49dab306207bdebe44a228b",
+        "prompt_sha256": "4b3ee68a0e50f62023702feccc67cca3260284313a5f9a89f1eb09850f2e96cb"
+      },
+      "checks": [
+        {
+          "check_id": "reg-concurrent-transition-pass-criteria",
+          "status": "passed"
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": "combined-reg-concurrent-transition-candidate-artifact",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\evo-work\\unlimited-budgets\\combined-candidate-tests.log",
+          "sha256": "ddf6227ec24ef947a944f24c5853d5b3609ab10df9ed90be90b9950c6d44c28f"
+        }
+      ],
+      "started_at": "2026-12-14T04:40:32.815662+00:00",
+      "completed_at": "2026-12-14T04:41:24.188689+00:00",
+      "execution_mode": "deterministic"
+    },
+    {
+      "attempt_id": "combined-development-reg-version-binding-baseline",
+      "case_id": "reg-version-binding",
+      "side": "baseline",
+      "package_id": "0.1.2+f0a0f221cc327e42619c2f9cd4ce1b3fef53f81186e997eca63c8b798005eeb9",
+      "status": "passed",
+      "evidence_label": "deterministic",
+      "conditions": {
+        "model": "kimi-code-host-default",
+        "input_sha256": "fa74834812d4e366a2df9b0365a8a31012473ee92dfcced69207e58e34f0c499",
+        "config_sha256": "b1393952088e8417283b00bfbb75be0e1b42298c67357eba6351b3a256bbc7b6",
+        "budget_sha256": "c1fc9142b1fae11443e2ac4bf4b3caac84256624b49dab306207bdebe44a228b",
+        "prompt_sha256": "4b3ee68a0e50f62023702feccc67cca3260284313a5f9a89f1eb09850f2e96cb"
+      },
+      "checks": [
+        {
+          "check_id": "reg-version-binding-pass-criteria",
+          "status": "passed"
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": "combined-reg-version-binding-baseline-artifact",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\evo-work\\unlimited-budgets\\combined-baseline-tests.log",
+          "sha256": "d0e4cebbd87932b954ab1c80fe5dc4c4c7141fbbc7d6b6cc9322d371c2a3ccff"
+        }
+      ],
+      "started_at": "2026-12-14T04:39:43.561308+00:00",
+      "completed_at": "2026-12-14T04:40:32.643753+00:00",
+      "execution_mode": "deterministic"
+    },
+    {
+      "attempt_id": "combined-development-reg-version-binding-candidate",
+      "case_id": "reg-version-binding",
+      "side": "candidate",
+      "package_id": "0.1.5+bc8c62f79db7d5b00c9ba54b4e2fc13c428e1190e4556ada41860e8af786d3a4",
+      "status": "passed",
+      "evidence_label": "deterministic",
+      "conditions": {
+        "model": "kimi-code-host-default",
+        "input_sha256": "fa74834812d4e366a2df9b0365a8a31012473ee92dfcced69207e58e34f0c499",
+        "config_sha256": "b1393952088e8417283b00bfbb75be0e1b42298c67357eba6351b3a256bbc7b6",
+        "budget_sha256": "c1fc9142b1fae11443e2ac4bf4b3caac84256624b49dab306207bdebe44a228b",
+        "prompt_sha256": "4b3ee68a0e50f62023702feccc67cca3260284313a5f9a89f1eb09850f2e96cb"
+      },
+      "checks": [
+        {
+          "check_id": "reg-version-binding-pass-criteria",
+          "status": "passed"
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": "combined-reg-version-binding-candidate-artifact",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\evo-work\\unlimited-budgets\\combined-candidate-tests.log",
+          "sha256": "ddf6227ec24ef947a944f24c5853d5b3609ab10df9ed90be90b9950c6d44c28f"
+        }
+      ],
+      "started_at": "2026-12-14T04:40:32.815662+00:00",
+      "completed_at": "2026-12-14T04:41:24.188689+00:00",
+      "execution_mode": "deterministic"
+    },
+    {
+      "attempt_id": "combined-development-reg-final-package-and-conclusion-baseline",
+      "case_id": "reg-final-package-and-conclusion",
+      "side": "baseline",
+      "package_id": "0.1.2+f0a0f221cc327e42619c2f9cd4ce1b3fef53f81186e997eca63c8b798005eeb9",
+      "status": "passed",
+      "evidence_label": "deterministic",
+      "conditions": {
+        "model": "kimi-code-host-default",
+        "input_sha256": "fa74834812d4e366a2df9b0365a8a31012473ee92dfcced69207e58e34f0c499",
+        "config_sha256": "b1393952088e8417283b00bfbb75be0e1b42298c67357eba6351b3a256bbc7b6",
+        "budget_sha256": "c1fc9142b1fae11443e2ac4bf4b3caac84256624b49dab306207bdebe44a228b",
+        "prompt_sha256": "4b3ee68a0e50f62023702feccc67cca3260284313a5f9a89f1eb09850f2e96cb"
+      },
+      "checks": [
+        {
+          "check_id": "reg-final-package-and-conclusion-pass-criteria",
+          "status": "passed"
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": "combined-reg-final-package-and-conclusion-baseline-artifact",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\evo-work\\unlimited-budgets\\combined-baseline-tests.log",
+          "sha256": "d0e4cebbd87932b954ab1c80fe5dc4c4c7141fbbc7d6b6cc9322d371c2a3ccff"
+        }
+      ],
+      "started_at": "2026-12-14T04:39:43.561308+00:00",
+      "completed_at": "2026-12-14T04:40:32.643753+00:00",
+      "execution_mode": "deterministic"
+    },
+    {
+      "attempt_id": "combined-development-reg-final-package-and-conclusion-candidate",
+      "case_id": "reg-final-package-and-conclusion",
+      "side": "candidate",
+      "package_id": "0.1.5+bc8c62f79db7d5b00c9ba54b4e2fc13c428e1190e4556ada41860e8af786d3a4",
+      "status": "passed",
+      "evidence_label": "deterministic",
+      "conditions": {
+        "model": "kimi-code-host-default",
+        "input_sha256": "fa74834812d4e366a2df9b0365a8a31012473ee92dfcced69207e58e34f0c499",
+        "config_sha256": "b1393952088e8417283b00bfbb75be0e1b42298c67357eba6351b3a256bbc7b6",
+        "budget_sha256": "c1fc9142b1fae11443e2ac4bf4b3caac84256624b49dab306207bdebe44a228b",
+        "prompt_sha256": "4b3ee68a0e50f62023702feccc67cca3260284313a5f9a89f1eb09850f2e96cb"
+      },
+      "checks": [
+        {
+          "check_id": "reg-final-package-and-conclusion-pass-criteria",
+          "status": "passed"
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": "combined-reg-final-package-and-conclusion-candidate-artifact",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\evo-work\\unlimited-budgets\\combined-candidate-tests.log",
+          "sha256": "ddf6227ec24ef947a944f24c5853d5b3609ab10df9ed90be90b9950c6d44c28f"
+        }
+      ],
+      "started_at": "2026-12-14T04:40:32.815662+00:00",
+      "completed_at": "2026-12-14T04:41:24.188689+00:00",
+      "execution_mode": "deterministic"
+    },
+    {
+      "attempt_id": "combined-development-reg-fixture-mutation-baseline",
+      "case_id": "reg-fixture-mutation",
+      "side": "baseline",
+      "package_id": "0.1.2+f0a0f221cc327e42619c2f9cd4ce1b3fef53f81186e997eca63c8b798005eeb9",
+      "status": "passed",
+      "evidence_label": "deterministic",
+      "conditions": {
+        "model": "kimi-code-host-default",
+        "input_sha256": "fa74834812d4e366a2df9b0365a8a31012473ee92dfcced69207e58e34f0c499",
+        "config_sha256": "b1393952088e8417283b00bfbb75be0e1b42298c67357eba6351b3a256bbc7b6",
+        "budget_sha256": "c1fc9142b1fae11443e2ac4bf4b3caac84256624b49dab306207bdebe44a228b",
+        "prompt_sha256": "4b3ee68a0e50f62023702feccc67cca3260284313a5f9a89f1eb09850f2e96cb"
+      },
+      "checks": [
+        {
+          "check_id": "reg-fixture-mutation-pass-criteria",
+          "status": "passed"
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": "combined-reg-fixture-mutation-baseline-artifact",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\evo-work\\unlimited-budgets\\combined-baseline-tests.log",
+          "sha256": "d0e4cebbd87932b954ab1c80fe5dc4c4c7141fbbc7d6b6cc9322d371c2a3ccff"
+        }
+      ],
+      "started_at": "2026-12-14T04:39:43.561308+00:00",
+      "completed_at": "2026-12-14T04:40:32.643753+00:00",
+      "execution_mode": "deterministic"
+    },
+    {
+      "attempt_id": "combined-development-reg-fixture-mutation-candidate",
+      "case_id": "reg-fixture-mutation",
+      "side": "candidate",
+      "package_id": "0.1.5+bc8c62f79db7d5b00c9ba54b4e2fc13c428e1190e4556ada41860e8af786d3a4",
+      "status": "passed",
+      "evidence_label": "deterministic",
+      "conditions": {
+        "model": "kimi-code-host-default",
+        "input_sha256": "fa74834812d4e366a2df9b0365a8a31012473ee92dfcced69207e58e34f0c499",
+        "config_sha256": "b1393952088e8417283b00bfbb75be0e1b42298c67357eba6351b3a256bbc7b6",
+        "budget_sha256": "c1fc9142b1fae11443e2ac4bf4b3caac84256624b49dab306207bdebe44a228b",
+        "prompt_sha256": "4b3ee68a0e50f62023702feccc67cca3260284313a5f9a89f1eb09850f2e96cb"
+      },
+      "checks": [
+        {
+          "check_id": "reg-fixture-mutation-pass-criteria",
+          "status": "passed"
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": "combined-reg-fixture-mutation-candidate-artifact",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\evo-work\\unlimited-budgets\\combined-candidate-tests.log",
+          "sha256": "ddf6227ec24ef947a944f24c5853d5b3609ab10df9ed90be90b9950c6d44c28f"
+        }
+      ],
+      "started_at": "2026-12-14T04:40:32.815662+00:00",
+      "completed_at": "2026-12-14T04:41:24.188689+00:00",
+      "execution_mode": "deterministic"
+    },
+    {
+      "attempt_id": "combined-development-reg-start-evo-isolation-baseline",
+      "case_id": "reg-start-evo-isolation",
+      "side": "baseline",
+      "package_id": "0.1.2+f0a0f221cc327e42619c2f9cd4ce1b3fef53f81186e997eca63c8b798005eeb9",
+      "status": "passed",
+      "evidence_label": "deterministic",
+      "conditions": {
+        "model": "kimi-code-host-default",
+        "input_sha256": "fa74834812d4e366a2df9b0365a8a31012473ee92dfcced69207e58e34f0c499",
+        "config_sha256": "b1393952088e8417283b00bfbb75be0e1b42298c67357eba6351b3a256bbc7b6",
+        "budget_sha256": "c1fc9142b1fae11443e2ac4bf4b3caac84256624b49dab306207bdebe44a228b",
+        "prompt_sha256": "4b3ee68a0e50f62023702feccc67cca3260284313a5f9a89f1eb09850f2e96cb"
+      },
+      "checks": [
+        {
+          "check_id": "reg-start-evo-isolation-pass-criteria",
+          "status": "passed"
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": "combined-reg-start-evo-isolation-baseline-artifact",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\evo-work\\unlimited-budgets\\combined-baseline-tests.log",
+          "sha256": "d0e4cebbd87932b954ab1c80fe5dc4c4c7141fbbc7d6b6cc9322d371c2a3ccff"
+        }
+      ],
+      "started_at": "2026-12-14T04:39:43.561308+00:00",
+      "completed_at": "2026-12-14T04:40:32.643753+00:00",
+      "execution_mode": "deterministic"
+    },
+    {
+      "attempt_id": "combined-development-reg-start-evo-isolation-candidate",
+      "case_id": "reg-start-evo-isolation",
+      "side": "candidate",
+      "package_id": "0.1.5+bc8c62f79db7d5b00c9ba54b4e2fc13c428e1190e4556ada41860e8af786d3a4",
+      "status": "passed",
+      "evidence_label": "deterministic",
+      "conditions": {
+        "model": "kimi-code-host-default",
+        "input_sha256": "fa74834812d4e366a2df9b0365a8a31012473ee92dfcced69207e58e34f0c499",
+        "config_sha256": "b1393952088e8417283b00bfbb75be0e1b42298c67357eba6351b3a256bbc7b6",
+        "budget_sha256": "c1fc9142b1fae11443e2ac4bf4b3caac84256624b49dab306207bdebe44a228b",
+        "prompt_sha256": "4b3ee68a0e50f62023702feccc67cca3260284313a5f9a89f1eb09850f2e96cb"
+      },
+      "checks": [
+        {
+          "check_id": "reg-start-evo-isolation-pass-criteria",
+          "status": "passed"
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": "combined-reg-start-evo-isolation-candidate-artifact",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\evo-work\\unlimited-budgets\\combined-candidate-tests.log",
+          "sha256": "ddf6227ec24ef947a944f24c5853d5b3609ab10df9ed90be90b9950c6d44c28f"
+        }
+      ],
+      "started_at": "2026-12-14T04:40:32.815662+00:00",
+      "completed_at": "2026-12-14T04:41:24.188689+00:00",
+      "execution_mode": "deterministic"
+    },
+    {
+      "attempt_id": "combined-development-reg-evo-gates-baseline",
+      "case_id": "reg-evo-gates",
+      "side": "baseline",
+      "package_id": "0.1.2+f0a0f221cc327e42619c2f9cd4ce1b3fef53f81186e997eca63c8b798005eeb9",
+      "status": "passed",
+      "evidence_label": "deterministic",
+      "conditions": {
+        "model": "kimi-code-host-default",
+        "input_sha256": "fa74834812d4e366a2df9b0365a8a31012473ee92dfcced69207e58e34f0c499",
+        "config_sha256": "b1393952088e8417283b00bfbb75be0e1b42298c67357eba6351b3a256bbc7b6",
+        "budget_sha256": "c1fc9142b1fae11443e2ac4bf4b3caac84256624b49dab306207bdebe44a228b",
+        "prompt_sha256": "4b3ee68a0e50f62023702feccc67cca3260284313a5f9a89f1eb09850f2e96cb"
+      },
+      "checks": [
+        {
+          "check_id": "reg-evo-gates-pass-criteria",
+          "status": "passed"
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": "combined-reg-evo-gates-baseline-artifact",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\evo-work\\unlimited-budgets\\combined-baseline-tests.log",
+          "sha256": "d0e4cebbd87932b954ab1c80fe5dc4c4c7141fbbc7d6b6cc9322d371c2a3ccff"
+        }
+      ],
+      "started_at": "2026-12-14T04:39:43.561308+00:00",
+      "completed_at": "2026-12-14T04:40:32.643753+00:00",
+      "execution_mode": "deterministic"
+    },
+    {
+      "attempt_id": "combined-development-reg-evo-gates-candidate",
+      "case_id": "reg-evo-gates",
+      "side": "candidate",
+      "package_id": "0.1.5+bc8c62f79db7d5b00c9ba54b4e2fc13c428e1190e4556ada41860e8af786d3a4",
+      "status": "passed",
+      "evidence_label": "deterministic",
+      "conditions": {
+        "model": "kimi-code-host-default",
+        "input_sha256": "fa74834812d4e366a2df9b0365a8a31012473ee92dfcced69207e58e34f0c499",
+        "config_sha256": "b1393952088e8417283b00bfbb75be0e1b42298c67357eba6351b3a256bbc7b6",
+        "budget_sha256": "c1fc9142b1fae11443e2ac4bf4b3caac84256624b49dab306207bdebe44a228b",
+        "prompt_sha256": "4b3ee68a0e50f62023702feccc67cca3260284313a5f9a89f1eb09850f2e96cb"
+      },
+      "checks": [
+        {
+          "check_id": "reg-evo-gates-pass-criteria",
+          "status": "passed"
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": "combined-reg-evo-gates-candidate-artifact",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\evo-work\\unlimited-budgets\\combined-candidate-tests.log",
+          "sha256": "ddf6227ec24ef947a944f24c5853d5b3609ab10df9ed90be90b9950c6d44c28f"
+        }
+      ],
+      "started_at": "2026-12-14T04:40:32.815662+00:00",
+      "completed_at": "2026-12-14T04:41:24.188689+00:00",
+      "execution_mode": "deterministic"
+    },
+    {
+      "attempt_id": "combined-development-dev-evaluation-set-usage-v2-baseline",
+      "case_id": "dev-evaluation-set-usage-v2",
+      "side": "baseline",
+      "package_id": "0.1.2+f0a0f221cc327e42619c2f9cd4ce1b3fef53f81186e997eca63c8b798005eeb9",
+      "status": "failed",
+      "evidence_label": "deterministic",
+      "conditions": {
+        "model": "kimi-code-host-default",
+        "input_sha256": "fa74834812d4e366a2df9b0365a8a31012473ee92dfcced69207e58e34f0c499",
+        "config_sha256": "b1393952088e8417283b00bfbb75be0e1b42298c67357eba6351b3a256bbc7b6",
+        "budget_sha256": "c1fc9142b1fae11443e2ac4bf4b3caac84256624b49dab306207bdebe44a228b",
+        "prompt_sha256": "4b3ee68a0e50f62023702feccc67cca3260284313a5f9a89f1eb09850f2e96cb"
+      },
+      "checks": [
+        {
+          "check_id": "dev-evaluation-set-usage-v2-pass-criteria",
+          "status": "failed"
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": "combined-dev-evaluation-set-usage-v2-baseline-artifact",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\evo-work\\unlimited-budgets\\combined-baseline-tests.log",
+          "sha256": "d0e4cebbd87932b954ab1c80fe5dc4c4c7141fbbc7d6b6cc9322d371c2a3ccff"
+        }
+      ],
+      "started_at": "2026-12-14T04:39:43.561308+00:00",
+      "completed_at": "2026-12-14T04:40:32.643753+00:00",
+      "execution_mode": "deterministic"
+    },
+    {
+      "attempt_id": "combined-development-dev-evaluation-set-usage-v2-candidate",
+      "case_id": "dev-evaluation-set-usage-v2",
+      "side": "candidate",
+      "package_id": "0.1.5+bc8c62f79db7d5b00c9ba54b4e2fc13c428e1190e4556ada41860e8af786d3a4",
+      "status": "passed",
+      "evidence_label": "deterministic",
+      "conditions": {
+        "model": "kimi-code-host-default",
+        "input_sha256": "fa74834812d4e366a2df9b0365a8a31012473ee92dfcced69207e58e34f0c499",
+        "config_sha256": "b1393952088e8417283b00bfbb75be0e1b42298c67357eba6351b3a256bbc7b6",
+        "budget_sha256": "c1fc9142b1fae11443e2ac4bf4b3caac84256624b49dab306207bdebe44a228b",
+        "prompt_sha256": "4b3ee68a0e50f62023702feccc67cca3260284313a5f9a89f1eb09850f2e96cb"
+      },
+      "checks": [
+        {
+          "check_id": "dev-evaluation-set-usage-v2-pass-criteria",
+          "status": "passed"
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": "combined-dev-evaluation-set-usage-v2-candidate-artifact",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\evo-work\\unlimited-budgets\\combined-candidate-tests.log",
+          "sha256": "ddf6227ec24ef947a944f24c5853d5b3609ab10df9ed90be90b9950c6d44c28f"
+        }
+      ],
+      "started_at": "2026-12-14T04:40:32.815662+00:00",
+      "completed_at": "2026-12-14T04:41:24.188689+00:00",
+      "execution_mode": "deterministic"
+    }
+  ]
+}

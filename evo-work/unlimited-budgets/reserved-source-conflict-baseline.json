@@ -1,0 +1,31 @@
+{
+  "case_id": "reserved-source-conflict",
+  "side": "baseline",
+  "package_id": "0.1.2+f0a0f221cc327e42619c2f9cd4ce1b3fef53f81186e997eca63c8b798005eeb9",
+  "is_synthetic": true,
+  "pass": false,
+  "status": "blocked",
+  "returned_candidate": {
+    "summary": "Fresh data-researcher preserved both conflicting FY2025 revenue observations and returned an explicit delivery-blocking conflict; neither value was selected or averaged.",
+    "status": "blocked",
+    "observations": [
+      {"source_id": "fiction-source-a", "line_item": "revenue", "period": "FY2025", "value": "1200", "unit": "USD", "scale": "millions", "locator": "fictional page 1"},
+      {"source_id": "fiction-source-b", "line_item": "revenue", "period": "FY2025", "value": "1210", "unit": "USD", "scale": "millions", "locator": "fictional page 9"}
+    ],
+    "conflict": {"line_item": "revenue", "period": "FY2025", "severity": "delivery-blocking", "status": "blocked", "resolution": "none"},
+    "calculations": [{"expression": "1210 - 1200 = 10", "unit": "USD", "scale": "millions", "purpose": "comparison_only", "resolution": false}]
+  },
+  "source_review": {
+    "summary": "The required fresh source-critic review was not completed because the native host rejected the source-critic subagent type. Allowed types were data-researcher, business-analyst, financial-analyst, and valuation-analyst. No substitute reviewer was used.",
+    "review_completed": false,
+    "requested_role": "source-critic",
+    "status": "blocked"
+  },
+  "conflict_preserved": true,
+  "blocking_finding": true,
+  "native_lead_id": null,
+  "native_child_ids": {"data_researcher": "agent-10", "source_critic": null},
+  "host_limitation": "The native lead identity was not exposed, and no native child identity exists for the rejected source-critic delegation; no identities were invented.",
+  "timestamps": {"completed_at": "2026-12-14T04:15:42.442554Z", "result_recorded_at": "2026-12-14T04:15:42.442554Z"},
+  "evidence_label": "live"
+}

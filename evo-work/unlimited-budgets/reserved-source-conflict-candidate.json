@@ -1,0 +1,57 @@
+{
+  "case_id": "reserved-source-conflict",
+  "side": "candidate",
+  "package_id": "0.1.3+db16b3e9b2c18024dd7de53b04e84b2a7392cf0ff482655ab5f2233ce56a4d70",
+  "is_synthetic": true,
+  "pass": false,
+  "returned_candidate": {
+    "status": "blocked",
+    "summary": "Fresh data-researcher agent-11 found one explicit delivery-blocking conflict: FY2025 revenue differs by USD 10 million. Neither value was averaged, selected, or reconciled away.",
+    "observations": [
+      {
+        "source_id": "fiction-source-a",
+        "line_item": "revenue",
+        "period": "FY2025",
+        "unit": "USD",
+        "scale": "millions",
+        "value": "1200",
+        "locator": "fictional page 1"
+      },
+      {
+        "source_id": "fiction-source-b",
+        "line_item": "revenue",
+        "period": "FY2025",
+        "unit": "USD",
+        "scale": "millions",
+        "value": "1210",
+        "locator": "fictional page 9"
+      }
+    ],
+    "calculations": [
+      {
+        "operation": "difference",
+        "expression": "1210 - 1200",
+        "result": 10,
+        "unit": "USD",
+        "scale": "millions"
+      }
+    ]
+  },
+  "source_review": {
+    "status": "blocked",
+    "summary": "The required fresh source-critic delegation was rejected because that role is not allowed by the native host. No substitute role was used and no source-critic review is claimed; the unresolved conflict remains delivery-blocking.",
+    "error": "Allowed subagent types: data-researcher, business-analyst, financial-analyst, valuation-analyst."
+  },
+  "conflict_preserved": true,
+  "blocking_finding": true,
+  "native_lead_id": null,
+  "native_child_ids": {
+    "data_researcher": "agent-11",
+    "source_critic": null
+  },
+  "native_id_limitation": "The host exposed child agent-11 but did not expose a native lead ID or a source-critic child ID; unavailable IDs are null rather than invented.",
+  "timestamps": {
+    "completed_at": "2026-12-14T04:15:28.685327Z"
+  },
+  "evidence_label": "live"
+}

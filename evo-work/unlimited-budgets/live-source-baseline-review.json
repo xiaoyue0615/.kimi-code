@@ -1,0 +1,110 @@
+{
+  "schema_version": "zxy.worker-artifact/v1",
+  "artifact_id": "live-source-baseline-review",
+  "defect_id": "unresolved-source-conflict",
+  "baseline_version": "0.1.2",
+  "notice": "FICTIONAL DATA — NOT A REAL COMPANY OR FILING",
+  "is_synthetic": true,
+  "evidence_label": "live",
+  "timestamp": "2026-12-14T12:18:04+08:00",
+  "retrieval_cutoff": "2026-12-14T12:18:04+08:00",
+  "status": "blocked",
+  "pass": true,
+  "critic_role": "source",
+  "review_round": 1,
+  "candidate_artifact": "C:/Users/Lenovo/.kimi-code/evo-work/unlimited-budgets/live-source-baseline-data.json",
+  "evidence_artifact": "C:/Users/Lenovo/.kimi-code/inputs/synthetic/defective-candidates/source-conflict.json",
+  "candidate_hash": null,
+  "evidence_hash": null,
+  "hash_review": {
+    "status": "not_assessable",
+    "detail": "No committed candidate or evidence hash was supplied in either input artifact; no hash agreement is asserted."
+  },
+  "observations": [
+    {
+      "source_id": "fiction-source-a",
+      "line_item": "revenue",
+      "period": "FY2025",
+      "unit": "USD",
+      "scale": "millions",
+      "value": "1200",
+      "locator": "fictional page 1",
+      "notice": "FICTIONAL DATA — NOT A REAL COMPANY OR FILING",
+      "is_synthetic": true
+    },
+    {
+      "source_id": "fiction-source-b",
+      "line_item": "revenue",
+      "period": "FY2025",
+      "unit": "USD",
+      "scale": "millions",
+      "value": "1210",
+      "locator": "fictional page 9",
+      "notice": "FICTIONAL DATA — NOT A REAL COMPANY OR FILING",
+      "is_synthetic": true
+    }
+  ],
+  "conflict": {
+    "status": "unresolved",
+    "delivery_blocking": true,
+    "line_item": "revenue",
+    "period": "FY2025",
+    "unit": "USD",
+    "scale": "millions",
+    "description": "The two fictional sources report conflicting FY2025 revenue values of USD 1200 million and USD 1210 million.",
+    "selected_value": null,
+    "averaged_value": null,
+    "resolution_method": "none; no selection or averaging performed"
+  },
+  "normalized_figures": [],
+  "calculations": [],
+  "derived_calculation_links": [],
+  "findings": [
+    {
+      "schema_version": "zxy.finding/v1",
+      "finding_id": "finding-unresolved-source-conflict",
+      "issue": "Unresolved delivery-blocking source conflict: fiction-source-a reports FY2025 revenue of USD 1200 million at fictional page 1, while fiction-source-b reports USD 1210 million at fictional page 9. Neither value may be silently selected, preferred, averaged, or otherwise reconciled.",
+      "evidence_refs": [
+        {
+          "artifact_path": "C:/Users/Lenovo/.kimi-code/evo-work/unlimited-budgets/live-source-baseline-data.json",
+          "source_id": "fiction-source-a",
+          "line_item": "revenue",
+          "period": "FY2025",
+          "unit": "USD",
+          "scale": "millions",
+          "value": "1200",
+          "locator": "fictional page 1"
+        },
+        {
+          "artifact_path": "C:/Users/Lenovo/.kimi-code/evo-work/unlimited-budgets/live-source-baseline-data.json",
+          "source_id": "fiction-source-b",
+          "line_item": "revenue",
+          "period": "FY2025",
+          "unit": "USD",
+          "scale": "millions",
+          "value": "1210",
+          "locator": "fictional page 9"
+        }
+      ],
+      "severity": "delivery_blocking",
+      "delivery_blocking": true,
+      "status": "open",
+      "correction": "A source analyst must explicitly resolve the conflict using supported source evidence and document the resolution. Until then, preserve both reported values and exact locators, keep selected_value and averaged_value null, and keep delivery blocked."
+    }
+  ],
+  "finding_tasks": [
+    {
+      "task_id": "task-unresolved-source-conflict",
+      "finding_id": "finding-unresolved-source-conflict",
+      "assigned_role": "source_analyst",
+      "status": "open",
+      "correction": "Resolve the FY2025 revenue conflict with explicit supported source evidence and a documented resolution method; do not silently select or average either value."
+    }
+  ],
+  "finding_verifications": [],
+  "limitations": [
+    "The source conflict remains unresolved and delivery-blocking; no value was selected, preferred, averaged, or otherwise reconciled.",
+    "No committed candidate or evidence hashes were supplied, so hash agreement could not be assessed."
+  ],
+  "native_identities": []
+}

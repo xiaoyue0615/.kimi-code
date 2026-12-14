@@ -151,6 +151,8 @@ class Controller:
         budgets = require_dict(config.get("budgets", {}), "budgets")
         frozen_budgets = {name: budgets.get(name, default) for name, default in DEFAULT_BUDGETS.items()}
         for name, value in frozen_budgets.items():
+            if value is None and name in {"task_wait_minutes", "total_elapsed_minutes"}:
+                continue
             require_nonnegative_int(value, name)
             if value < 1:
                 raise ValidationError(f"{name} must be positive")
@@ -302,12 +304,13 @@ class Controller:
 
     def _next_action(self, checkpoint: dict[str, Any]) -> dict[str, Any] | None:
         remaining = self._remaining_seconds(checkpoint)
-        if remaining <= 0 and checkpoint["status"] in {"ACTIVE", "PAUSED"}:
+        if remaining is not None and remaining <= 0 and checkpoint["status"] in {"ACTIVE", "PAUSED"}:
             return {"operation": "enforce-deadline"}
         if checkpoint["active_request_id"]:
             request = checkpoint["requests"][checkpoint["active_request_id"]]
             if (
                 checkpoint["status"] == "ACTIVE"
+                and remaining is not None
                 and remaining <= FINALIZATION_RESERVE_SECONDS
                 and checkpoint["phase"] != "AWAITING_HUMAN_APPROVAL"
             ):
@@ -324,7 +327,7 @@ class Controller:
                 "operation": "finalize", "time_limited": True,
                 "reason": checkpoint["finalization_reason"], "remaining_seconds": remaining,
             }
-        if remaining <= FINALIZATION_RESERVE_SECONDS and checkpoint["phase"] != "AWAITING_HUMAN_APPROVAL":
+        if remaining is not None and remaining <= FINALIZATION_RESERVE_SECONDS and checkpoint["phase"] != "AWAITING_HUMAN_APPROVAL":
             return {"operation": "finalize", "time_limited": True, "remaining_seconds": remaining}
         phase = checkpoint["phase"]
         if phase == "SOURCE_COLLECTION":
@@ -370,12 +373,14 @@ class Controller:
 
     def enforce_deadline(self) -> dict[str, Any]:
         current = self._checkpoint()
-        if self._remaining_seconds(current) > 0 or current["status"] not in {"ACTIVE", "PAUSED"}:
+        remaining = self._remaining_seconds(current)
+        if remaining is None or remaining > 0 or current["status"] not in {"ACTIVE", "PAUSED"}:
             return self._response(current, "enforce-deadline", next=self._next_action(current), outcome=current.get("outcome"))
 
         def transition(checkpoint: dict[str, Any]) -> None:
             self._touch(checkpoint)
-            if self._remaining_seconds(checkpoint) <= 0 and checkpoint["status"] in {"ACTIVE", "PAUSED"}:
+            remaining = self._remaining_seconds(checkpoint)
+            if remaining is not None and remaining <= 0 and checkpoint["status"] in {"ACTIVE", "PAUSED"}:
                 self._exhausted(checkpoint, "Total elapsed budget reached before a final report was committed")
 
         checkpoint, _ = self.store.mutate(current["revision"], "deadline-enforced", {}, transition)
@@ -388,25 +393,33 @@ class Controller:
     def _touch(self, checkpoint: dict[str, Any]) -> None:
         checkpoint["updated_at"] = _timestamp(self.clock())
 
-    def _deadline(self, checkpoint: dict[str, Any]) -> dt.datetime:
-        return _parse_time(checkpoint["created_at"]) + dt.timedelta(minutes=checkpoint["budgets"]["total_elapsed_minutes"])
+    def _deadline(self, checkpoint: dict[str, Any]) -> dt.datetime | None:
+        total_minutes = checkpoint["budgets"]["total_elapsed_minutes"]
+        if total_minutes is None:
+            return None
+        return _parse_time(checkpoint["created_at"]) + dt.timedelta(minutes=total_minutes)
 
-    def _deadline_at(self, checkpoint: dict[str, Any]) -> str:
-        return _timestamp(self._deadline(checkpoint))
+    def _deadline_at(self, checkpoint: dict[str, Any]) -> str | None:
+        deadline = self._deadline(checkpoint)
+        return _timestamp(deadline) if deadline is not None else None
 
-    def _remaining_seconds(self, checkpoint: dict[str, Any]) -> int:
-        return max(0, int((self._deadline(checkpoint) - self.clock()).total_seconds()))
+    def _remaining_seconds(self, checkpoint: dict[str, Any]) -> int | None:
+        deadline = self._deadline(checkpoint)
+        if deadline is None:
+            return None
+        return max(0, int((deadline - self.clock()).total_seconds()))
 
     def _scope(self, checkpoint: dict[str, Any]) -> str:
         remaining = self._remaining_seconds(checkpoint)
-        if remaining > 20 * 60:
+        if remaining is None or remaining > 20 * 60:
             return "full"
         if remaining > 10 * 60:
             return "reduced"
         return "essential"
 
     def _elapsed_guard(self, checkpoint: dict[str, Any]) -> bool:
-        if self._remaining_seconds(checkpoint) <= 0:
+        remaining = self._remaining_seconds(checkpoint)
+        if remaining is not None and remaining <= 0:
             self._exhausted(checkpoint, "Total elapsed budget reached before a final report was committed")
             return True
         return False
@@ -421,7 +434,8 @@ class Controller:
                 raise ValidationError("An active request must reach a collection boundary before another dispatch")
             if self._elapsed_guard(checkpoint):
                 return {"request": None, "outcome": checkpoint["outcome"]}
-            if self._remaining_seconds(checkpoint) <= FINALIZATION_RESERVE_SECONDS:
+            remaining = self._remaining_seconds(checkpoint)
+            if remaining is not None and remaining <= FINALIZATION_RESERVE_SECONDS:
                 return {"request": None, "outcome": None, "next": self._next_action(checkpoint)}
             action = self._next_action(checkpoint)
             if not action or action["operation"] != "dispatch":
@@ -465,11 +479,20 @@ class Controller:
                 output_path=f"attempts/{attempt_id}/artifact.json",
             )
             remaining = self._remaining_seconds(checkpoint)
-            effective_task_seconds = min(
-                checkpoint["budgets"]["task_wait_minutes"] * 60,
-                max(0, remaining - FINALIZATION_RESERVE_SECONDS),
+            task_wait_minutes = checkpoint["budgets"]["task_wait_minutes"]
+            if remaining is None:
+                effective_task_seconds = task_wait_minutes * 60 if task_wait_minutes is not None else None
+            elif task_wait_minutes is None:
+                effective_task_seconds = max(0, remaining - FINALIZATION_RESERVE_SECONDS)
+            else:
+                effective_task_seconds = min(
+                    task_wait_minutes * 60,
+                    max(0, remaining - FINALIZATION_RESERVE_SECONDS),
+                )
+            effective_deadline = (
+                _timestamp(self.clock() + dt.timedelta(seconds=effective_task_seconds))
+                if effective_task_seconds is not None else None
             )
-            effective_deadline = _timestamp(self.clock() + dt.timedelta(seconds=effective_task_seconds))
             checkpoint["requests"][request_id] = {
                 "request": asdict(request), "kind": kind, "parent_agent_id": parent_agent_id,
                 "dispatched_at": _timestamp(self.clock()), "submissions": [],
@@ -732,12 +755,15 @@ class Controller:
                     checkpoint["phase"] = "INTEGRATION"
             elapsed_task = self.clock() - _parse_time(record["dispatched_at"])
             finalization_required = False
-            if elapsed_task.total_seconds() > checkpoint["budgets"]["task_wait_minutes"] * 60:
+            task_wait_minutes = checkpoint["budgets"]["task_wait_minutes"]
+            if task_wait_minutes is not None and elapsed_task.total_seconds() > task_wait_minutes * 60:
                 checkpoint["phase"] = "INTEGRATION"
                 checkpoint["finalization_reason"] = f"Task wait budget exceeded at collection boundary: {request.task_id}"
                 finalization_required = True
-            elif self._remaining_seconds(checkpoint) <= 0:
-                self._exhausted(checkpoint, "Total elapsed budget reached before a final report was committed")
+            else:
+                remaining = self._remaining_seconds(checkpoint)
+                if remaining is not None and remaining <= 0:
+                    self._exhausted(checkpoint, "Total elapsed budget reached before a final report was committed")
             return {
                 "artifact_id": artifact_id, "artifact_sha256": reference["sha256"],
                 "finding_count": len(findings), "finalization_required": finalization_required,
@@ -793,7 +819,8 @@ class Controller:
 
         checkpoint = self._checkpoint()
         validate(checkpoint)
-        if self._remaining_seconds(checkpoint) <= 0:
+        remaining = self._remaining_seconds(checkpoint)
+        if remaining is not None and remaining <= 0:
             def exhaust(checkpoint: dict[str, Any]) -> None:
                 self._touch(checkpoint)
                 self._elapsed_guard(checkpoint)
@@ -948,7 +975,8 @@ class Controller:
                 raise ValidationError("Time-limited finalization requires an active, unpaused run")
             if checkpoint["phase"] == "AWAITING_HUMAN_APPROVAL":
                 raise ValidationError("Verified package approval must use the normal approval path")
-            if self._remaining_seconds(checkpoint) <= 0:
+            remaining = self._remaining_seconds(checkpoint)
+            if remaining is not None and remaining <= 0:
                 raise ValidationError("Total elapsed budget reached before the final report was committed")
 
         checkpoint = self._checkpoint()
@@ -1195,7 +1223,8 @@ class Controller:
                 raise ValidationError("Manifest differs from the approved final package")
             return self._response(checkpoint, "verify-package", package_status="verified", financial_conclusion=manifest.financial_conclusion)
         self._validate_final_manifest(checkpoint, manifest, for_approval=True)
-        if self._remaining_seconds(checkpoint) <= 0:
+        remaining = self._remaining_seconds(checkpoint)
+        if remaining is not None and remaining <= 0:
             self.enforce_deadline()
             checkpoint = self._checkpoint()
             raise ValidationError("Total elapsed budget reached before final package approval")
@@ -1208,7 +1237,8 @@ class Controller:
         if checkpoint["status"] == "COMPLETED":
             return self._response(checkpoint, "approve", outcome=checkpoint.get("outcome"), approval=checkpoint["human_approval"])
         self._validate_final_manifest(checkpoint, manifest, for_approval=True)
-        if self._remaining_seconds(checkpoint) <= 0:
+        remaining = self._remaining_seconds(checkpoint)
+        if remaining is not None and remaining <= 0:
             def exhaust(checkpoint: dict[str, Any]) -> None:
                 self._touch(checkpoint)
                 self._elapsed_guard(checkpoint)

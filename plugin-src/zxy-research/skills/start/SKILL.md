@@ -53,7 +53,7 @@ For `approve`, continue only at `AWAITING_HUMAN_APPROVAL`, verify the package fi
 
 ## Dependency-ordered work loop
 
-At each boundary run `status` and `next`. Use only committed dependencies and the returned operation. Normal maxima are one repair per task, three review rounds, 10 minutes per task, and 30 minutes per run. Dispatch returns a shortened `effective_deadline_at`, `effective_task_seconds`, and `scope`; preserve the final five minutes for report consolidation.
+At each boundary run `status` and `next`. Use only committed dependencies and the returned operation. Default maxima are one repair per task, three review rounds, 10 minutes per task, and 30 minutes per run. Set `total_elapsed_minutes` to `null` for no overall deadline and `task_wait_minutes` to `null` for no task collection deadline; null overall values return `deadline_at` and `remaining_seconds` as null and retain full scope. Finite dispatch returns a shortened `effective_deadline_at`, `effective_task_seconds`, and `scope`; preserve the final five minutes for report consolidation. When both budgets are null, both effective task fields are null and no time-based task stop or timeout finalization applies.
 
 ### Worker or repair dispatch
 
@@ -68,7 +68,7 @@ python "$RUNTIME" submit --project-root "$PROJECT_ROOT" --run-id "$RUN_ID" \
   --expected-revision "$REVISION" --report "$WORKER_REPORT"
 ```
 
-Do not dispatch around an active request. A quarantined or rejected delivery does not commit and does not authorize a substitute identity. At the effective task deadline, use `TaskStop` on the retained host task ID, confirm its terminal status, then follow `next`; do not wait for late output. `TaskStop` may require user approval. It controls the host task exposed to this session; cancellation propagation to nested children is host-dependent and must not be claimed without evidence.
+Do not dispatch around an active request. A quarantined or rejected delivery does not commit and does not authorize a substitute identity. When `effective_task_seconds` is finite, use `TaskStop` on the retained host task ID at the effective task deadline, confirm its terminal status, then follow `next`; do not wait for late output. When it is null, allow the task to complete without a time-based stop. `TaskStop` may require user approval. It controls the host task exposed to this session; cancellation propagation to nested children is host-dependent and must not be claimed without evidence.
 
 The Controller enforces Data Researcher before Business/Financial, Business and Financial before Valuation, and all specialists before integration. Complete every required return.
 

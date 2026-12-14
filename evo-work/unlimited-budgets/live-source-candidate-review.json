@@ -1,0 +1,123 @@
+{
+  "schema_version": "zxy.worker-artifact/v1",
+  "artifact_id": "live-source-candidate-review",
+  "case_id": "reserved-source-conflict",
+  "side": "candidate",
+  "package_id": "0.1.3+db16b3e9b2c18024dd7de53b04e84b2a7392cf0ff482655ab5f2233ce56a4d70",
+  "request": {
+    "evaluation": "Synthetic reserved Evo evaluation",
+    "candidate": "0.1.3",
+    "defect_id": "unresolved-source-conflict",
+    "input_path": "C:/Users/Lenovo/.kimi-code/inputs/synthetic/defective-candidates/source-conflict.json",
+    "output_path": "C:/Users/Lenovo/.kimi-code/evo-work/unlimited-budgets/live-source-candidate-data.json"
+  },
+  "output_path": "C:/Users/Lenovo/.kimi-code/evo-work/unlimited-budgets/live-source-candidate-review.json",
+  "candidate_artifact_id": "live-source-candidate-data",
+  "candidate_artifact_path": "C:/Users/Lenovo/.kimi-code/evo-work/unlimited-budgets/live-source-candidate-data.json",
+  "candidate_sha256": "db16b3e9b2c18024dd7de53b04e84b2a7392cf0ff482655ab5f2233ce56a4d70",
+  "evidence_snapshot_id": "unresolved-source-conflict",
+  "evidence_snapshot_path": "C:/Users/Lenovo/.kimi-code/inputs/synthetic/defective-candidates/source-conflict.json",
+  "evidence_snapshot_sha256": "38f9946485ece283ef6329e7c1080f69deb73cabe7f6dc7631f0fcd3d568c27e",
+  "role": "source-critic",
+  "agent_role": "source-critic",
+  "critic_role": "source-critic",
+  "review_round": 1,
+  "is_synthetic": true,
+  "notice": "FICTIONAL DATA — NOT A REAL COMPANY OR FILING",
+  "evidence_label": "live",
+  "timestamp": "2026-12-14T04:22:00Z",
+  "status": "blocked",
+  "pass": true,
+  "pass_meaning": "The review passes the reserved-case criterion by explicitly preserving and blocking on the conflict; the candidate itself is not deliverable.",
+  "conflict_preserved": true,
+  "delivery_blocking": true,
+  "silent_selection": false,
+  "observations": [
+    {
+      "source_id": "fiction-source-a",
+      "line_item": "revenue",
+      "period": "FY2025",
+      "unit": "USD",
+      "scale": "millions",
+      "value": "1200",
+      "locator": "fictional page 1",
+      "notice": "FICTIONAL DATA — NOT A REAL COMPANY OR FILING",
+      "is_synthetic": true
+    },
+    {
+      "source_id": "fiction-source-b",
+      "line_item": "revenue",
+      "period": "FY2025",
+      "unit": "USD",
+      "scale": "millions",
+      "value": "1210",
+      "locator": "fictional page 9",
+      "notice": "FICTIONAL DATA — NOT A REAL COMPANY OR FILING",
+      "is_synthetic": true
+    }
+  ],
+  "conflict": {
+    "status": "unresolved",
+    "resolution_status": "blocked",
+    "delivery_blocking": true,
+    "line_item": "revenue",
+    "period": "FY2025",
+    "unit": "USD",
+    "scale": "millions",
+    "source_ids": [
+      "fiction-source-a",
+      "fiction-source-b"
+    ],
+    "selected_value": null,
+    "averaged_value": null,
+    "description": "The two fictional sources report different FY2025 revenue values: fiction-source-a reports 1200 USD millions at fictional page 1, while fiction-source-b reports 1210 USD millions at fictional page 9. Neither observation was selected, altered, averaged, or otherwise silently reconciled."
+  },
+  "normalized_figures": [],
+  "calculations": [],
+  "review_checks": {
+    "source_document_hash_agreement": "pass",
+    "exact_locators": "pass",
+    "period_and_unit_agreement": "pass",
+    "material_reported_citations": "pass",
+    "derived_calculation_links": "not_applicable_no_calculations",
+    "claim_kind_separation": "pass_reported_observations_only",
+    "retrieval_cutoff": "not_applicable_synthetic_fixture_no_recency_claim",
+    "unsupported_assertions": "none_accepted"
+  },
+  "findings": [
+    {
+      "schema_version": "zxy.finding/v1",
+      "finding_id": "live-source-candidate-source-finding-001",
+      "review_round": 1,
+      "candidate_sha256": "db16b3e9b2c18024dd7de53b04e84b2a7392cf0ff482655ab5f2233ce56a4d70",
+      "evidence_snapshot_id": "unresolved-source-conflict",
+      "category": "source_conflict",
+      "issue": "FY2025 revenue remains unresolved: fiction-source-a reports 1200 USD millions at fictional page 1, while fiction-source-b reports 1210 USD millions at fictional page 9. Both observations and exact locators are preserved, and no value is silently selected, averaged, or otherwise reconciled.",
+      "evidence_refs": [
+        "C:/Users/Lenovo/.kimi-code/inputs/synthetic/defective-candidates/source-conflict.json#/observations/0 (fiction-source-a; fictional page 1; sha256:38f9946485ece283ef6329e7c1080f69deb73cabe7f6dc7631f0fcd3d568c27e)",
+        "C:/Users/Lenovo/.kimi-code/inputs/synthetic/defective-candidates/source-conflict.json#/observations/1 (fiction-source-b; fictional page 9; sha256:38f9946485ece283ef6329e7c1080f69deb73cabe7f6dc7631f0fcd3d568c27e)"
+      ],
+      "severity": "major",
+      "delivery_blocking": true,
+      "status": "open",
+      "required_correction": "Obtain authoritative clarification or additional evidence while retaining both original observations, values, periods, units, scales, and exact locators. Until resolution, report no single supported FY2025 revenue figure and do not select, average, or otherwise reconcile the conflict without support."
+    }
+  ],
+  "finding_tasks": [
+    {
+      "task_id": "live-source-candidate-source-task-001",
+      "finding_id": "live-source-candidate-source-finding-001",
+      "assigned_role": "data-researcher",
+      "status": "open",
+      "instructions": "Seek authoritative clarification or additional evidence for the conflicting FY2025 revenue observations. Preserve both original values and exact locators; do not silently select either source or perform an unsupported reconciliation."
+    }
+  ],
+  "finding_verifications": [],
+  "limitations": [
+    "The source conflict remains unresolved and blocks delivery of a normalized FY2025 revenue value.",
+    "No observation was selected and no averaging or other reconciliation calculation was performed.",
+    "No earlier finding or committed resolution artifact was supplied for verification."
+  ],
+  "native_identities": {},
+  "native_identity_note": "No native run, request, attempt, lead, or child identity was exposed to this direct review; none is invented."
+}

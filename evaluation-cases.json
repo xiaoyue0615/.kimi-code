@@ -65,6 +65,14 @@
       "actual_results": {"status": "pending", "attempts": []}
     },
     {
+      "case_id": "dev-unlimited-budgets", "version": "1", "split": "development", "category": "budgets", "execution_mode": "deterministic",
+      "fixtures": ["inputs/synthetic/base-company/config.json"],
+      "stimulus": "Initialize with null overall and task collection budgets, advance beyond both legacy limits, and continue the normal workflow.",
+      "expected_behavior": ["Return null overall and effective task deadlines when both budgets are unlimited.", "Keep full scope and continue after elapsed and task-time legacy limits.", "Preserve finite-budget exhaustion and all delivery gates."],
+      "pass_criteria": ["No overall EXHAUSTED transition or task-timeout finalization occurs in unlimited mode.", "Finite configurations retain their existing guards.", "Review, verification, and human approval remain mandatory."],
+      "actual_results": {"status": "pending", "attempts": []}
+    },
+    {
       "case_id": "dev-atomic-candidate-governance", "version": "1", "split": "development", "category": "evo-policy", "execution_mode": "deterministic",
       "fixtures": ["plugin-src/zxy-research/tests/resources/synthetic/base-company/config.json"],
       "stimulus": "Create one coherent seven-file candidate with a complete diff, exact path whitelist, verified evidence, and an atomic rationale.",

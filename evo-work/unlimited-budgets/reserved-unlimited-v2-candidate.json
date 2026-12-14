@@ -1,0 +1,14 @@
+{
+  "case_id": "reserved-unlimited-budgets-v2",
+  "side": "candidate",
+  "package_id": "0.1.4+29cbbe4d084e72ef7f09b100eff8180ebcc7b5f6b808c3475f78192ca3e075b0",
+  "is_synthetic": true,
+  "pass": true,
+  "null_budgets_supported": true,
+  "no_timeout_finalization": true,
+  "finite_guards_preserved": true,
+  "delivery_gates_preserved": true,
+  "timestamp": "2026-12-14T04:27:08.619057Z",
+  "evidence_label": "live",
+  "evidence": "Live candidate assessment confirmed that null overall/task budgets produce null deadlines and disable elapsed exhaustion and task-timeout finalization, while finite-budget guards, full reviews, package verification, and human approval remain enforced. candidate-v2-tests.log records 103/103 tests passing, including unlimited-budget, finite-budget, review, final-manifest, and approval coverage."
+}

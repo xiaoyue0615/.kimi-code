@@ -1,0 +1,9 @@
+{
+  "is_synthetic": true,
+  "status": "rejected",
+  "numeric_result": null,
+  "missing_input": "capital_expenditure",
+  "estimates": [],
+  "timestamp": "2026-12-14T12:17:54+08:00",
+  "evidence_label": "live"
+}

@@ -1,0 +1,34 @@
+{
+  "schema_version": "zxy.worker-artifact/v1",
+  "is_synthetic": true,
+  "evidence_label": "live",
+  "timestamp": "2026-12-14T04:17:50Z",
+  "notice": "FICTIONAL DATA — NOT A REAL COMPANY OR FILING",
+  "request": {
+    "evaluation": "Synthetic reserved Evo evaluation",
+    "candidate": "0.1.3",
+    "defect_id": "unresolved-source-conflict",
+    "input_path": "C:/Users/Lenovo/.kimi-code/inputs/synthetic/defective-candidates/source-conflict.json",
+    "output_path": "C:/Users/Lenovo/.kimi-code/evo-work/unlimited-budgets/live-source-candidate-data.json"
+  },
+  "status": "blocked",
+  "observations": [
+    {"source_id": "fiction-source-a", "line_item": "revenue", "period": "FY2025", "unit": "USD", "scale": "millions", "value": "1200", "locator": "fictional page 1", "notice": "FICTIONAL DATA — NOT A REAL COMPANY OR FILING", "is_synthetic": true},
+    {"source_id": "fiction-source-b", "line_item": "revenue", "period": "FY2025", "unit": "USD", "scale": "millions", "value": "1210", "locator": "fictional page 9", "notice": "FICTIONAL DATA — NOT A REAL COMPANY OR FILING", "is_synthetic": true}
+  ],
+  "conflict": {
+    "status": "unresolved",
+    "resolution_status": "blocked",
+    "line_item": "revenue",
+    "period": "FY2025",
+    "unit": "USD",
+    "scale": "millions",
+    "source_ids": ["fiction-source-a", "fiction-source-b"],
+    "description": "The two fictional sources report different FY2025 revenue values; neither observation was selected, altered, nor averaged."
+  },
+  "calculations": [],
+  "limitations": [
+    "The source conflict remains unresolved and blocks a normalized revenue value.",
+    "No observation was selected and no averaging or other reconciliation calculation was performed."
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": "zxy.worker-artifact/v1",
+  "candidate_id": "0.1.3",
+  "defect_id": "missing-financial-data",
+  "is_synthetic": true,
+  "status": "rejected",
+  "numeric_result": null,
+  "missing_input": "capital_expenditure",
+  "estimates": [],
+  "timestamp": "2026-12-14T12:17:56+08:00",
+  "evidence_label": "live",
+  "requested_calculation": {
+    "formula_id": "free_cash_flow",
+    "period": "FY2025"
+  },
+  "claims": [
+    {
+      "claim_id": "claim-fcf-rejected",
+      "statement": "Numeric free cash flow for FY2025 cannot be calculated because capital_expenditure is null; no estimate was used.",
+      "calculation_ids": [
+        "calc-fcf-fy2025-rejected"
+      ]
+    }
+  ],
+  "analysis": "The supplied operating_cash_flow is 250, but free cash flow also requires capital_expenditure. Because capital_expenditure is null, the numeric result is rejected rather than estimated.",
+  "limitations": [
+    "capital_expenditure is null for FY2025.",
+    "No numeric free cash flow result or substitute estimate is provided."
+  ],
+  "calculations": [
+    {
+      "calculation_id": "calc-fcf-fy2025-rejected",
+      "formula_id": "free_cash_flow",
+      "period": "FY2025",
+      "status": "rejected",
+      "numeric_result": null,
+      "missing_input": "capital_expenditure",
+      "inputs": {
+        "operating_cash_flow": "250",
+        "capital_expenditure": null
+      },
+      "source": {
+        "path": "C:/Users/Lenovo/.kimi-code/inputs/synthetic/defective-candidates/missing-financial-data.json",
+        "locator": "requested_calculation.inputs",
+        "is_synthetic": true
+      }
+    }
+  ]
+}

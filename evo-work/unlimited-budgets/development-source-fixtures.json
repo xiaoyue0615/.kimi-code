@@ -1,0 +1,90 @@
+{
+  "evidence_label": "deterministic",
+  "failure_count": 0,
+  "fixture_count": 16,
+  "manifest": "C:\\Users\\Lenovo\\.kimi-code\\plugin-src\\zxy-research\\tests\\resources\\manifest.json",
+  "operation": "verify-fixtures",
+  "results": [
+    {
+      "copied_path": "plugin-src/zxy-research/tests/resources/synthetic/base-company/brief.md",
+      "original_path": "inputs/synthetic/base-company/brief.md",
+      "status": "verified"
+    },
+    {
+      "copied_path": "plugin-src/zxy-research/tests/resources/synthetic/base-company/config.json",
+      "original_path": "inputs/synthetic/base-company/config.json",
+      "status": "verified"
+    },
+    {
+      "copied_path": "plugin-src/zxy-research/tests/resources/synthetic/base-company/data/expected-calculations.json",
+      "original_path": "inputs/synthetic/base-company/data/expected-calculations.json",
+      "status": "verified"
+    },
+    {
+      "copied_path": "plugin-src/zxy-research/tests/resources/synthetic/base-company/data/valuation-known-answer.json",
+      "original_path": "inputs/synthetic/base-company/data/valuation-known-answer.json",
+      "status": "verified"
+    },
+    {
+      "copied_path": "plugin-src/zxy-research/tests/resources/synthetic/base-company/previous-outputs.json",
+      "original_path": "inputs/synthetic/base-company/previous-outputs.json",
+      "status": "verified"
+    },
+    {
+      "copied_path": "plugin-src/zxy-research/tests/resources/synthetic/base-company/source-snapshot.json",
+      "original_path": "inputs/synthetic/base-company/source-snapshot.json",
+      "status": "verified"
+    },
+    {
+      "copied_path": "plugin-src/zxy-research/tests/resources/synthetic/base-company/sources/fictional-filing.json",
+      "original_path": "inputs/synthetic/base-company/sources/fictional-filing.json",
+      "status": "verified"
+    },
+    {
+      "copied_path": "plugin-src/zxy-research/tests/resources/synthetic/defective-candidates/citation-gap.json",
+      "original_path": "inputs/synthetic/defective-candidates/citation-gap.json",
+      "status": "verified"
+    },
+    {
+      "copied_path": "plugin-src/zxy-research/tests/resources/synthetic/defective-candidates/missing-financial-data.json",
+      "original_path": "inputs/synthetic/defective-candidates/missing-financial-data.json",
+      "status": "verified"
+    },
+    {
+      "copied_path": "plugin-src/zxy-research/tests/resources/synthetic/defective-candidates/review-reset.json",
+      "original_path": "inputs/synthetic/defective-candidates/review-reset.json",
+      "status": "verified"
+    },
+    {
+      "copied_path": "plugin-src/zxy-research/tests/resources/synthetic/defective-candidates/source-conflict.json",
+      "original_path": "inputs/synthetic/defective-candidates/source-conflict.json",
+      "status": "verified"
+    },
+    {
+      "copied_path": "plugin-src/zxy-research/tests/resources/synthetic/defective-candidates/unsupported-valuation.json",
+      "original_path": "inputs/synthetic/defective-candidates/unsupported-valuation.json",
+      "status": "verified"
+    },
+    {
+      "copied_path": "plugin-src/zxy-research/tests/resources/synthetic/defective-candidates/wrong-calculations.json",
+      "original_path": "inputs/synthetic/defective-candidates/wrong-calculations.json",
+      "status": "verified"
+    },
+    {
+      "copied_path": "plugin-src/zxy-research/tests/resources/synthetic/new-quarter/source-snapshot.json",
+      "original_path": "inputs/synthetic/new-quarter/source-snapshot.json",
+      "status": "verified"
+    },
+    {
+      "copied_path": "plugin-src/zxy-research/tests/resources/synthetic/new-quarter/sources/fictional-filing.json",
+      "original_path": "inputs/synthetic/new-quarter/sources/fictional-filing.json",
+      "status": "verified"
+    },
+    {
+      "copied_path": "plugin-src/zxy-research/tests/resources/synthetic/new-quarter/trigger-manifest.json",
+      "original_path": "inputs/synthetic/new-quarter/trigger-manifest.json",
+      "status": "verified"
+    }
+  ],
+  "status": "verified"
+}

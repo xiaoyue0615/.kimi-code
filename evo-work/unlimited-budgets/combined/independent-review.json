@@ -1,0 +1,14 @@
+{
+  "schema_version": "zxy.evo-review/v1",
+  "evaluation_id": "evaluation-e039221d6eb8d5587007ecba",
+  "candidate_package_id": "0.1.5+bc8c62f79db7d5b00c9ba54b4e2fc13c428e1190e4556ada41860e8af786d3a4",
+  "evaluation_sha256": "3770e5bcb83786e2d9875e4dcefb32ef251370c415553d9a0582108abeb64de8",
+  "changes_sha256": "fccd241beb91f63e0ca78dd4fa7a1b4ab142a4a60f358ea2ed48194437c6068b",
+  "reviewer_identity": "independent-zxy-combined-review-agent-26-20261214",
+  "reviewer_agent_id": "agent-26",
+  "reviewer_context_id": "agent-26",
+  "status": "approved",
+  "findings": [],
+  "evidence_label": "live",
+  "reviewed_at": "2026-12-14T04:47:44Z"
+}

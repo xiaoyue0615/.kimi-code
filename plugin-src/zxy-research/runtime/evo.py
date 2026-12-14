@@ -11,7 +11,7 @@ from typing import Any, Callable
 try:
     from .packaging import atomic_write_json, build_package, verify_package
     from .releases import ReleaseStore
-    from .storage import canonical_json, sha256_bytes, sha256_file
+    from .storage import canonical_json, require_id, sha256_bytes, sha256_file
     from .validation import (
         ValidationError, require_bool, require_dict, require_hash, require_iso,
         require_relative_path, require_text,
@@ -19,7 +19,7 @@ try:
 except ImportError:
     from packaging import atomic_write_json, build_package, verify_package
     from releases import ReleaseStore
-    from storage import canonical_json, sha256_bytes, sha256_file
+    from storage import canonical_json, require_id, sha256_bytes, sha256_file
     from validation import (
         ValidationError, require_bool, require_dict, require_hash, require_iso,
         require_relative_path, require_text,
@@ -392,6 +392,22 @@ class EvoManager:
         _copy_package(candidate_root, candidate, destination, "candidate.json", record)
         return record
 
+    def _reserved_usage(self, evaluation_set_id: str) -> tuple[Path, dict[str, Any]]:
+        evaluation_set_id = require_id(evaluation_set_id, "evaluation_set_id")
+        usage_path = self.root / "evaluations" / "reserved-usage" / f"{evaluation_set_id}.json"
+        usage = {"schema_version": "zxy.evo-reserved-usage/v1", "evaluation_set_id": evaluation_set_id, "cases": {}}
+        if usage_path.exists():
+            usage, _ = _read_json(usage_path)
+            if usage.get("evaluation_set_id") != evaluation_set_id:
+                raise ValidationError("Reserved evaluation usage belongs to another evaluation set")
+            return usage_path, usage
+        legacy_path = self.root / "evaluations" / "reserved-usage.json"
+        if legacy_path.exists():
+            legacy, _ = _read_json(legacy_path)
+            if legacy.get("evaluation_set_id") == evaluation_set_id:
+                usage = legacy
+        return usage_path, usage
+
     def evaluate(
         self,
         candidate_root: str | Path,
@@ -504,12 +520,7 @@ class EvoManager:
         if result_path.exists():
             existing, _ = _read_json(result_path)
             return existing
-        usage_path = self.root / "evaluations" / "reserved-usage.json"
-        usage = {"schema_version": "zxy.evo-reserved-usage/v1", "evaluation_set_id": cases_payload["evaluation_set_id"], "cases": {}}
-        if usage_path.exists():
-            usage, _ = _read_json(usage_path)
-            if usage.get("evaluation_set_id") != cases_payload["evaluation_set_id"]:
-                raise ValidationError("Reserved evaluation usage belongs to another evaluation set")
+        usage_path, usage = self._reserved_usage(cases_payload["evaluation_set_id"])
         for case_id in reserved_cases:
             if case_id in usage["cases"] and usage["cases"][case_id]["evaluation_id"] != evaluation_id:
                 raise ValidationError(f"Reserved case has already been consumed at a final gate: {case_id}")
