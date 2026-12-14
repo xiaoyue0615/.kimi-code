@@ -1,0 +1,26 @@
+{
+  "schema_version": "zxy.evo-diagnosis/v2",
+  "signal_id": "signal-6bee7c134ec0699832dda806",
+  "weakness_id": "forward-evidence-to-scenario-valuation-gap",
+  "analyst_identity": "kimi-main-quantitative-valuation-0.1.7",
+  "reusable_weakness": "The workflow can complete a verified company study without attempting supportable quantitative valuation because forward-evidence collection is under-specified, the calculation engine lacks scenario equity-value and comparable-company operations, and review accepts method inapplicability without sufficiently testing available forecast support and valuation arithmetic.",
+  "root_cause": "Data Research stops after historical and minimal market inputs; Valuation treats the resulting guidance, consensus, and peer gaps as terminal rather than using supported forecasts and explicit analyst assumptions; the runtime cannot calculate scenario equity-per-share DCF or peer-multiple valuations with mixed-unit provenance; and Critic instructions do not mandate independent recomputation of every scenario or scrutiny of forecast reliability, peer selection, bridges, and conclusion consistency.",
+  "allowed_paths": [
+    "agents/data-researcher.md",
+    "agents/valuation-analyst.md",
+    "agents/valuation-critic.md",
+    "agents/critic-lead.md",
+    "runtime/calculations.py",
+    "skills/research-methods/SKILL.md",
+    "kimi.plugin.json"
+  ],
+  "max_changed_files": 7,
+  "max_changed_bytes": 262144,
+  "development_case_ids": [
+    "dev-supported-quantitative-valuation",
+    "dev-unsupported-valuation"
+  ],
+  "candidate_mode": "atomic",
+  "atomic_rationale": "Forward evidence acquisition, scenario valuation operations, mixed-unit source validation, and independent valuation review form one inseparable evidence-to-calculation-to-review path. Removing any package change would leave supported inputs unused, authoritative arithmetic unavailable, or new numerical conclusions without the required independent checks. The manifest change is required for candidate identity. Existing Controller, evidence, review, final-package, approval, and normal research Agent-call gates remain untouched.",
+  "rationale": "Add explicit guidance, consensus, forward-estimate, and peer-data requirements; add Base/Bull/Bear DCF equity-per-share and comparable P/E and EV/EBITDA runtime formulas with provenance, rationale, domain, bridge, and sensitivity checks; strengthen direct consolidated review and existing material-concern specialist review of every scenario without adding automatic Agent calls or review rounds. Preserve the existing DCF/Gordon behavior and documented inapplicability when support is genuinely absent."
+}

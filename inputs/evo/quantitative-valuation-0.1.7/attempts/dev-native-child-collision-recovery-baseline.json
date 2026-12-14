@@ -1,0 +1,19 @@
+{
+  "case_id": "dev-native-child-collision-recovery",
+  "command": [
+    "D:\\LeStoreDownload\\Python\\python.exe",
+    "-m",
+    "unittest",
+    "-v",
+    "test_native_child_recovery.NativeChildRecoveryTests.test_reused_native_child_id_commits_distinct_active_requests",
+    "test_native_child_recovery.NativeChildRecoveryTests.test_exact_preserved_financial_submission_survives_release_migration"
+  ],
+  "completed_at": "2026-12-14T14:54:32.577244+00:00",
+  "log_path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\quantitative-valuation-0.1.7\\attempts\\dev-native-child-collision-recovery-baseline.log",
+  "log_sha256": "3906281e0bc7da2af2519d11ad31d317ef3137cf96ea54a92c705ba5f2ce427a",
+  "package_id": "0.1.6+22c35b3f5a2938740d16264ed956c2d24ae27a6c83cb49d6e2e6589064b85356",
+  "returncode": 0,
+  "side": "baseline",
+  "started_at": "2026-12-14T14:54:30.315789+00:00",
+  "status": "passed"
+}

@@ -1,0 +1,142 @@
+{
+  "calculation": {
+    "calculation_id": "calc-comparable-pe-base-001",
+    "code_artifact": "runtime/calculations.py",
+    "code_sha256": "95bcca131a4f06af4765b0f1c9844af6702eb5bc038dfc124ebf2de52f418807",
+    "currency": "USD",
+    "formula_id": "comparable_company_pe",
+    "formula_version": "v1",
+    "inputs": {
+      "peer_forward_pe_1": "20",
+      "peer_forward_pe_2": "22",
+      "peer_forward_pe_3": "24",
+      "subject_forward_eps": "5"
+    },
+    "name": "Base comparable-company forward P/E equity value per share",
+    "period": {
+      "valuation": "synthetic forward valuation period"
+    },
+    "result": "110",
+    "rounding": "50-digit Decimal calculation; 28-significant-digit final presentation",
+    "schema_version": "zxy.calculation/v1",
+    "source_figures": [
+      {
+        "accounting_definition": "subject_forward_eps",
+        "currency": "USD",
+        "document_id": "synthetic-forward-evidence-pack-v1",
+        "figure_id": "figure-comparable-pe-subject-eps",
+        "input_key": "subject_forward_eps",
+        "is_synthetic": true,
+        "limitations": "Deterministic synthetic forecast; not analyst consensus, market data, or an investment recommendation.",
+        "line_item": "Subject forward earnings per share",
+        "locator": "comparable_pe.subject_forward_eps",
+        "period": "synthetic forward valuation period",
+        "scale": "units",
+        "schema_version": "zxy.source-figure/v1",
+        "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "source_id": "synthetic-forward-evidence-pack",
+        "unit": "USD per share",
+        "value": "5"
+      },
+      {
+        "accounting_definition": "peer_forward_pe_1",
+        "currency": "none",
+        "document_id": "synthetic-forward-evidence-pack-v1",
+        "figure_id": "figure-comparable-pe-peer-1",
+        "input_key": "peer_forward_pe_1",
+        "is_synthetic": true,
+        "limitations": "Deterministic synthetic observed multiple; not market data or an investment recommendation.",
+        "line_item": "Observed synthetic peer 1 forward P/E",
+        "locator": "comparable_pe.peer_forward_pe_1",
+        "period": "synthetic forward valuation period",
+        "scale": "units",
+        "schema_version": "zxy.source-figure/v1",
+        "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "source_id": "synthetic-forward-evidence-pack",
+        "unit": "ratio",
+        "value": "20"
+      },
+      {
+        "accounting_definition": "peer_forward_pe_2",
+        "currency": "none",
+        "document_id": "synthetic-forward-evidence-pack-v1",
+        "figure_id": "figure-comparable-pe-peer-2",
+        "input_key": "peer_forward_pe_2",
+        "is_synthetic": true,
+        "limitations": "Deterministic synthetic observed multiple; not market data or an investment recommendation.",
+        "line_item": "Observed synthetic peer 2 forward P/E",
+        "locator": "comparable_pe.peer_forward_pe_2",
+        "period": "synthetic forward valuation period",
+        "scale": "units",
+        "schema_version": "zxy.source-figure/v1",
+        "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "source_id": "synthetic-forward-evidence-pack",
+        "unit": "ratio",
+        "value": "22"
+      },
+      {
+        "accounting_definition": "peer_forward_pe_3",
+        "currency": "none",
+        "document_id": "synthetic-forward-evidence-pack-v1",
+        "figure_id": "figure-comparable-pe-peer-3",
+        "input_key": "peer_forward_pe_3",
+        "is_synthetic": true,
+        "limitations": "Deterministic synthetic observed multiple; not market data or an investment recommendation.",
+        "line_item": "Observed synthetic peer 3 forward P/E",
+        "locator": "comparable_pe.peer_forward_pe_3",
+        "period": "synthetic forward valuation period",
+        "scale": "units",
+        "schema_version": "zxy.source-figure/v1",
+        "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "source_id": "synthetic-forward-evidence-pack",
+        "unit": "ratio",
+        "value": "24"
+      }
+    ],
+    "unit": "USD per share"
+  },
+  "evidence_label": "deterministic",
+  "operation": "calculate",
+  "status": "calculated",
+  "valuation": {
+    "assumption_rationales": {},
+    "derived": {
+      "peer_median": "22"
+    },
+    "input_kinds": {
+      "peer_forward_pe_1": "reported",
+      "peer_forward_pe_2": "reported",
+      "peer_forward_pe_3": "reported",
+      "subject_forward_eps": "forecast"
+    },
+    "method_selection_rationale": "Base comparable-company forward P/E is applicable because the fixture supplies a positive subject forward EPS forecast and three positive observed peer forward P/E multiples. The runtime median is used so the central peer observation drives the Base result without inventing weights.",
+    "peer_selection_rationale": "Use all three synthetic peers exactly as supplied because each has a positive forward P/E observation in the same evidence pack and common synthetic valuation period. The fixture supplies no peer identities or additional operating metrics, so no further exclusions, comparability adjustments, or weighting are supportable.",
+    "scenario": "Base",
+    "sensitivity": [
+      {
+        "case": "subject_metric_minus_10pct",
+        "input": "subject_forward_eps",
+        "result": "99",
+        "shock": "-0.1"
+      },
+      {
+        "case": "subject_metric_plus_10pct",
+        "input": "subject_forward_eps",
+        "result": "121",
+        "shock": "0.1"
+      },
+      {
+        "case": "peer_multiple_minus_10pct",
+        "input": "peer_forward_pe_",
+        "result": "99",
+        "shock": "-0.1"
+      },
+      {
+        "case": "peer_multiple_plus_10pct",
+        "input": "peer_forward_pe_",
+        "result": "121",
+        "shock": "0.1"
+      }
+    ]
+  }
+}

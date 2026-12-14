@@ -1,0 +1,23 @@
+{
+  "case_id": "reg-evo-gates",
+  "command": [
+    "D:\\LeStoreDownload\\Python\\python.exe",
+    "-m",
+    "unittest",
+    "-v",
+    "test_releases_evo.EvoEvaluationAndDecisionTests.test_matched_evaluation_passes_without_claiming_model_improvement",
+    "test_releases_evo.EvoEvaluationAndDecisionTests.test_untested_candidate_hash_never_changes_active_release",
+    "test_releases_evo.EvoEvaluationAndDecisionTests.test_retention_after_failed_evaluation_never_changes_active_release",
+    "test_releases_evo.EvoEvaluationAndDecisionTests.test_adoption_exact_hash_old_new_run_binding_and_rollback",
+    "test_releases_evo.EvoEvaluationAndDecisionTests.test_reserved_cases_run_only_once_at_final_gate",
+    "test_releases_evo.EvoEvaluationAndDecisionTests.test_reserved_usage_is_namespaced_and_legacy_record_stays_immutable"
+  ],
+  "completed_at": "2026-12-14T14:55:00.369019+00:00",
+  "log_path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\quantitative-valuation-0.1.7\\attempts\\reg-evo-gates-baseline.log",
+  "log_sha256": "4f7d0deee75146796534b9ff3d08be90de4bc62c4e107aaba06646b80d24b298",
+  "package_id": "0.1.6+22c35b3f5a2938740d16264ed956c2d24ae27a6c83cb49d6e2e6589064b85356",
+  "returncode": 1,
+  "side": "baseline",
+  "started_at": "2026-12-14T14:54:56.847808+00:00",
+  "status": "failed"
+}

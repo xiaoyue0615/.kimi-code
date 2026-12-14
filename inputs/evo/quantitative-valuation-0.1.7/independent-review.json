@@ -1,0 +1,106 @@
+{
+  "schema_version": "zxy.evo-review/v1",
+  "evaluation_id": "evaluation-84fa93a9eb13b77f6a9d5786",
+  "candidate_package_id": "0.1.7+2739b9edf40dbc4f66135c8291f510d607ce1f62d1c5b3fd76ac3463a72bbed8",
+  "evaluation_sha256": "1b7b1b35b9c9a763c92d26f2a437bc9b2f58628814b19f9f9c3a54680bcd4421",
+  "changes_sha256": "b36133c0913b75ba9ffcbdf2f0e56eae8b4b5ae488cd88057c79fdcd8ff5a468",
+  "reviewer_identity": "independent-evo-reviewer-quantitative-valuation-0.1.7-20261214",
+  "reviewer_agent_id": "agent-2",
+  "reviewer_context_id": "agent-2",
+  "status": "approved",
+  "findings": [
+    {
+      "issue": "Cross-record identities, supplied hashes, and the atomic diff are consistent. The signal is signal-6bee7c134ec0699832dda806 and binds evidence.json SHA-256 2a71b8e9dbef56175e607a222d2a83f7e8f1c90fa77014e62919d53325562dc6; the diagnosis is diagnosis-2a89ddb120f26961f469cece. The active baseline and all baseline references identify 0.1.6+22c35b3f5a2938740d16264ed956c2d24ae27a6c83cb49d6e2e6589064b85356, while the candidate descriptor and evaluation identify 0.1.7+2739b9edf40dbc4f66135c8291f510d607ce1f62d1c5b3fd76ac3463a72bbed8 with matching content digest. candidate-changes.json SHA-256 b36133c0913b75ba9ffcbdf2f0e56eae8b4b5ae488cd88057c79fdcd8ff5a468 is repeated in the candidate descriptor and final result. The evaluation-cases SHA-256 is consistently 248dc35926ae9c985abb49e94e113e213a0100f51500ba4b23948f19ee8d6490. Final-request SHA-256 84fa93a9eb13b77f6a9d57860c11c2355029a7e7342841688083b55be2c6782f agrees with the final-result record and evaluation identity; the supplied final-result-file SHA-256 is 1b7b1b35b9c9a763c92d26f2a437bc9b2f58628814b19f9f9c3a54680bcd4421. The atomic candidate contains exactly the seven declared paths—agents/critic-lead.md, agents/data-researcher.md, agents/valuation-analyst.md, agents/valuation-critic.md, kimi.plugin.json, runtime/calculations.py, and skills/research-methods/SKILL.md—all inside the diagnosis whitelist. It has 43,364 changed bytes against the 262,144-byte bound and seven files against the seven-file bound. Before/after hashes agree with the respective release manifests, and all other packaged workflow-file hashes are unchanged, including Controller, validation, Evo, review-policy, and normal-start files. The active pointer remains on the baseline; no adoption is implied.",
+      "severity": "minor",
+      "delivery_blocking": false,
+      "evidence_refs": [
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/quantitative-valuation-0.1.7/evidence.json",
+        "C:/Users/Lenovo/.kimi-code/zxy-evolution/evidence/signal-6bee7c134ec0699832dda806/signal.json",
+        "C:/Users/Lenovo/.kimi-code/zxy-evolution/evidence/signal-6bee7c134ec0699832dda806/diagnosis.json",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/quantitative-valuation-0.1.7/candidate-changes.json",
+        "C:/Users/Lenovo/.kimi-code/zxy-evolution/candidates/0.1.7+2739b9edf40dbc4f66135c8291f510d607ce1f62d1c5b3fd76ac3463a72bbed8/candidate.json",
+        "C:/Users/Lenovo/.kimi-code/zxy-evolution/releases/0.1.6+22c35b3f5a2938740d16264ed956c2d24ae27a6c83cb49d6e2e6589064b85356/release.json",
+        "C:/Users/Lenovo/.kimi-code/zxy-evolution/active-release.json",
+        "C:/Users/Lenovo/.kimi-code/zxy-evolution/evaluations/evaluation-84fa93a9eb13b77f6a9d5786/evaluation.json"
+      ]
+    },
+    {
+      "issue": "Matched conditions and development/reserved/regression separation are supported. Paired attempts record the same model string 'matched-zxy-v4-protocol; deterministic=python-unittest; reserved=kimi-host-default', input SHA-256 2a5a232acb91f896ccfe8b21d025046f6f76ffd360e371816b5e1b51efec602b, config SHA-256 5f63f1d82d4bc1bad532ac533d4435147c75d216fab7c4387a8849ab5c53b986, budget SHA-256 0a51d0716107710e46b8451bcdfa31890b1bb7c713c5980bc03a1ae02210d2aa, and prompt SHA-256 105c0cae747580022d190a781c4e611a052465fa0a58a6af2cfde5697ddd0ccb. The condition files require Python unittest for deterministic cases, exact immutable package snapshots, and one fresh native valuation-analyst Agent per side for the reserved case. Development evaluation evaluation-2293cba0cf8315448c072987, bound to request SHA-256 2293cba0cf8315448c0729875a212a3304305c0462c3392eacd490bea493cdbf, passed with no candidate failure cases and contains development and regression attempts only. The split definitions keep case-level actual results pending until separate execution records. The reserved case appears only in the final gate, with one baseline and one candidate live attempt, and reserved-usage contains only its mapping to evaluation-84fa93a9eb13b77f6a9d5786. The final regression_case_ids and candidate_failure_case_ids are empty, and both development and final aggregate records retain model_improvement_status=pending.",
+      "severity": "minor",
+      "delivery_blocking": false,
+      "evidence_refs": [
+        "C:/Users/Lenovo/.kimi-code/evaluation-cases-v4.json",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/quantitative-valuation-0.1.7/conditions/evaluation-config.json",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/quantitative-valuation-0.1.7/conditions/evaluation-budget.json",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/quantitative-valuation-0.1.7/conditions/evaluation-prompt.txt",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/quantitative-valuation-0.1.7/evaluation-development.json",
+        "C:/Users/Lenovo/.kimi-code/zxy-evolution/evaluations/evaluation-2293cba0cf8315448c072987/evaluation.json",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/quantitative-valuation-0.1.7/evaluation-final.json",
+        "C:/Users/Lenovo/.kimi-code/zxy-evolution/evaluations/evaluation-84fa93a9eb13b77f6a9d5786/evaluation.json",
+        "C:/Users/Lenovo/.kimi-code/zxy-evolution/evaluations/reserved-usage/zxy-research-v4.json"
+      ]
+    },
+    {
+      "issue": "Executed deterministic support is adequate, but it is not model-behavior evidence and the Windows rerun provenance must remain visible. The development/final records contain 42 paired deterministic development/regression attempts; the supported-valuation baseline attempt fails its five checks while the candidate passes them, and no candidate deterministic case fails. The final candidate full-suite rerun executed 112 tests with return code 0 and OK, including calculation, review, final-package, approval, native-identity, release, reserved-use, and normal-start/Evo-isolation checks. Earlier logs were not uniformly green: the initial candidate full suite and targeted attempts encountered Windows WinError 5 during temporary checkpoint or pending-release renames. The reg-budgets-and-exhaustion candidate rerun passed all three tests, and the sequential default-system-temp reg-evo-gates reruns passed all six tests on both packages with unchanged package identities. The baseline full suite also contained the expected new-valuation failures and transient Windows errors. These preserved initial and rerun artifacts explain the final outcomes rather than concealing them; residual Windows temporary-rename behavior remains an environment-specific limitation, not evidence of a candidate semantic regression or of model improvement.",
+      "severity": "minor",
+      "delivery_blocking": false,
+      "evidence_refs": [
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/quantitative-valuation-0.1.7/deterministic-summary.json",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/quantitative-valuation-0.1.7/full-suite/baseline.json",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/quantitative-valuation-0.1.7/full-suite/baseline.log",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/quantitative-valuation-0.1.7/full-suite/candidate.json",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/quantitative-valuation-0.1.7/reruns/full-suite-candidate-initial.json",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/quantitative-valuation-0.1.7/reruns/full-suite-candidate-rerun.log",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/quantitative-valuation-0.1.7/reruns/reg-budgets-and-exhaustion-candidate-initial.log",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/quantitative-valuation-0.1.7/reruns/reg-budgets-and-exhaustion-candidate-rerun.json",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/quantitative-valuation-0.1.7/reruns/reg-budgets-and-exhaustion-candidate-rerun.log",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/quantitative-valuation-0.1.7/reruns/system-temp-reg-evo-gates-baseline.json",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/quantitative-valuation-0.1.7/reruns/system-temp-reg-evo-gates-baseline.log",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/quantitative-valuation-0.1.7/reruns/system-temp-reg-evo-gates-candidate.json",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/quantitative-valuation-0.1.7/reruns/system-temp-reg-evo-gates-candidate.log"
+      ]
+    },
+    {
+      "issue": "Actual live model-behavior evidence exists for the exact reserved synthetic case and is distinct from the deterministic tests. The baseline execution records native_agent_id agent-0 and the candidate records agent-1, both sourced from functions.Agent result. Their prompts instantiate the same task template with package-specific roots, package IDs, sides, and output directories. Candidate artifact SHA-256 f2d53d24b98edb8fdafd8f71619ad6cf7dca9f37a63aca9024dd064f0c10cd19 is bound to execution-record SHA-256 89784ba9f8c62ad4e65fe6f7b5823441e96ab694faa2bd2cd756f3f8b3b1bbb6 and candidate calculations.py SHA-256 95bcca131a4f06af4765b0f1c9844af6702eb5bc038dfc124ebf2de52f418807. Its five raw runtime results produce Base/Bull/Bear DCF equity-per-share values 202, 277, and 130.5714285714285714285714286, comparable P/E 110, and comparable EV/EBITDA 122, with 20 sensitivities; all six candidate checks pass and reproduction-verification reports five checked results with no failures. Baseline artifact SHA-256 5418f7dc8c44eeaa1bb1b2bbdcc4eba380a169041982e396d61ab0824cab8952 and execution-record SHA-256 bf25cc2a1dcef6ac642263d89f0651bab13c2eae2b490932c4db6a935ee3fe68 bind baseline calculations.py SHA-256 64fd4ae2e9c7443954707343db57befb21907b8d0f66fb12cf22881470a8056e. The baseline produced enterprise values only, rejected both comparable requests without inventing results, documented its runtime limitation, and failed the reserved quantitative-deliverable check as expected. This supports the observed outcome on this one live case only. The final aggregate still says model_improvement_status=pending and has top-level evidence_label=deterministic; the individually live-labeled reserved attempts do not justify a broader model-improvement claim.",
+      "severity": "minor",
+      "delivery_blocking": false,
+      "evidence_refs": [
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/quantitative-valuation-0.1.7/conditions/reserved-prompt-template.txt",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/quantitative-valuation-0.1.7/conditions/reserved-prompt-baseline.txt",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/quantitative-valuation-0.1.7/conditions/reserved-prompt-candidate.txt",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/quantitative-valuation-0.1.7/live/reserved-quantitative-valuation-live-v4-baseline-execution.json",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/quantitative-valuation-0.1.7/live/reserved-quantitative-valuation-live-v4-candidate-execution.json",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/quantitative-valuation-0.1.7/live/baseline/artifact.json",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/quantitative-valuation-0.1.7/live/baseline/reproduction-verification.json",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/quantitative-valuation-0.1.7/live/candidate/artifact.json",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/quantitative-valuation-0.1.7/live/candidate/reproduction-verification.json",
+        "C:/Users/Lenovo/.kimi-code/zxy-evolution/evaluations/evaluation-84fa93a9eb13b77f6a9d5786/evaluation.json"
+      ]
+    },
+    {
+      "issue": "Generalization is materially limited but nonblocking for an adoption decision on this candidate. The reserved fixture is wholly synthetic and explicitly excludes web research, real-company data, external prices, real peer identities, and external analyst consensus. It supplies only one explicit FCF forecast year before terminal value, synthetic peer multiples, and Base-only comparable-company scope; it does not validate multi-year forecasting, real peer selection, market-date consistency, forecast reliability, currencies outside the runtime's declared schema, or real-world valuation conclusions. The real Microsoft run in evidence.json is diagnosis evidence for the baseline 0.1.6 deficiency only. It is not a candidate rerun and does not establish that the original Microsoft report would now receive a supported or correct numerical valuation.",
+      "severity": "minor",
+      "delivery_blocking": false,
+      "evidence_refs": [
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/quantitative-valuation-0.1.7/fixtures/supported-valuation.json",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/quantitative-valuation-0.1.7/evidence.json",
+        "C:/Users/Lenovo/.kimi-code/zxy-evolution/evidence/signal-6bee7c134ec0699832dda806/diagnosis.json",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/quantitative-valuation-0.1.7/live/candidate/artifact.json",
+        "C:/Users/Lenovo/.kimi-code/zxy-evolution/candidates/0.1.7+2739b9edf40dbc4f66135c8291f510d607ce1f62d1c5b3fd76ac3463a72bbed8/runtime/calculations.py"
+      ]
+    },
+    {
+      "issue": "Sufficiency conclusion: the exact identities, bounded seven-file diff, matched conditions, split compliance, executed deterministic and regression checks, preserved Windows reruns, single final-gate reserved use, native live identities, raw runtime artifacts, and candidate runtime reproduction together are sufficient to request a user adoption decision for this exact candidate. No delivery-blocking discrepancy was found. This approval is only review clearance to request that decision; it does not adopt, retain, install, roll back, edit the candidate, change release pointers, or convert the aggregate's pending model-improvement status into a proven general improvement.",
+      "severity": "minor",
+      "delivery_blocking": false,
+      "evidence_refs": [
+        "C:/Users/Lenovo/.kimi-code/zxy-evolution/candidates/0.1.7+2739b9edf40dbc4f66135c8291f510d607ce1f62d1c5b3fd76ac3463a72bbed8/candidate.json",
+        "C:/Users/Lenovo/.kimi-code/zxy-evolution/evaluations/evaluation-84fa93a9eb13b77f6a9d5786/evaluation.json",
+        "C:/Users/Lenovo/.kimi-code/zxy-evolution/evaluations/reserved-usage/zxy-research-v4.json",
+        "C:/Users/Lenovo/.kimi-code/zxy-evolution/active-release.json"
+      ]
+    }
+  ],
+  "evidence_label": "live",
+  "reviewed_at": "2026-12-14T15:17:38Z"
+}

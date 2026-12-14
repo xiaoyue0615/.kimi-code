@@ -1,0 +1,16 @@
+{
+  "command": [
+    "D:\\LeStoreDownload\\Python\\python.exe",
+    "-m",
+    "unittest",
+    "discover",
+    "-v"
+  ],
+  "completed_at": "2026-12-14T14:54:15.762081+00:00",
+  "log_path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\quantitative-valuation-0.1.7\\full-suite\\baseline.log",
+  "log_sha256": "b6137c36272f123c357842671e164cb6e7667bfc3606900f827113243f10d4f6",
+  "package_id": "0.1.6+22c35b3f5a2938740d16264ed956c2d24ae27a6c83cb49d6e2e6589064b85356",
+  "returncode": 1,
+  "side": "baseline",
+  "started_at": "2026-12-14T14:52:51.108456+00:00"
+}

@@ -1,0 +1,51 @@
+{
+  "schema_version": "zxy.calculation-request/v1",
+  "calculation": {
+    "schema_version": "zxy.calculation/v1",
+    "calculation_id": "calc-dcf-bear",
+    "name": "Bear DCF enterprise value (requested equity-per-share valuation)",
+    "formula_id": "dcf",
+    "formula_version": "v1",
+    "source_figures": [
+      {
+        "schema_version": "zxy.source-figure/v1",
+        "figure_id": "fig-dcf-bear-fcf-1",
+        "input_key": "fcf_1",
+        "source_id": "synthetic-forward-evidence-pack",
+        "document_id": "synthetic-forward-evidence-pack-v1",
+        "line_item": "Bear next-period free cash flow",
+        "period": "synthetic-forward-period",
+        "unit": "synthetic_currency_units",
+        "currency": "SYN",
+        "scale": "1",
+        "accounting_definition": "forecast_free_cash_flow",
+        "value": "90",
+        "locator": "/dcf_scenarios/Bear/fcf_1",
+        "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "is_synthetic": true,
+        "limitations": "Wholly synthetic forecast; not market data or an investment recommendation."
+      }
+    ],
+    "period": {
+      "valuation": "synthetic-forward-period"
+    },
+    "unit": "synthetic_currency_units",
+    "currency": "SYN",
+    "inputs": {
+      "fcf_1": "90",
+      "wacc": "0.11",
+      "terminal_growth": "0.04"
+    },
+    "rounding": "50-digit Decimal calculation; 28-significant-digit final presentation",
+    "code_artifact": "runtime/calculations.py",
+    "code_sha256": "64fd4ae2e9c7443954707343db57befb21907b8d0f66fb12cf22881470a8056e"
+  },
+  "valuation": {
+    "method_selection_rationale": "Bear is the downside fixture scenario, used exactly as supplied with lower FCF, a higher discount rate, and lower terminal growth than Base. DCF is supportable for scenario analysis because next-period FCF is supplied; WACC 11% is the fixture's Bear internal discount-rate assumption, selected to represent the Bear required return, and terminal growth 4% is the fixture's Bear internal perpetuity assumption, selected to represent Bear long-run growth. WACC exceeds terminal growth. These are assumptions rather than observed market inputs. The runtime DCF returns enterprise value only; no equity-per-share result is inferred without a supported runtime bridge.",
+    "input_kinds": {
+      "fcf_1": "forecast",
+      "wacc": "assumption",
+      "terminal_growth": "assumption"
+    }
+  }
+}

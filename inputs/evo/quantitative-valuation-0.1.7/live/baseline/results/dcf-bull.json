@@ -1,0 +1,88 @@
+{
+  "calculation": {
+    "calculation_id": "calc-dcf-bull",
+    "code_artifact": "runtime/calculations.py",
+    "code_sha256": "64fd4ae2e9c7443954707343db57befb21907b8d0f66fb12cf22881470a8056e",
+    "currency": "SYN",
+    "formula_id": "dcf",
+    "formula_version": "v1",
+    "inputs": {
+      "fcf_1": "110",
+      "terminal_growth": "0.05",
+      "wacc": "0.09"
+    },
+    "name": "Bull DCF enterprise value (requested equity-per-share valuation)",
+    "period": {
+      "valuation": "synthetic-forward-period"
+    },
+    "result": "2750",
+    "rounding": "50-digit Decimal calculation; 28-significant-digit final presentation",
+    "schema_version": "zxy.calculation/v1",
+    "source_figures": [
+      {
+        "accounting_definition": "forecast_free_cash_flow",
+        "currency": "SYN",
+        "document_id": "synthetic-forward-evidence-pack-v1",
+        "figure_id": "fig-dcf-bull-fcf-1",
+        "input_key": "fcf_1",
+        "is_synthetic": true,
+        "limitations": "Wholly synthetic forecast; not market data or an investment recommendation.",
+        "line_item": "Bull next-period free cash flow",
+        "locator": "/dcf_scenarios/Bull/fcf_1",
+        "period": "synthetic-forward-period",
+        "scale": "1",
+        "schema_version": "zxy.source-figure/v1",
+        "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "source_id": "synthetic-forward-evidence-pack",
+        "unit": "synthetic_currency_units",
+        "value": "110"
+      }
+    ],
+    "unit": "synthetic_currency_units"
+  },
+  "evidence_label": "deterministic",
+  "operation": "calculate",
+  "status": "calculated",
+  "valuation": {
+    "input_kinds": {
+      "fcf_1": "forecast",
+      "terminal_growth": "assumption",
+      "wacc": "assumption"
+    },
+    "method_selection_rationale": "Bull is the upside fixture scenario, used exactly as supplied with higher FCF and a lower discount rate than Base. DCF is supportable for scenario analysis because next-period FCF is supplied; WACC 9% is the fixture's Bull internal discount-rate assumption, selected to represent the Bull required return, and terminal growth 5% is the fixture's Bull internal perpetuity assumption, selected to represent Bull long-run growth. WACC exceeds terminal growth. These are assumptions rather than observed market inputs. The runtime DCF returns enterprise value only; no equity-per-share result is inferred without a supported runtime bridge.",
+    "sensitivity": [
+      {
+        "case": "wacc_minus_1pp",
+        "input": "wacc",
+        "result": "3666.666666666666666666666667",
+        "shock": "-0.01",
+        "terminal_growth": "0.05",
+        "wacc": "0.08"
+      },
+      {
+        "case": "wacc_plus_1pp",
+        "input": "wacc",
+        "result": "2200",
+        "shock": "0.01",
+        "terminal_growth": "0.05",
+        "wacc": "0.1"
+      },
+      {
+        "case": "growth_minus_1pp",
+        "input": "terminal_growth",
+        "result": "2200",
+        "shock": "-0.01",
+        "terminal_growth": "0.04",
+        "wacc": "0.09"
+      },
+      {
+        "case": "growth_plus_1pp",
+        "input": "terminal_growth",
+        "result": "3666.666666666666666666666667",
+        "shock": "0.01",
+        "terminal_growth": "0.06",
+        "wacc": "0.09"
+      }
+    ]
+  }
+}

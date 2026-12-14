@@ -1,0 +1,20 @@
+{
+  "case_id": "dev-unsupported-valuation",
+  "command": [
+    "D:\\LeStoreDownload\\Python\\python.exe",
+    "-m",
+    "unittest",
+    "-v",
+    "test_calculations.ValuationTests.test_invalid_dcf_domains",
+    "test_calculations.ValuationTests.test_method_rationale_and_honest_input_labels_are_required",
+    "test_calculations.ValuationTests.test_documented_inapplicability_has_no_numeric_result"
+  ],
+  "completed_at": "2026-12-14T14:56:33.881458+00:00",
+  "log_path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\quantitative-valuation-0.1.7\\attempts\\dev-unsupported-valuation-candidate.log",
+  "log_sha256": "0eec89e06da3623bd140e1c93d12d36df4bc5c1035bf666bafa707de766444a7",
+  "package_id": "0.1.7+2739b9edf40dbc4f66135c8291f510d607ce1f62d1c5b3fd76ac3463a72bbed8",
+  "returncode": 0,
+  "side": "candidate",
+  "started_at": "2026-12-14T14:56:33.395220+00:00",
+  "status": "passed"
+}

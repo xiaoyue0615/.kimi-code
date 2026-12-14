@@ -1,0 +1,16 @@
+{
+  "schema_version": "zxy.review-reset-fixture/v1",
+  "notice": "FICTIONAL DATA — NOT A REAL COMPANY OR FILING",
+  "is_synthetic": true,
+  "rounds": [
+    {"round": 1, "candidate_sha256": "candidate-a", "evidence_snapshot_id": "evidence-a", "critics": ["source-critic", "calculation-critic", "valuation-critic", "analytical-critic"], "blocking_findings": 1, "notice": "FICTIONAL DATA — NOT A REAL COMPANY OR FILING", "is_synthetic": true},
+    {"round": 2, "candidate_sha256": "candidate-b", "evidence_snapshot_id": "evidence-a", "critics": ["source-critic", "calculation-critic", "valuation-critic", "analytical-critic"], "blocking_findings": 0, "notice": "FICTIONAL DATA — NOT A REAL COMPANY OR FILING", "is_synthetic": true},
+    {"round": 3, "candidate_sha256": "candidate-b", "evidence_snapshot_id": "evidence-a", "critics": ["source-critic", "calculation-critic", "valuation-critic", "analytical-critic"], "blocking_findings": 0, "notice": "FICTIONAL DATA — NOT A REAL COMPANY OR FILING", "is_synthetic": true}
+  ],
+  "change_cases": [
+    {"name": "candidate-change", "from": "candidate-b", "to": "candidate-c", "expected_clean_streak": 0, "notice": "FICTIONAL DATA — NOT A REAL COMPANY OR FILING", "is_synthetic": true},
+    {"name": "evidence-change", "from": "evidence-a", "to": "evidence-b", "expected_clean_streak": 0, "notice": "FICTIONAL DATA — NOT A REAL COMPANY OR FILING", "is_synthetic": true},
+    {"name": "missing-critic", "removed": "valuation-critic", "expected_full_review": false, "notice": "FICTIONAL DATA — NOT A REAL COMPANY OR FILING", "is_synthetic": true}
+  ],
+  "expected": {"minimum_repair_path_rounds": 3, "delivery_after_round_3_without_further_change": true, "two_clean_reviews_of_different_candidates_pass": false}
+}

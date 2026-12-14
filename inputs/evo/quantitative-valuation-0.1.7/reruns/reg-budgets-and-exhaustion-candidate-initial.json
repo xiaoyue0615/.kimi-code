@@ -1,0 +1,20 @@
+{
+  "case_id": "reg-budgets-and-exhaustion",
+  "command": [
+    "D:\\LeStoreDownload\\Python\\python.exe",
+    "-m",
+    "unittest",
+    "-v",
+    "test_controller.ControllerTests.test_default_budgets_are_frozen_at_initialization",
+    "test_controller.ControllerTests.test_total_elapsed_budget_blocks_late_approval",
+    "test_reviews.ReviewPolicyTests.test_repair_two_clean_reviews_and_independent_task_allowances"
+  ],
+  "completed_at": "2026-12-14T14:56:59.428354+00:00",
+  "log_path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\quantitative-valuation-0.1.7\\attempts\\reg-budgets-and-exhaustion-candidate.log",
+  "log_sha256": "5d09f20a891642d4ef673bd3075776b77d1b37a8b9006164068b45b399ba5973",
+  "package_id": "0.1.7+2739b9edf40dbc4f66135c8291f510d607ce1f62d1c5b3fd76ac3463a72bbed8",
+  "returncode": 1,
+  "side": "candidate",
+  "started_at": "2026-12-14T14:56:50.207902+00:00",
+  "status": "failed"
+}

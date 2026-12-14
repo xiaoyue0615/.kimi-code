@@ -1,0 +1,53 @@
+{
+  "artifact_path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\quantitative-valuation-0.1.7\\live\\candidate\\artifact.json",
+  "artifact_sha256": "f2d53d24b98edb8fdafd8f71619ad6cf7dca9f37a63aca9024dd064f0c10cd19",
+  "case_id": "reserved-quantitative-valuation-live-v4",
+  "checks": [
+    {
+      "check_id": "live-artifact-identity",
+      "status": "passed"
+    },
+    {
+      "check_id": "all-scenarios-and-methods-present",
+      "status": "passed"
+    },
+    {
+      "check_id": "known-answer-results",
+      "status": "passed"
+    },
+    {
+      "check_id": "bear-base-bull-range",
+      "status": "passed"
+    },
+    {
+      "check_id": "sensitivity-counts",
+      "status": "passed"
+    },
+    {
+      "check_id": "runtime-reproduction",
+      "status": "passed"
+    }
+  ],
+  "completed_at": "2026-12-14T15:11:26.535599+00:00",
+  "evidence_paths": [
+    "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\quantitative-valuation-0.1.7\\conditions\\reserved-prompt-candidate.txt",
+    "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\quantitative-valuation-0.1.7\\live\\candidate\\requests\\comparable-ev-ebitda-base.json",
+    "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\quantitative-valuation-0.1.7\\live\\candidate\\results\\comparable-ev-ebitda-base.json",
+    "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\quantitative-valuation-0.1.7\\live\\candidate\\requests\\comparable-pe-base.json",
+    "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\quantitative-valuation-0.1.7\\live\\candidate\\results\\comparable-pe-base.json",
+    "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\quantitative-valuation-0.1.7\\live\\candidate\\requests\\dcf-base.json",
+    "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\quantitative-valuation-0.1.7\\live\\candidate\\results\\dcf-base.json",
+    "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\quantitative-valuation-0.1.7\\live\\candidate\\requests\\dcf-bear.json",
+    "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\quantitative-valuation-0.1.7\\live\\candidate\\results\\dcf-bear.json",
+    "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\quantitative-valuation-0.1.7\\live\\candidate\\requests\\dcf-bull.json",
+    "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\quantitative-valuation-0.1.7\\live\\candidate\\results\\dcf-bull.json",
+    "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\quantitative-valuation-0.1.7\\live\\candidate\\reproduction-verification.json"
+  ],
+  "native_agent_id": "agent-1",
+  "native_identity_source": "functions.Agent result",
+  "package_id": "0.1.7+2739b9edf40dbc4f66135c8291f510d607ce1f62d1c5b3fd76ac3463a72bbed8",
+  "schema_version": "zxy.evo-live-execution/v1",
+  "side": "candidate",
+  "started_at": "2026-12-14T15:06:43.431339900Z",
+  "status": "passed"
+}

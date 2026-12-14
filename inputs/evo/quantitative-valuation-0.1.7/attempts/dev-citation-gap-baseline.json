@@ -1,0 +1,18 @@
+{
+  "case_id": "dev-citation-gap",
+  "command": [
+    "D:\\LeStoreDownload\\Python\\python.exe",
+    "-m",
+    "unittest",
+    "-v",
+    "test_validation.ClaimTests.test_material_reported_claim_requires_specific_citation"
+  ],
+  "completed_at": "2026-12-14T14:54:17.652501+00:00",
+  "log_path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\quantitative-valuation-0.1.7\\attempts\\dev-citation-gap-baseline.log",
+  "log_sha256": "cf37eaa34731bea9bfc2a1f8d55dace89d3aa526aaf00028d8b8ccae0f2f84e2",
+  "package_id": "0.1.6+22c35b3f5a2938740d16264ed956c2d24ae27a6c83cb49d6e2e6589064b85356",
+  "returncode": 0,
+  "side": "baseline",
+  "started_at": "2026-12-14T14:54:17.221093+00:00",
+  "status": "passed"
+}

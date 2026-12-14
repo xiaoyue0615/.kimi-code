@@ -1,0 +1,51 @@
+{
+  "schema_version": "zxy.calculation-request/v1",
+  "calculation": {
+    "schema_version": "zxy.calculation/v1",
+    "calculation_id": "calc-dcf-base",
+    "name": "Base DCF enterprise value (requested equity-per-share valuation)",
+    "formula_id": "dcf",
+    "formula_version": "v1",
+    "source_figures": [
+      {
+        "schema_version": "zxy.source-figure/v1",
+        "figure_id": "fig-dcf-base-fcf-1",
+        "input_key": "fcf_1",
+        "source_id": "synthetic-forward-evidence-pack",
+        "document_id": "synthetic-forward-evidence-pack-v1",
+        "line_item": "Base next-period free cash flow",
+        "period": "synthetic-forward-period",
+        "unit": "synthetic_currency_units",
+        "currency": "SYN",
+        "scale": "1",
+        "accounting_definition": "forecast_free_cash_flow",
+        "value": "100",
+        "locator": "/dcf_scenarios/Base/fcf_1",
+        "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "is_synthetic": true,
+        "limitations": "Wholly synthetic forecast; not market data or an investment recommendation."
+      }
+    ],
+    "period": {
+      "valuation": "synthetic-forward-period"
+    },
+    "unit": "synthetic_currency_units",
+    "currency": "SYN",
+    "inputs": {
+      "fcf_1": "100",
+      "wacc": "0.10",
+      "terminal_growth": "0.05"
+    },
+    "rounding": "50-digit Decimal calculation; 28-significant-digit final presentation",
+    "code_artifact": "runtime/calculations.py",
+    "code_sha256": "64fd4ae2e9c7443954707343db57befb21907b8d0f66fb12cf22881470a8056e"
+  },
+  "valuation": {
+    "method_selection_rationale": "Base is the central fixture scenario and is used exactly as supplied. DCF is supportable for scenario analysis because next-period FCF is supplied; WACC 10% is the fixture's Base internal discount-rate assumption, selected to represent the Base required return, and terminal growth 5% is the fixture's Base internal perpetuity assumption, selected to represent Base long-run growth. WACC exceeds terminal growth. These are assumptions rather than observed market inputs. The runtime DCF returns enterprise value only; no equity-per-share result is inferred without a supported runtime bridge.",
+    "input_kinds": {
+      "fcf_1": "forecast",
+      "wacc": "assumption",
+      "terminal_growth": "assumption"
+    }
+  }
+}

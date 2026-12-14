@@ -1,0 +1,7 @@
+{
+  "protocol": "zxy-research-v4-matched-mixed-execution",
+  "deterministic_runner": "python-unittest",
+  "live_runner": "fresh native valuation-analyst Agent contexts",
+  "package_execution": "exact immutable baseline and candidate snapshots",
+  "result_policy": "raw artifacts and executed checks only"
+}

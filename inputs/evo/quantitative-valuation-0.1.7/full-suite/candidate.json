@@ -1,0 +1,19 @@
+{
+  "command": [
+    "D:\\LeStoreDownload\\Python\\python.exe",
+    "-m",
+    "unittest",
+    "discover",
+    "-v"
+  ],
+  "completed_at": "2026-12-14T15:00:44.954522+00:00",
+  "initial_log_path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\quantitative-valuation-0.1.7\\reruns\\full-suite-candidate-initial.log",
+  "initial_summary_path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\quantitative-valuation-0.1.7\\reruns\\full-suite-candidate-initial.json",
+  "log_path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\quantitative-valuation-0.1.7\\reruns\\full-suite-candidate-rerun.log",
+  "log_sha256": "efddaf1347575839b873cc1644d129c2cabaa0d8535f0b63bc09d56f1855db87",
+  "package_id": "0.1.7+2739b9edf40dbc4f66135c8291f510d607ce1f62d1c5b3fd76ac3463a72bbed8",
+  "rerun_reason": "Initial full suite contained Windows WinError 5 during a temporary release rename",
+  "returncode": 0,
+  "side": "candidate",
+  "started_at": "2026-12-14T14:59:24.031480+00:00"
+}

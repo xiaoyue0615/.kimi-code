@@ -1,0 +1,223 @@
+{
+  "calculation": {
+    "calculation_id": "calc-comparable-ev-ebitda-base-001",
+    "code_artifact": "runtime/calculations.py",
+    "code_sha256": "95bcca131a4f06af4765b0f1c9844af6702eb5bc038dfc124ebf2de52f418807",
+    "currency": "USD",
+    "formula_id": "comparable_company_ev_ebitda",
+    "formula_version": "v1",
+    "inputs": {
+      "cash_and_investments": "50",
+      "diluted_shares": "10",
+      "other_claims": "10",
+      "peer_ev_ebitda_1": "10",
+      "peer_ev_ebitda_2": "12",
+      "peer_ev_ebitda_3": "14",
+      "subject_forward_ebitda": "100",
+      "total_debt": "20"
+    },
+    "name": "Base comparable-company EV/EBITDA equity value per share",
+    "period": {
+      "valuation": "synthetic forward valuation period"
+    },
+    "result": "122",
+    "rounding": "50-digit Decimal calculation; 28-significant-digit final presentation",
+    "schema_version": "zxy.calculation/v1",
+    "source_figures": [
+      {
+        "accounting_definition": "subject_forward_ebitda",
+        "currency": "USD",
+        "document_id": "synthetic-forward-evidence-pack-v1",
+        "figure_id": "figure-comparable-ev-ebitda-subject",
+        "input_key": "subject_forward_ebitda",
+        "is_synthetic": true,
+        "limitations": "Deterministic synthetic forecast; not analyst consensus, market data, or an investment recommendation.",
+        "line_item": "Subject forward EBITDA",
+        "locator": "comparable_ev_ebitda.subject_forward_ebitda",
+        "period": "synthetic forward valuation period",
+        "scale": "millions",
+        "schema_version": "zxy.source-figure/v1",
+        "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "source_id": "synthetic-forward-evidence-pack",
+        "unit": "USD",
+        "value": "100"
+      },
+      {
+        "accounting_definition": "peer_ev_ebitda_1",
+        "currency": "none",
+        "document_id": "synthetic-forward-evidence-pack-v1",
+        "figure_id": "figure-comparable-ev-ebitda-peer-1",
+        "input_key": "peer_ev_ebitda_1",
+        "is_synthetic": true,
+        "limitations": "Deterministic synthetic observed multiple; not market data or an investment recommendation.",
+        "line_item": "Observed synthetic peer 1 EV/EBITDA",
+        "locator": "comparable_ev_ebitda.peer_ev_ebitda_1",
+        "period": "synthetic forward valuation period",
+        "scale": "units",
+        "schema_version": "zxy.source-figure/v1",
+        "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "source_id": "synthetic-forward-evidence-pack",
+        "unit": "ratio",
+        "value": "10"
+      },
+      {
+        "accounting_definition": "peer_ev_ebitda_2",
+        "currency": "none",
+        "document_id": "synthetic-forward-evidence-pack-v1",
+        "figure_id": "figure-comparable-ev-ebitda-peer-2",
+        "input_key": "peer_ev_ebitda_2",
+        "is_synthetic": true,
+        "limitations": "Deterministic synthetic observed multiple; not market data or an investment recommendation.",
+        "line_item": "Observed synthetic peer 2 EV/EBITDA",
+        "locator": "comparable_ev_ebitda.peer_ev_ebitda_2",
+        "period": "synthetic forward valuation period",
+        "scale": "units",
+        "schema_version": "zxy.source-figure/v1",
+        "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "source_id": "synthetic-forward-evidence-pack",
+        "unit": "ratio",
+        "value": "12"
+      },
+      {
+        "accounting_definition": "peer_ev_ebitda_3",
+        "currency": "none",
+        "document_id": "synthetic-forward-evidence-pack-v1",
+        "figure_id": "figure-comparable-ev-ebitda-peer-3",
+        "input_key": "peer_ev_ebitda_3",
+        "is_synthetic": true,
+        "limitations": "Deterministic synthetic observed multiple; not market data or an investment recommendation.",
+        "line_item": "Observed synthetic peer 3 EV/EBITDA",
+        "locator": "comparable_ev_ebitda.peer_ev_ebitda_3",
+        "period": "synthetic forward valuation period",
+        "scale": "units",
+        "schema_version": "zxy.source-figure/v1",
+        "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "source_id": "synthetic-forward-evidence-pack",
+        "unit": "ratio",
+        "value": "14"
+      },
+      {
+        "accounting_definition": "cash_and_investments",
+        "currency": "USD",
+        "document_id": "synthetic-forward-evidence-pack-v1",
+        "figure_id": "figure-comparable-ev-ebitda-cash",
+        "input_key": "cash_and_investments",
+        "is_synthetic": true,
+        "limitations": "Deterministic synthetic input; not market data or an investment recommendation.",
+        "line_item": "Cash and investments for equity bridge",
+        "locator": "comparable_ev_ebitda.cash_and_investments",
+        "period": "synthetic forward valuation period",
+        "scale": "millions",
+        "schema_version": "zxy.source-figure/v1",
+        "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "source_id": "synthetic-forward-evidence-pack",
+        "unit": "USD",
+        "value": "50"
+      },
+      {
+        "accounting_definition": "total_debt",
+        "currency": "USD",
+        "document_id": "synthetic-forward-evidence-pack-v1",
+        "figure_id": "figure-comparable-ev-ebitda-debt",
+        "input_key": "total_debt",
+        "is_synthetic": true,
+        "limitations": "Deterministic synthetic input; not market data or an investment recommendation.",
+        "line_item": "Total debt for equity bridge",
+        "locator": "comparable_ev_ebitda.total_debt",
+        "period": "synthetic forward valuation period",
+        "scale": "millions",
+        "schema_version": "zxy.source-figure/v1",
+        "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "source_id": "synthetic-forward-evidence-pack",
+        "unit": "USD",
+        "value": "20"
+      },
+      {
+        "accounting_definition": "other_claims",
+        "currency": "USD",
+        "document_id": "synthetic-forward-evidence-pack-v1",
+        "figure_id": "figure-comparable-ev-ebitda-other-claims",
+        "input_key": "other_claims",
+        "is_synthetic": true,
+        "limitations": "Deterministic synthetic input; not market data or an investment recommendation.",
+        "line_item": "Other claims for equity bridge",
+        "locator": "comparable_ev_ebitda.other_claims",
+        "period": "synthetic forward valuation period",
+        "scale": "millions",
+        "schema_version": "zxy.source-figure/v1",
+        "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "source_id": "synthetic-forward-evidence-pack",
+        "unit": "USD",
+        "value": "10"
+      },
+      {
+        "accounting_definition": "diluted_shares",
+        "currency": "none",
+        "document_id": "synthetic-forward-evidence-pack-v1",
+        "figure_id": "figure-comparable-ev-ebitda-shares",
+        "input_key": "diluted_shares",
+        "is_synthetic": true,
+        "limitations": "Deterministic synthetic input; not market data or an investment recommendation.",
+        "line_item": "Diluted shares for equity bridge",
+        "locator": "comparable_ev_ebitda.diluted_shares",
+        "period": "synthetic forward valuation period",
+        "scale": "millions",
+        "schema_version": "zxy.source-figure/v1",
+        "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "source_id": "synthetic-forward-evidence-pack",
+        "unit": "shares",
+        "value": "10"
+      }
+    ],
+    "unit": "USD per share"
+  },
+  "evidence_label": "deterministic",
+  "operation": "calculate",
+  "status": "calculated",
+  "valuation": {
+    "assumption_rationales": {},
+    "derived": {
+      "enterprise_value": "1200",
+      "peer_median": "12"
+    },
+    "input_kinds": {
+      "cash_and_investments": "reported",
+      "diluted_shares": "reported",
+      "other_claims": "reported",
+      "peer_ev_ebitda_1": "reported",
+      "peer_ev_ebitda_2": "reported",
+      "peer_ev_ebitda_3": "reported",
+      "subject_forward_ebitda": "forecast",
+      "total_debt": "reported"
+    },
+    "method_selection_rationale": "Base comparable-company EV/EBITDA is applicable because the fixture supplies a positive subject forward EBITDA forecast, three positive observed peer multiples, and a complete enterprise-to-equity bridge. The runtime median is used without invented weights or adjustments.",
+    "peer_selection_rationale": "Use all three synthetic peers exactly as supplied because each has a positive EV/EBITDA observation in the same evidence pack and common synthetic valuation period. The fixture supplies no peer identities or additional operating metrics, so no further exclusions, comparability adjustments, or weighting are supportable.",
+    "scenario": "Base",
+    "sensitivity": [
+      {
+        "case": "subject_metric_minus_10pct",
+        "input": "subject_forward_ebitda",
+        "result": "110",
+        "shock": "-0.1"
+      },
+      {
+        "case": "subject_metric_plus_10pct",
+        "input": "subject_forward_ebitda",
+        "result": "134",
+        "shock": "0.1"
+      },
+      {
+        "case": "peer_multiple_minus_10pct",
+        "input": "peer_ev_ebitda_",
+        "result": "110",
+        "shock": "-0.1"
+      },
+      {
+        "case": "peer_multiple_plus_10pct",
+        "input": "peer_ev_ebitda_",
+        "result": "134",
+        "shock": "0.1"
+      }
+    ]
+  }
+}

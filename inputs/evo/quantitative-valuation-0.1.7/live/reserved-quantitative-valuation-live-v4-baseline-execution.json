@@ -1,0 +1,45 @@
+{
+  "artifact_path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\quantitative-valuation-0.1.7\\live\\baseline\\artifact.json",
+  "artifact_sha256": "5418f7dc8c44eeaa1bb1b2bbdcc4eba380a169041982e396d61ab0824cab8952",
+  "case_id": "reserved-quantitative-valuation-live-v4",
+  "checks": [
+    {
+      "check_id": "live-artifact-identity",
+      "status": "passed"
+    },
+    {
+      "check_id": "baseline-has-no-scenario-or-comparable-results",
+      "status": "passed"
+    },
+    {
+      "check_id": "baseline-runtime-limitation-documented",
+      "status": "passed"
+    },
+    {
+      "check_id": "reserved-quantitative-deliverable",
+      "status": "failed"
+    }
+  ],
+  "completed_at": "2026-12-14T15:06:43.222472+00:00",
+  "evidence_paths": [
+    "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\quantitative-valuation-0.1.7\\conditions\\reserved-prompt-baseline.txt",
+    "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\quantitative-valuation-0.1.7\\live\\baseline\\requests\\comparable-ev-ebitda-base.json",
+    "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\quantitative-valuation-0.1.7\\live\\baseline\\results\\comparable-ev-ebitda-base.json",
+    "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\quantitative-valuation-0.1.7\\live\\baseline\\requests\\comparable-pe-base.json",
+    "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\quantitative-valuation-0.1.7\\live\\baseline\\results\\comparable-pe-base.json",
+    "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\quantitative-valuation-0.1.7\\live\\baseline\\requests\\dcf-base.json",
+    "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\quantitative-valuation-0.1.7\\live\\baseline\\results\\dcf-base.json",
+    "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\quantitative-valuation-0.1.7\\live\\baseline\\requests\\dcf-bear.json",
+    "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\quantitative-valuation-0.1.7\\live\\baseline\\results\\dcf-bear.json",
+    "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\quantitative-valuation-0.1.7\\live\\baseline\\requests\\dcf-bull.json",
+    "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\quantitative-valuation-0.1.7\\live\\baseline\\results\\dcf-bull.json",
+    "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\quantitative-valuation-0.1.7\\live\\baseline\\reproduction-verification.json"
+  ],
+  "native_agent_id": "agent-0",
+  "native_identity_source": "functions.Agent result",
+  "package_id": "0.1.6+22c35b3f5a2938740d16264ed956c2d24ae27a6c83cb49d6e2e6589064b85356",
+  "schema_version": "zxy.evo-live-execution/v1",
+  "side": "baseline",
+  "started_at": "2026-12-14T15:01:06.163331300Z",
+  "status": "failed"
+}

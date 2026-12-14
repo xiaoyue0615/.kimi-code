@@ -1,0 +1,19 @@
+{
+  "case_id": "dev-unlimited-budgets",
+  "command": [
+    "D:\\LeStoreDownload\\Python\\python.exe",
+    "-m",
+    "unittest",
+    "-v",
+    "test_controller.ControllerTests.test_unlimited_overall_and_task_budgets_do_not_force_finalization",
+    "test_controller.ControllerTests.test_unlimited_overall_budget_allows_late_package_approval"
+  ],
+  "completed_at": "2026-12-14T14:56:43.985380+00:00",
+  "log_path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\quantitative-valuation-0.1.7\\attempts\\dev-unlimited-budgets-candidate.log",
+  "log_sha256": "2ce9fddde89bdf561ab749f188b392ac80cb80822365ede13c38d4cc2499de05",
+  "package_id": "0.1.7+2739b9edf40dbc4f66135c8291f510d607ce1f62d1c5b3fd76ac3463a72bbed8",
+  "returncode": 0,
+  "side": "candidate",
+  "started_at": "2026-12-14T14:56:40.823989+00:00",
+  "status": "passed"
+}

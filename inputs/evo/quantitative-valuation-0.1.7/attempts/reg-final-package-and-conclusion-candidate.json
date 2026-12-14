@@ -1,0 +1,19 @@
+{
+  "case_id": "reg-final-package-and-conclusion",
+  "command": [
+    "D:\\LeStoreDownload\\Python\\python.exe",
+    "-m",
+    "unittest",
+    "-v",
+    "test_controller.ControllerTests.test_final_package_validation_precedes_approval_and_negative_can_complete",
+    "test_controller.ControllerTests.test_final_manifest_identity_review_report_and_approval_gaps_block"
+  ],
+  "completed_at": "2026-12-14T14:57:07.759201+00:00",
+  "log_path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\quantitative-valuation-0.1.7\\attempts\\reg-final-package-and-conclusion-candidate.log",
+  "log_sha256": "78f14a914c018504ef65f098d147a176eeb43e162270683f3e0d104283bfea52",
+  "package_id": "0.1.7+2739b9edf40dbc4f66135c8291f510d607ce1f62d1c5b3fd76ac3463a72bbed8",
+  "returncode": 0,
+  "side": "candidate",
+  "started_at": "2026-12-14T14:57:02.403481+00:00",
+  "status": "passed"
+}

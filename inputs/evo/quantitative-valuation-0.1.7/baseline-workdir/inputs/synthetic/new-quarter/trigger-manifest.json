@@ -1,0 +1,14 @@
+{
+  "schema_version": "zxy.update-trigger/v1",
+  "trigger_id": "synthetic-alder-fy2026-q1-trigger-v1",
+  "original_case_id": "synthetic-alder-fy2025",
+  "trigger_kind": "new_quarterly_filing",
+  "new_snapshot_path": "source-snapshot.json",
+  "notice": "FICTIONAL DATA — NOT A REAL COMPANY OR FILING",
+  "is_synthetic": true,
+  "expected_invalidation": {
+    "invalidate": ["financial-base", "valuation-base", "candidate-base", "review-base"],
+    "reuse": ["business-base"],
+    "duplicate_trigger": "Return the existing update case without creating work."
+  }
+}

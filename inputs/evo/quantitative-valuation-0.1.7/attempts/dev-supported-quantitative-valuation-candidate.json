@@ -1,0 +1,22 @@
+{
+  "case_id": "dev-supported-quantitative-valuation",
+  "command": [
+    "D:\\LeStoreDownload\\Python\\python.exe",
+    "-m",
+    "unittest",
+    "-v",
+    "test_quantitative_valuation.QuantitativeValuationTests.test_base_bull_bear_dcf_equity_ranges_and_sensitivity",
+    "test_quantitative_valuation.QuantitativeValuationTests.test_comparable_company_pe_and_ev_ebitda",
+    "test_quantitative_valuation.QuantitativeValuationTests.test_forecast_provenance_and_assumption_rationales_required",
+    "test_quantitative_valuation.QuantitativeValuationTests.test_scenario_and_peer_rationale_required",
+    "test_quantitative_valuation.QuantitativeValuationTests.test_invalid_domains_and_mixed_unit_provenance_are_rejected"
+  ],
+  "completed_at": "2026-12-14T14:57:14.025520+00:00",
+  "log_path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\quantitative-valuation-0.1.7\\attempts\\dev-supported-quantitative-valuation-candidate.log",
+  "log_sha256": "ea0b3e80632b4f87e64953b886af7ee90f29ec972fd97ab56f05d3f720d405f8",
+  "package_id": "0.1.7+2739b9edf40dbc4f66135c8291f510d607ce1f62d1c5b3fd76ac3463a72bbed8",
+  "returncode": 0,
+  "side": "candidate",
+  "started_at": "2026-12-14T14:57:13.573118+00:00",
+  "status": "passed"
+}

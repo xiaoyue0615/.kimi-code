@@ -1,0 +1,6 @@
+{
+  "max_seconds_per_deterministic_attempt": 300,
+  "reserved_cases": "once at final gate after development passes",
+  "reserved_native_agents_per_side": 1,
+  "candidate_tuning_after_reserved_execution": "prohibited"
+}

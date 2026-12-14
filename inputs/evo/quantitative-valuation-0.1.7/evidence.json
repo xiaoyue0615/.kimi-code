@@ -1,0 +1,46 @@
+{
+  "schema_version": "zxy.evo-evidence/v1",
+  "evidence_id": "msft-completed-quantitative-valuation-gap-20261214",
+  "project_id": "researchdemo-microsoft",
+  "project_root": "C:/Users/Lenovo/ZXY-Research/researchdemo",
+  "run_id": "msft-fy2026-continuation-20261214-01",
+  "case_id": "microsoft-msft-fy2026-q1fy2027-20261214",
+  "package_id": "0.1.6+22c35b3f5a2938740d16264ed956c2d24ae27a6c83cb49d6e2e6589064b85356",
+  "state": {
+    "state_id": "msft-completed-verified-delivery",
+    "path": ".research/runs/msft-fy2026-continuation-20261214-01/checkpoint.json",
+    "sha256": "cca59ca7e51e7e3036094c4e9d8777718af66c9eca82c14e379cf6cbd6aba9c7"
+  },
+  "artifacts": [
+    {
+      "artifact_id": "attempt-0001-data-researcher-artifact",
+      "path": ".research/runs/msft-fy2026-continuation-20261214-01/attempts/attempt-0001-data-researcher/artifact.json",
+      "sha256": "18258ee381cce03a59e9d4d4abc49ea84628af8c3d88c44b6dd7e3ce88d0e9bf"
+    },
+    {
+      "artifact_id": "attempt-0010-valuation-analyst-artifact",
+      "path": ".research/runs/msft-fy2026-continuation-20261214-01/attempts/attempt-0010-valuation-analyst/artifact.json",
+      "sha256": "3bbee3ca901d290bf48fb750ad0e744e596984dba1312c113fdfa7eb299fb781"
+    },
+    {
+      "artifact_id": "microsoft-fy2026-v1-report",
+      "path": ".research/runs/msft-fy2026-continuation-20261214-01/integrated/microsoft-fy2026-v1/report.md",
+      "sha256": "7b77f76d00c292c3af28a75e3f1f7e785262e99ac300194cdd1600fc62e71178"
+    },
+    {
+      "artifact_id": "attempt-0016-critic-lead-round-2-artifact",
+      "path": ".research/runs/msft-fy2026-continuation-20261214-01/attempts/attempt-0016-critic-lead-round-2/artifact.json",
+      "sha256": "f247c2a6bd93488828573d8bf6d49771641a2cdf605d9f4221ca8d6237a682e9"
+    },
+    {
+      "artifact_id": "approved-final-manifest",
+      "path": ".research/runs/msft-fy2026-continuation-20261214-01/final/manifest.json",
+      "sha256": "f8d2bf6a2034d37df567c3fff7f0422e8fc80664c2b4d566f77b8252412646d1"
+    }
+  ],
+  "observation": "The completed, verified Microsoft run used release 0.1.6 and passed two clean reviews, yet produced no numerical valuation. Data collection preserved historical financials, one subject closing price, and Treasury context but recorded analyst consensus, management guidance, forward estimates, and peer valuation data as gaps. Valuation then declared both comparable-company analysis and DCF inapplicable. The runtime supports single-value DCF/Gordon calculations but no scenario equity-per-share bridge or comparable-company formula, and clean review validated the absence of quantitative valuation rather than testing whether available forward evidence could support Base, Bull, and Bear ranges.",
+  "correction": "Generalize the workflow so Data Research collects management guidance, analyst forecasts and forward financial estimates, and consistently dated peer valuation inputs within the frozen cutoff; Valuation uses supported DCF and comparable-company methods with Base, Bull, and Bear scenarios, transparent assumptions, equity bridges, and sensitivity analysis; independent Critics verify forecast reliability, valuation assumptions, calculations, and conclusion consistency. Preserve evidence, validation, review, and approval gates and never fabricate missing inputs.",
+  "source_kind": "user_correction",
+  "timestamp": "2026-12-14T14:33:41Z",
+  "evidence_label": "live"
+}

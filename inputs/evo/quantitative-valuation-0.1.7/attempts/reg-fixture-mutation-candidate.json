@@ -1,0 +1,19 @@
+{
+  "case_id": "reg-fixture-mutation",
+  "command": [
+    "D:\\LeStoreDownload\\Python\\python.exe",
+    "-m",
+    "unittest",
+    "-v",
+    "test_validation.FixtureIdentityTests.test_original_and_copy_hashes_match",
+    "test_validation.FixtureIdentityTests.test_mutation_is_detected"
+  ],
+  "completed_at": "2026-12-14T14:57:09.138596+00:00",
+  "log_path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\quantitative-valuation-0.1.7\\attempts\\reg-fixture-mutation-candidate.log",
+  "log_sha256": "16283f1d60acc3c1a3495bdf4d3abb7ede0d777b01907aa466ce95765e83304e",
+  "package_id": "0.1.7+2739b9edf40dbc4f66135c8291f510d607ce1f62d1c5b3fd76ac3463a72bbed8",
+  "returncode": 0,
+  "side": "candidate",
+  "started_at": "2026-12-14T14:57:07.803492+00:00",
+  "status": "passed"
+}

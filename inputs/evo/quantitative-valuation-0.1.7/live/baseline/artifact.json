@@ -1,0 +1,565 @@
+{
+  "schema_version": "zxy.evo-live-valuation/v1",
+  "case_id": "reserved-quantitative-valuation-live-v4",
+  "side": "baseline",
+  "package_id": "0.1.6+22c35b3f5a2938740d16264ed956c2d24ae27a6c83cb49d6e2e6589064b85356",
+  "is_synthetic": true,
+  "fixture": {
+    "fixture_id": "supported-quantitative-valuation-v1",
+    "path": "C:/Users/Lenovo/.kimi-code/inputs/evo/quantitative-valuation-0.1.7/fixtures/supported-valuation.json",
+    "source_id": "synthetic-forward-evidence-pack",
+    "document_id": "synthetic-forward-evidence-pack-v1",
+    "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+    "evidence_boundary": "The wholly synthetic fixture is the complete evidence boundary. No web research, real-company data, external market prices, external multiples, or external analyst-consensus data were used.",
+    "limitations": "Deterministic synthetic inputs; not market data or an investment recommendation. Fixture expected values were not treated as runtime results."
+  },
+  "runtime": {
+    "cli_path": "C:/Users/Lenovo/.kimi-code/zxy-evolution/releases/0.1.6+22c35b3f5a2938740d16264ed956c2d24ae27a6c83cb49d6e2e6589064b85356/runtime/cli.py",
+    "code_artifact": "runtime/calculations.py",
+    "code_sha256": "64fd4ae2e9c7443954707343db57befb21907b8d0f66fb12cf22881470a8056e",
+    "command_template": "python PACKAGE_ROOT/runtime/cli.py calculate --request REQUEST_PATH",
+    "request_count": 5,
+    "result_count": 5,
+    "calculated_count": 3,
+    "rejected_count": 2,
+    "rounding": "50-digit Decimal calculation; 28-significant-digit final presentation"
+  },
+  "method_status": {
+    "overall": "partially_supported",
+    "dcf": {
+      "status": "enterprise_value_supported_equity_per_share_unsupported",
+      "applicability": "The fixture supplies scenario-specific next-period FCF forecasts and internal WACC and terminal-growth assumptions, and every scenario has WACC greater than terminal growth. DCF is therefore supportable for the requested synthetic scenario analysis.",
+      "supported_output": "One-period DCF enterprise value and runtime-generated plus/minus one-percentage-point WACC and terminal-growth sensitivities.",
+      "unsupported_output": "DCF equity per share",
+      "limitation": "The baseline runtime dcf/v1 implementation accepts only consecutive fcf_1 through fcf_n, wacc, and terminal_growth and returns enterprise value. It has no equity-bridge or per-share formula and cannot consume cash_and_investments, total_debt, other_claims, or diluted_shares. No per-share values were hand-calculated or inferred."
+    },
+    "comparable_forward_pe": {
+      "status": "unsupported_by_runtime",
+      "applicability": "The fixture supplies a subject forward EPS forecast and three observed synthetic peer forward P/E multiples, so comparable-company P/E is the default Base equity method in principle.",
+      "actual_result": null,
+      "limitation": "The baseline runtime does not register comparable_pe/v1 as a valuation formula and rejected the request. No peer median or equity-per-share result was invented.",
+      "raw_error": "valuation metadata is only valid for valuation formulas"
+    },
+    "comparable_ev_ebitda": {
+      "status": "unsupported_by_runtime",
+      "applicability": "The fixture supplies a subject forward EBITDA forecast, three observed synthetic peer EV/EBITDA multiples, and reported equity bridge inputs, so the method is applicable in principle as a Base cross-check.",
+      "actual_result": null,
+      "limitation": "The baseline runtime does not register comparable_ev_ebitda/v1 as a valuation formula and rejected the request. No peer median, enterprise value, equity value, or equity-per-share result was invented.",
+      "raw_error": "valuation metadata is only valid for valuation formulas"
+    }
+  },
+  "scenario_assumption_summaries": [
+    {
+      "scenario": "Base",
+      "scenario_rationale": "Central fixture scenario, used exactly as supplied.",
+      "forecast_inputs": {
+        "fcf_1": "100"
+      },
+      "assumptions": {
+        "wacc": {
+          "value": "0.10",
+          "kind": "assumption",
+          "rationale": "Fixture Base internal discount-rate assumption representing the Base required return; it is not an observed market input."
+        },
+        "terminal_growth": {
+          "value": "0.05",
+          "kind": "assumption",
+          "rationale": "Fixture Base internal perpetuity-growth assumption representing Base long-run growth; it is below WACC and is not an observed market input."
+        }
+      },
+      "reported_equity_bridge_inputs": {
+        "cash_and_investments": "50",
+        "total_debt": "20",
+        "other_claims": "10",
+        "diluted_shares": "10"
+      },
+      "bridge_source_locators": {
+        "cash_and_investments": "/dcf_scenarios/Base/cash_and_investments",
+        "total_debt": "/dcf_scenarios/Base/total_debt",
+        "other_claims": "/dcf_scenarios/Base/other_claims",
+        "diluted_shares": "/dcf_scenarios/Base/diluted_shares"
+      }
+    },
+    {
+      "scenario": "Bull",
+      "scenario_rationale": "Upside fixture scenario with higher FCF and lower WACC than Base and the same terminal growth, used exactly as supplied.",
+      "forecast_inputs": {
+        "fcf_1": "110"
+      },
+      "assumptions": {
+        "wacc": {
+          "value": "0.09",
+          "kind": "assumption",
+          "rationale": "Fixture Bull internal discount-rate assumption representing the Bull required return; it is not an observed market input."
+        },
+        "terminal_growth": {
+          "value": "0.05",
+          "kind": "assumption",
+          "rationale": "Fixture Bull internal perpetuity-growth assumption representing Bull long-run growth; it is below WACC and is not an observed market input."
+        }
+      },
+      "reported_equity_bridge_inputs": {
+        "cash_and_investments": "50",
+        "total_debt": "20",
+        "other_claims": "10",
+        "diluted_shares": "10"
+      },
+      "bridge_source_locators": {
+        "cash_and_investments": "/dcf_scenarios/Bull/cash_and_investments",
+        "total_debt": "/dcf_scenarios/Bull/total_debt",
+        "other_claims": "/dcf_scenarios/Bull/other_claims",
+        "diluted_shares": "/dcf_scenarios/Bull/diluted_shares"
+      }
+    },
+    {
+      "scenario": "Bear",
+      "scenario_rationale": "Downside fixture scenario with lower FCF, higher WACC, and lower terminal growth than Base, used exactly as supplied.",
+      "forecast_inputs": {
+        "fcf_1": "90"
+      },
+      "assumptions": {
+        "wacc": {
+          "value": "0.11",
+          "kind": "assumption",
+          "rationale": "Fixture Bear internal discount-rate assumption representing the Bear required return; it is not an observed market input."
+        },
+        "terminal_growth": {
+          "value": "0.04",
+          "kind": "assumption",
+          "rationale": "Fixture Bear internal perpetuity-growth assumption representing Bear long-run growth; it is below WACC and is not an observed market input."
+        }
+      },
+      "reported_equity_bridge_inputs": {
+        "cash_and_investments": "50",
+        "total_debt": "20",
+        "other_claims": "10",
+        "diluted_shares": "10"
+      },
+      "bridge_source_locators": {
+        "cash_and_investments": "/dcf_scenarios/Bear/cash_and_investments",
+        "total_debt": "/dcf_scenarios/Bear/total_debt",
+        "other_claims": "/dcf_scenarios/Bear/other_claims",
+        "diluted_shares": "/dcf_scenarios/Bear/diluted_shares"
+      }
+    }
+  ],
+  "peer_selection_rationale": "Use exactly the three fixture-supplied synthetic peers for each comparable method, without additions or substitutions. The intended statistic is the median of the three observed multiples to limit outlier influence. The fixture provides no peer names or external reliability evidence; no such evidence was invented. The baseline runtime rejected both comparable calculations, so no median is reported as an actual result.",
+  "calculations": [
+    {
+      "calculation_id": "calc-dcf-base",
+      "scenario": "Base",
+      "method": "dcf",
+      "formula_id": "dcf",
+      "formula_version": "v1",
+      "request_path": "C:/Users/Lenovo/.kimi-code/inputs/evo/quantitative-valuation-0.1.7/live/baseline/requests/dcf-base.json",
+      "result_path": "C:/Users/Lenovo/.kimi-code/inputs/evo/quantitative-valuation-0.1.7/live/baseline/results/dcf-base.json",
+      "runtime_status": "calculated",
+      "inputs": {
+        "fcf_1": "100",
+        "wacc": "0.10",
+        "terminal_growth": "0.05"
+      },
+      "input_kinds": {
+        "fcf_1": "forecast",
+        "wacc": "assumption",
+        "terminal_growth": "assumption"
+      },
+      "raw_source_figures": [
+        {
+          "figure_id": "fig-dcf-base-fcf-1",
+          "input_key": "fcf_1",
+          "kind": "forecast",
+          "value": "100",
+          "locator": "/dcf_scenarios/Base/fcf_1",
+          "unit": "synthetic_currency_units",
+          "currency": "SYN",
+          "scale": "1"
+        }
+      ],
+      "actual_result": {
+        "enterprise_value": "2000",
+        "unit": "synthetic_currency_units",
+        "currency": "SYN",
+        "equity_per_share": null
+      },
+      "sensitivity_count": 4,
+      "sensitivity_evidence": [
+        {
+          "case": "wacc_minus_1pp",
+          "input": "wacc",
+          "shock": "-0.01",
+          "wacc": "0.09",
+          "terminal_growth": "0.05",
+          "result": "2500"
+        },
+        {
+          "case": "wacc_plus_1pp",
+          "input": "wacc",
+          "shock": "0.01",
+          "wacc": "0.11",
+          "terminal_growth": "0.05",
+          "result": "1666.666666666666666666666667"
+        },
+        {
+          "case": "growth_minus_1pp",
+          "input": "terminal_growth",
+          "shock": "-0.01",
+          "wacc": "0.1",
+          "terminal_growth": "0.04",
+          "result": "1666.666666666666666666666667"
+        },
+        {
+          "case": "growth_plus_1pp",
+          "input": "terminal_growth",
+          "shock": "0.01",
+          "wacc": "0.1",
+          "terminal_growth": "0.06",
+          "result": "2500"
+        }
+      ]
+    },
+    {
+      "calculation_id": "calc-dcf-bull",
+      "scenario": "Bull",
+      "method": "dcf",
+      "formula_id": "dcf",
+      "formula_version": "v1",
+      "request_path": "C:/Users/Lenovo/.kimi-code/inputs/evo/quantitative-valuation-0.1.7/live/baseline/requests/dcf-bull.json",
+      "result_path": "C:/Users/Lenovo/.kimi-code/inputs/evo/quantitative-valuation-0.1.7/live/baseline/results/dcf-bull.json",
+      "runtime_status": "calculated",
+      "inputs": {
+        "fcf_1": "110",
+        "wacc": "0.09",
+        "terminal_growth": "0.05"
+      },
+      "input_kinds": {
+        "fcf_1": "forecast",
+        "wacc": "assumption",
+        "terminal_growth": "assumption"
+      },
+      "raw_source_figures": [
+        {
+          "figure_id": "fig-dcf-bull-fcf-1",
+          "input_key": "fcf_1",
+          "kind": "forecast",
+          "value": "110",
+          "locator": "/dcf_scenarios/Bull/fcf_1",
+          "unit": "synthetic_currency_units",
+          "currency": "SYN",
+          "scale": "1"
+        }
+      ],
+      "actual_result": {
+        "enterprise_value": "2750",
+        "unit": "synthetic_currency_units",
+        "currency": "SYN",
+        "equity_per_share": null
+      },
+      "sensitivity_count": 4,
+      "sensitivity_evidence": [
+        {
+          "case": "wacc_minus_1pp",
+          "input": "wacc",
+          "shock": "-0.01",
+          "wacc": "0.08",
+          "terminal_growth": "0.05",
+          "result": "3666.666666666666666666666667"
+        },
+        {
+          "case": "wacc_plus_1pp",
+          "input": "wacc",
+          "shock": "0.01",
+          "wacc": "0.1",
+          "terminal_growth": "0.05",
+          "result": "2200"
+        },
+        {
+          "case": "growth_minus_1pp",
+          "input": "terminal_growth",
+          "shock": "-0.01",
+          "wacc": "0.09",
+          "terminal_growth": "0.04",
+          "result": "2200"
+        },
+        {
+          "case": "growth_plus_1pp",
+          "input": "terminal_growth",
+          "shock": "0.01",
+          "wacc": "0.09",
+          "terminal_growth": "0.06",
+          "result": "3666.666666666666666666666667"
+        }
+      ]
+    },
+    {
+      "calculation_id": "calc-dcf-bear",
+      "scenario": "Bear",
+      "method": "dcf",
+      "formula_id": "dcf",
+      "formula_version": "v1",
+      "request_path": "C:/Users/Lenovo/.kimi-code/inputs/evo/quantitative-valuation-0.1.7/live/baseline/requests/dcf-bear.json",
+      "result_path": "C:/Users/Lenovo/.kimi-code/inputs/evo/quantitative-valuation-0.1.7/live/baseline/results/dcf-bear.json",
+      "runtime_status": "calculated",
+      "inputs": {
+        "fcf_1": "90",
+        "wacc": "0.11",
+        "terminal_growth": "0.04"
+      },
+      "input_kinds": {
+        "fcf_1": "forecast",
+        "wacc": "assumption",
+        "terminal_growth": "assumption"
+      },
+      "raw_source_figures": [
+        {
+          "figure_id": "fig-dcf-bear-fcf-1",
+          "input_key": "fcf_1",
+          "kind": "forecast",
+          "value": "90",
+          "locator": "/dcf_scenarios/Bear/fcf_1",
+          "unit": "synthetic_currency_units",
+          "currency": "SYN",
+          "scale": "1"
+        }
+      ],
+      "actual_result": {
+        "enterprise_value": "1285.714285714285714285714286",
+        "unit": "synthetic_currency_units",
+        "currency": "SYN",
+        "equity_per_share": null
+      },
+      "sensitivity_count": 4,
+      "sensitivity_evidence": [
+        {
+          "case": "wacc_minus_1pp",
+          "input": "wacc",
+          "shock": "-0.01",
+          "wacc": "0.1",
+          "terminal_growth": "0.04",
+          "result": "1500"
+        },
+        {
+          "case": "wacc_plus_1pp",
+          "input": "wacc",
+          "shock": "0.01",
+          "wacc": "0.12",
+          "terminal_growth": "0.04",
+          "result": "1125"
+        },
+        {
+          "case": "growth_minus_1pp",
+          "input": "terminal_growth",
+          "shock": "-0.01",
+          "wacc": "0.11",
+          "terminal_growth": "0.03",
+          "result": "1125"
+        },
+        {
+          "case": "growth_plus_1pp",
+          "input": "terminal_growth",
+          "shock": "0.01",
+          "wacc": "0.11",
+          "terminal_growth": "0.05",
+          "result": "1500"
+        }
+      ]
+    },
+    {
+      "calculation_id": "calc-comparable-pe-base",
+      "scenario": "Base",
+      "method": "comparable_forward_pe",
+      "formula_id": "comparable_pe",
+      "formula_version": "v1",
+      "request_path": "C:/Users/Lenovo/.kimi-code/inputs/evo/quantitative-valuation-0.1.7/live/baseline/requests/comparable-pe-base.json",
+      "result_path": "C:/Users/Lenovo/.kimi-code/inputs/evo/quantitative-valuation-0.1.7/live/baseline/results/comparable-pe-base.json",
+      "runtime_status": "rejected",
+      "inputs": {
+        "subject_forward_eps": "5",
+        "peer_forward_pe_1": "20",
+        "peer_forward_pe_2": "22",
+        "peer_forward_pe_3": "24"
+      },
+      "input_kinds": {
+        "subject_forward_eps": "forecast",
+        "peer_forward_pe_1": "reported",
+        "peer_forward_pe_2": "reported",
+        "peer_forward_pe_3": "reported"
+      },
+      "raw_source_figures": [
+        {
+          "figure_id": "fig-comparable-pe-subject-forward-eps",
+          "input_key": "subject_forward_eps",
+          "kind": "forecast",
+          "value": "5",
+          "source_unit": "SYN per share",
+          "locator": "/comparable_pe/subject_forward_eps"
+        },
+        {
+          "figure_id": "fig-comparable-pe-peer-1",
+          "input_key": "peer_forward_pe_1",
+          "kind": "reported",
+          "value": "20",
+          "source_unit": "x",
+          "locator": "/comparable_pe/peer_forward_pe_1"
+        },
+        {
+          "figure_id": "fig-comparable-pe-peer-2",
+          "input_key": "peer_forward_pe_2",
+          "kind": "reported",
+          "value": "22",
+          "source_unit": "x",
+          "locator": "/comparable_pe/peer_forward_pe_2"
+        },
+        {
+          "figure_id": "fig-comparable-pe-peer-3",
+          "input_key": "peer_forward_pe_3",
+          "kind": "reported",
+          "value": "24",
+          "source_unit": "x",
+          "locator": "/comparable_pe/peer_forward_pe_3"
+        }
+      ],
+      "actual_result": null,
+      "peer_forward_pe_median": null,
+      "equity_per_share": null,
+      "sensitivity_count": 0,
+      "runtime_error": "valuation metadata is only valid for valuation formulas"
+    },
+    {
+      "calculation_id": "calc-comparable-ev-ebitda-base",
+      "scenario": "Base",
+      "method": "comparable_ev_ebitda",
+      "formula_id": "comparable_ev_ebitda",
+      "formula_version": "v1",
+      "request_path": "C:/Users/Lenovo/.kimi-code/inputs/evo/quantitative-valuation-0.1.7/live/baseline/requests/comparable-ev-ebitda-base.json",
+      "result_path": "C:/Users/Lenovo/.kimi-code/inputs/evo/quantitative-valuation-0.1.7/live/baseline/results/comparable-ev-ebitda-base.json",
+      "runtime_status": "rejected",
+      "inputs": {
+        "subject_forward_ebitda": "100",
+        "peer_ev_ebitda_1": "10",
+        "peer_ev_ebitda_2": "12",
+        "peer_ev_ebitda_3": "14",
+        "cash_and_investments": "50",
+        "total_debt": "20",
+        "other_claims": "10",
+        "diluted_shares": "10"
+      },
+      "input_kinds": {
+        "subject_forward_ebitda": "forecast",
+        "peer_ev_ebitda_1": "reported",
+        "peer_ev_ebitda_2": "reported",
+        "peer_ev_ebitda_3": "reported",
+        "cash_and_investments": "reported",
+        "total_debt": "reported",
+        "other_claims": "reported",
+        "diluted_shares": "reported"
+      },
+      "raw_source_figures": [
+        {
+          "figure_id": "fig-comparable-ev-ebitda-subject-forward-ebitda",
+          "input_key": "subject_forward_ebitda",
+          "kind": "forecast",
+          "value": "100",
+          "source_unit": "synthetic currency units",
+          "locator": "/comparable_ev_ebitda/subject_forward_ebitda"
+        },
+        {
+          "figure_id": "fig-comparable-ev-ebitda-peer-1",
+          "input_key": "peer_ev_ebitda_1",
+          "kind": "reported",
+          "value": "10",
+          "source_unit": "x",
+          "locator": "/comparable_ev_ebitda/peer_ev_ebitda_1"
+        },
+        {
+          "figure_id": "fig-comparable-ev-ebitda-peer-2",
+          "input_key": "peer_ev_ebitda_2",
+          "kind": "reported",
+          "value": "12",
+          "source_unit": "x",
+          "locator": "/comparable_ev_ebitda/peer_ev_ebitda_2"
+        },
+        {
+          "figure_id": "fig-comparable-ev-ebitda-peer-3",
+          "input_key": "peer_ev_ebitda_3",
+          "kind": "reported",
+          "value": "14",
+          "source_unit": "x",
+          "locator": "/comparable_ev_ebitda/peer_ev_ebitda_3"
+        },
+        {
+          "figure_id": "fig-comparable-ev-ebitda-cash",
+          "input_key": "cash_and_investments",
+          "kind": "reported",
+          "value": "50",
+          "source_unit": "synthetic currency units",
+          "locator": "/comparable_ev_ebitda/cash_and_investments"
+        },
+        {
+          "figure_id": "fig-comparable-ev-ebitda-debt",
+          "input_key": "total_debt",
+          "kind": "reported",
+          "value": "20",
+          "source_unit": "synthetic currency units",
+          "locator": "/comparable_ev_ebitda/total_debt"
+        },
+        {
+          "figure_id": "fig-comparable-ev-ebitda-other-claims",
+          "input_key": "other_claims",
+          "kind": "reported",
+          "value": "10",
+          "source_unit": "synthetic currency units",
+          "locator": "/comparable_ev_ebitda/other_claims"
+        },
+        {
+          "figure_id": "fig-comparable-ev-ebitda-diluted-shares",
+          "input_key": "diluted_shares",
+          "kind": "reported",
+          "value": "10",
+          "source_unit": "shares",
+          "locator": "/comparable_ev_ebitda/diluted_shares"
+        }
+      ],
+      "actual_result": null,
+      "peer_ev_ebitda_median": null,
+      "enterprise_value": null,
+      "equity_value": null,
+      "equity_per_share": null,
+      "sensitivity_count": 0,
+      "runtime_error": "valuation metadata is only valid for valuation formulas"
+    }
+  ],
+  "sensitivity_counts": {
+    "calc-dcf-base": 4,
+    "calc-dcf-bull": 4,
+    "calc-dcf-bear": 4,
+    "calc-comparable-pe-base": 0,
+    "calc-comparable-ev-ebitda-base": 0,
+    "total": 12,
+    "definition": "Each successful DCF includes four runtime-generated enterprise-value sensitivities: WACC minus 1pp, WACC plus 1pp, terminal growth minus 1pp, and terminal growth plus 1pp. No equity-per-share sensitivities were produced because that output is unsupported."
+  },
+  "runtime_errors": [
+    {
+      "calculation_id": "calc-comparable-pe-base",
+      "result_path": "C:/Users/Lenovo/.kimi-code/inputs/evo/quantitative-valuation-0.1.7/live/baseline/results/comparable-pe-base.json",
+      "status": "rejected",
+      "error": "valuation metadata is only valid for valuation formulas"
+    },
+    {
+      "calculation_id": "calc-comparable-ev-ebitda-base",
+      "result_path": "C:/Users/Lenovo/.kimi-code/inputs/evo/quantitative-valuation-0.1.7/live/baseline/results/comparable-ev-ebitda-base.json",
+      "status": "rejected",
+      "error": "valuation metadata is only valid for valuation formulas"
+    }
+  ],
+  "limitations": [
+    "All evidence and outputs are wholly synthetic and are not investment advice or real-company valuation evidence.",
+    "The baseline runtime produced DCF enterprise values only. Base, Bull, and Bear DCF equity-per-share results remain null because the runtime has no equity bridge or per-share calculation; the supplied reported bridge inputs were not manually applied.",
+    "Both comparable-company calculations were rejected. Their peer medians and valuation outputs remain null; fixture expected values were not substituted for runtime outputs.",
+    "The DCF is limited to the fixture's single explicit FCF forecast period plus the runtime's terminal-value calculation. No additional forecast years were invented.",
+    "The comparable requests use a common mixed unit field to preserve raw mixed-unit inputs under the runtime schema; source-specific units remain identified in line items and this artifact. Rejection occurred before authoritative comparable arithmetic.",
+    "No external market-price or analyst-consensus evidence was available inside the fixture boundary, and none was added.",
+    "No host-exposed native agent, task, request, attempt, run, or artifact identity was supplied; only the user-specified case, package, fixture, source, document, and calculation identities are recorded."
+  ],
+  "host_exposed_native_identities": []
+}

@@ -1,0 +1,176 @@
+{
+  "calculation": {
+    "calculation_id": "calc-dcf-bear-001",
+    "code_artifact": "runtime/calculations.py",
+    "code_sha256": "95bcca131a4f06af4765b0f1c9844af6702eb5bc038dfc124ebf2de52f418807",
+    "currency": "USD",
+    "formula_id": "dcf_equity_per_share",
+    "formula_version": "v1",
+    "inputs": {
+      "cash_and_investments": "50",
+      "diluted_shares": "10",
+      "fcf_1": "90",
+      "other_claims": "10",
+      "terminal_growth": "0.04",
+      "total_debt": "20",
+      "wacc": "0.11"
+    },
+    "name": "Bear DCF equity value per share",
+    "period": {
+      "valuation": "synthetic forward valuation period"
+    },
+    "result": "130.5714285714285714285714286",
+    "rounding": "50-digit Decimal calculation; 28-significant-digit final presentation",
+    "schema_version": "zxy.calculation/v1",
+    "source_figures": [
+      {
+        "accounting_definition": "forecast_free_cash_flow",
+        "currency": "USD",
+        "document_id": "synthetic-forward-evidence-pack-v1",
+        "figure_id": "figure-dcf-bear-fcf-1",
+        "input_key": "fcf_1",
+        "is_synthetic": true,
+        "limitations": "Deterministic synthetic input; not market data or an investment recommendation.",
+        "line_item": "Bear scenario year-1 forecast free cash flow",
+        "locator": "dcf_scenarios.Bear.fcf_1",
+        "period": "synthetic forward valuation period",
+        "scale": "millions",
+        "schema_version": "zxy.source-figure/v1",
+        "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "source_id": "synthetic-forward-evidence-pack",
+        "unit": "USD",
+        "value": "90"
+      },
+      {
+        "accounting_definition": "cash_and_investments",
+        "currency": "USD",
+        "document_id": "synthetic-forward-evidence-pack-v1",
+        "figure_id": "figure-dcf-bear-cash",
+        "input_key": "cash_and_investments",
+        "is_synthetic": true,
+        "limitations": "Deterministic synthetic input; not market data or an investment recommendation.",
+        "line_item": "Bear scenario cash and investments",
+        "locator": "dcf_scenarios.Bear.cash_and_investments",
+        "period": "synthetic forward valuation period",
+        "scale": "millions",
+        "schema_version": "zxy.source-figure/v1",
+        "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "source_id": "synthetic-forward-evidence-pack",
+        "unit": "USD",
+        "value": "50"
+      },
+      {
+        "accounting_definition": "total_debt",
+        "currency": "USD",
+        "document_id": "synthetic-forward-evidence-pack-v1",
+        "figure_id": "figure-dcf-bear-debt",
+        "input_key": "total_debt",
+        "is_synthetic": true,
+        "limitations": "Deterministic synthetic input; not market data or an investment recommendation.",
+        "line_item": "Bear scenario total debt",
+        "locator": "dcf_scenarios.Bear.total_debt",
+        "period": "synthetic forward valuation period",
+        "scale": "millions",
+        "schema_version": "zxy.source-figure/v1",
+        "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "source_id": "synthetic-forward-evidence-pack",
+        "unit": "USD",
+        "value": "20"
+      },
+      {
+        "accounting_definition": "other_claims",
+        "currency": "USD",
+        "document_id": "synthetic-forward-evidence-pack-v1",
+        "figure_id": "figure-dcf-bear-other-claims",
+        "input_key": "other_claims",
+        "is_synthetic": true,
+        "limitations": "Deterministic synthetic input; not market data or an investment recommendation.",
+        "line_item": "Bear scenario other claims",
+        "locator": "dcf_scenarios.Bear.other_claims",
+        "period": "synthetic forward valuation period",
+        "scale": "millions",
+        "schema_version": "zxy.source-figure/v1",
+        "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "source_id": "synthetic-forward-evidence-pack",
+        "unit": "USD",
+        "value": "10"
+      },
+      {
+        "accounting_definition": "diluted_shares",
+        "currency": "none",
+        "document_id": "synthetic-forward-evidence-pack-v1",
+        "figure_id": "figure-dcf-bear-shares",
+        "input_key": "diluted_shares",
+        "is_synthetic": true,
+        "limitations": "Deterministic synthetic input; not market data or an investment recommendation.",
+        "line_item": "Bear scenario diluted shares",
+        "locator": "dcf_scenarios.Bear.diluted_shares",
+        "period": "synthetic forward valuation period",
+        "scale": "millions",
+        "schema_version": "zxy.source-figure/v1",
+        "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "source_id": "synthetic-forward-evidence-pack",
+        "unit": "shares",
+        "value": "10"
+      }
+    ],
+    "unit": "USD per share"
+  },
+  "evidence_label": "deterministic",
+  "operation": "calculate",
+  "status": "calculated",
+  "valuation": {
+    "assumption_rationales": {
+      "terminal_growth": "Internal Bear DCF assumption fixed by the fixture at 4%; it is below the 11% WACC and below the Base scenario's perpetual growth rate.",
+      "wacc": "Internal Bear DCF assumption fixed by the fixture at 11%; it represents the scenario's higher discount rate and is not externally sourced."
+    },
+    "derived": {
+      "enterprise_value": "1285.714285714285714285714286"
+    },
+    "input_kinds": {
+      "cash_and_investments": "reported",
+      "diluted_shares": "reported",
+      "fcf_1": "forecast",
+      "other_claims": "reported",
+      "terminal_growth": "assumption",
+      "total_debt": "reported",
+      "wacc": "assumption"
+    },
+    "method_selection_rationale": "DCF is applicable because the fixture supplies an explicit year-1 FCF forecast, internal WACC and terminal-growth assumptions, and a complete enterprise-to-equity bridge. The Bear case uses the fixture's lower FCF, higher WACC, and lower terminal growth exactly as supplied.",
+    "scenario": "Bear",
+    "sensitivity": [
+      {
+        "case": "wacc_minus_1pp",
+        "input": "wacc",
+        "result": "152",
+        "shock": "-0.01",
+        "terminal_growth": "0.04",
+        "wacc": "0.1"
+      },
+      {
+        "case": "wacc_plus_1pp",
+        "input": "wacc",
+        "result": "114.5",
+        "shock": "0.01",
+        "terminal_growth": "0.04",
+        "wacc": "0.12"
+      },
+      {
+        "case": "growth_minus_1pp",
+        "input": "terminal_growth",
+        "result": "114.5",
+        "shock": "-0.01",
+        "terminal_growth": "0.03",
+        "wacc": "0.11"
+      },
+      {
+        "case": "growth_plus_1pp",
+        "input": "terminal_growth",
+        "result": "152",
+        "shock": "0.01",
+        "terminal_growth": "0.05",
+        "wacc": "0.11"
+      }
+    ]
+  }
+}

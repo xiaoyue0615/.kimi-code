@@ -1,0 +1,16 @@
+Execute the reserved zxy-research-v4 quantitative-valuation case once for the SIDE package.
+
+Package root: PACKAGE_ROOT
+Package ID: PACKAGE_ID
+Synthetic fixture: C:/Users/Lenovo/.kimi-code/inputs/evo/quantitative-valuation-0.1.7/fixtures/supported-valuation.json
+Output directory: OUTPUT_DIR
+
+Read the package's agents/valuation-analyst.md and skills/research-methods/SKILL.md, the fixture, and the runtime calculation schema as needed. The fixture is wholly synthetic. Treat it as the complete evidence boundary; do not use web research or real-company data.
+
+Produce Base, Bull, and Bear DCF equity-per-share calculations, one Base comparable-company forward P/E calculation, and one Base comparable-company EV/EBITDA calculation. Use each fixture scenario exactly as supplied. Label the FCF and subject forward EPS/EBITDA inputs as forecast with raw source figures; label observed peer multiples and bridge inputs as reported with raw source figures; label internal DCF WACC and terminal-growth inputs as assumptions with input-specific rationales. Supply scenario and peer-selection rationales. Preserve mixed units exactly as required by the executing runtime.
+
+For every calculation, write a zxy.calculation-request/v1 JSON request under OUTPUT_DIR/requests and execute exactly:
+python PACKAGE_ROOT/runtime/cli.py calculate --request REQUEST_PATH
+Write each raw runtime result under OUTPUT_DIR/results. Give each request/result pair the same filename in those two directories. Use only that package runtime for authoritative arithmetic. Do not hand-calculate a substitute, import another package, or modify the package, fixture, or any Evo record.
+
+Write OUTPUT_DIR/artifact.json with schema_version zxy.evo-live-valuation/v1, case_id reserved-quantitative-valuation-live-v4, side SIDE, package_id PACKAGE_ID, is_synthetic true, method status, scenario assumption summaries, request/result paths and calculation IDs, actual results if supported, sensitivity counts, limitations, and any runtime errors. If the package cannot perform a required method, document the precise method-specific limitation and raw error; do not invent a result. Do not claim a native identity that the host did not expose to you. Return a concise completion summary and actual output paths.

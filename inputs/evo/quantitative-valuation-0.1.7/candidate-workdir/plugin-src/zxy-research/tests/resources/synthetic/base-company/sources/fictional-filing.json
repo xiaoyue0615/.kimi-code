@@ -1,0 +1,15 @@
+{
+  "schema_version": "zxy.synthetic-filing/v1",
+  "document_id": "fiction-alder-fy2025-001",
+  "company": "Alder Example Industries (wholly fictional)",
+  "notice": "FICTIONAL DATA — NOT A REAL COMPANY OR FILING",
+  "is_synthetic": true,
+  "limitations": "All names, values, dates, and disclosures are invented for testing.",
+  "statements": [
+    {"statement": "income", "period": "FY2024", "unit": "USD", "currency": "USD", "scale": "millions", "revenue": "1000", "cost_of_sales": "600", "operating_income": "200", "net_income": "150", "notice": "FICTIONAL DATA — NOT A REAL COMPANY OR FILING", "is_synthetic": true},
+    {"statement": "income", "period": "FY2025", "unit": "USD", "currency": "USD", "scale": "millions", "revenue": "1200", "cost_of_sales": "684", "operating_income": "276", "net_income": "210", "notice": "FICTIONAL DATA — NOT A REAL COMPANY OR FILING", "is_synthetic": true},
+    {"statement": "cash_flow", "period": "FY2025", "unit": "USD", "currency": "USD", "scale": "millions", "operating_cash_flow": "250", "capital_expenditure": "-60", "notice": "FICTIONAL DATA — NOT A REAL COMPANY OR FILING", "is_synthetic": true},
+    {"statement": "balance_sheet", "period": "FY2024", "unit": "USD", "currency": "USD", "scale": "millions", "current_assets": "500", "current_liabilities": "250", "total_assets": "1500", "total_equity": "750", "total_debt": "300", "notice": "FICTIONAL DATA — NOT A REAL COMPANY OR FILING", "is_synthetic": true},
+    {"statement": "balance_sheet", "period": "FY2025", "unit": "USD", "currency": "USD", "scale": "millions", "current_assets": "650", "current_liabilities": "300", "total_assets": "1800", "total_equity": "900", "total_debt": "360", "notice": "FICTIONAL DATA — NOT A REAL COMPANY OR FILING", "is_synthetic": true}
+  ]
+}

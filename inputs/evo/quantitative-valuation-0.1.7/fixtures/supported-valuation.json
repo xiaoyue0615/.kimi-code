@@ -1,0 +1,41 @@
+{
+  "schema_version": "zxy.synthetic-quantitative-valuation/v1",
+  "is_synthetic": true,
+  "fixture_id": "supported-quantitative-valuation-v1",
+  "source": {
+    "source_id": "synthetic-forward-evidence-pack",
+    "document_id": "synthetic-forward-evidence-pack-v1",
+    "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+    "locator": "Wholly fictional forecast and peer valuation records",
+    "limitations": "Deterministic synthetic inputs; not market data or an investment recommendation."
+  },
+  "dcf_scenarios": {
+    "Bear": {"fcf_1": "90", "wacc": "0.11", "terminal_growth": "0.04", "cash_and_investments": "50", "total_debt": "20", "other_claims": "10", "diluted_shares": "10"},
+    "Base": {"fcf_1": "100", "wacc": "0.10", "terminal_growth": "0.05", "cash_and_investments": "50", "total_debt": "20", "other_claims": "10", "diluted_shares": "10"},
+    "Bull": {"fcf_1": "110", "wacc": "0.09", "terminal_growth": "0.05", "cash_and_investments": "50", "total_debt": "20", "other_claims": "10", "diluted_shares": "10"}
+  },
+  "comparable_pe": {
+    "subject_forward_eps": "5",
+    "peer_forward_pe_1": "20",
+    "peer_forward_pe_2": "22",
+    "peer_forward_pe_3": "24"
+  },
+  "comparable_ev_ebitda": {
+    "subject_forward_ebitda": "100",
+    "peer_ev_ebitda_1": "10",
+    "peer_ev_ebitda_2": "12",
+    "peer_ev_ebitda_3": "14",
+    "cash_and_investments": "50",
+    "total_debt": "20",
+    "other_claims": "10",
+    "diluted_shares": "10"
+  },
+  "expected": {
+    "base_dcf_enterprise_value": "2000",
+    "base_dcf_equity_per_share": "202",
+    "peer_forward_pe_median": "22",
+    "comparable_pe_equity_per_share": "110",
+    "peer_ev_ebitda_median": "12",
+    "comparable_ev_ebitda_equity_per_share": "122"
+  }
+}

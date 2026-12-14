@@ -1,0 +1,50 @@
+{
+  "schema_version": "zxy.evo-candidate-change/v1",
+  "signal_id": "signal-66db9178534059e14848ffdd",
+  "diagnosis_id": "diagnosis-5e312036214eb8976ca7b74f",
+  "baseline_package_id": "0.1.6+22c35b3f5a2938740d16264ed956c2d24ae27a6c83cb49d6e2e6589064b85356",
+  "changes": [
+    {
+      "path": "agents/critic-lead.md",
+      "reason": "Make numerical valuation and questionable inapplicability material concerns requiring independent valuation-critic review.",
+      "before_sha256": "6aefdd5f4a5e89abe70060d1caf939ea6e84f6493bb8fc75c4981153b5d5592e",
+      "after_sha256": "cfd2ecc75a9fa0e74930dda96dca51155b657bf4ad533df675c091a5000d2a78"
+    },
+    {
+      "path": "agents/data-researcher.md",
+      "reason": "Require traceable management guidance, analyst forecasts, forward estimates, peer valuation data, and explicit valuation gaps within the frozen cutoff.",
+      "before_sha256": "598afd23652e862e27c54fa11aa2823aefee46839d4115bad47e1a2a078a79c8",
+      "after_sha256": "b0a23dc93bbbdc6466c4a71e8d212e907754fcbe68037a0c4e4682f9a86ee786"
+    },
+    {
+      "path": "agents/valuation-analyst.md",
+      "reason": "Require supported Base/Bull/Bear DCF and comparable-company equity ranges with runtime calculations, transparent assumptions, and method-specific inapplicability.",
+      "before_sha256": "1bb935f39915374e6a5da2f64a6acb690843b2ae2fc51f626840392b48aa2789",
+      "after_sha256": "b9524801392cfcc2207891b8cb6f2c64730c562f9e810e153e40dc1eefcff129"
+    },
+    {
+      "path": "agents/valuation-critic.md",
+      "reason": "Require independent forecast-reliability, peer, bridge, scenario, sensitivity, calculation, and conclusion-consistency checks.",
+      "before_sha256": "97b9c0602f35038f65669c2e6425a376577be3712e82c8297252e15ac8371b70",
+      "after_sha256": "a510912c8e9c62474a0c4b0a3a5aa5336db51e9244bb0e790e774ee150c3d78a"
+    },
+    {
+      "path": "kimi.plugin.json",
+      "reason": "Increment the candidate package version from 0.1.6 to 0.1.7.",
+      "before_sha256": "3ac1c086bade2920ba4aaf3bc3f2924ba14b8f0d03ccce4eb00d93e41a42c5ec",
+      "after_sha256": "1184adbc25e895ea19a3a90059fdbf928a53cb45be04b876dbf9ec952abda21d"
+    },
+    {
+      "path": "runtime/calculations.py",
+      "reason": "Add scenario DCF equity-per-share and comparable P/E and EV/EBITDA formulas with mixed-unit provenance, rationale, domain, bridge, and sensitivity validation while preserving legacy formulas.",
+      "before_sha256": "64fd4ae2e9c7443954707343db57befb21907b8d0f66fb12cf22881470a8056e",
+      "after_sha256": "95bcca131a4f06af4765b0f1c9844af6702eb5bc038dfc124ebf2de52f418807"
+    },
+    {
+      "path": "skills/research-methods/SKILL.md",
+      "reason": "Document the generalized forward-evidence, scenario-valuation, sensitivity, and independent-review method.",
+      "before_sha256": "4ec1d99923a7b17a1b1dcf480604d76be053b422fe500b5b37074b03d2a07787",
+      "after_sha256": "916e09bab488980f5913285d783b19ff1257e788136d3f05a1e25f2937597f0c"
+    }
+  ]
+}

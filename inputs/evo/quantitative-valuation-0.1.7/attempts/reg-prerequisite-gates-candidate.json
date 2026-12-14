@@ -1,0 +1,18 @@
+{
+  "case_id": "reg-prerequisite-gates",
+  "command": [
+    "D:\\LeStoreDownload\\Python\\python.exe",
+    "-m",
+    "unittest",
+    "-v",
+    "test_controller.ControllerTests.test_prerequisites_native_identities_and_persisted_timestamps"
+  ],
+  "completed_at": "2026-12-14T14:56:49.386058+00:00",
+  "log_path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\quantitative-valuation-0.1.7\\attempts\\reg-prerequisite-gates-candidate.log",
+  "log_sha256": "8269672377cf23e8833362dfd368d37baa0b331d99c60438d1ca06647b1b0964",
+  "package_id": "0.1.7+2739b9edf40dbc4f66135c8291f510d607ce1f62d1c5b3fd76ac3463a72bbed8",
+  "returncode": 0,
+  "side": "candidate",
+  "started_at": "2026-12-14T14:56:47.576520+00:00",
+  "status": "passed"
+}

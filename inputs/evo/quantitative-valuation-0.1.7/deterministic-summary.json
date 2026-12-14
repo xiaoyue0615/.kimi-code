@@ -1,0 +1,19 @@
+{
+  "attempt_count": 42,
+  "baseline_failures": [
+    "dev-supported-quantitative-valuation"
+  ],
+  "candidate_failures": [],
+  "evaluation_request": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\quantitative-valuation-0.1.7\\evaluation-development.json",
+  "evaluation_request_sha256": "2293cba0cf8315448c0729875a212a3304305c0462c3392eacd490bea493cdbf",
+  "full_suite": {
+    "baseline": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\quantitative-valuation-0.1.7\\full-suite\\baseline.json",
+    "candidate": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\quantitative-valuation-0.1.7\\full-suite\\candidate.json"
+  },
+  "system_temp_matched_reruns": [
+    "reg-evo-gates"
+  ],
+  "windows_reruns": [
+    "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\quantitative-valuation-0.1.7\\reruns\\reg-budgets-and-exhaustion-candidate-rerun.json"
+  ]
+}

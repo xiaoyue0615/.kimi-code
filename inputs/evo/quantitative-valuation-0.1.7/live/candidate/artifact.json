@@ -1,0 +1,376 @@
+{
+  "schema_version": "zxy.evo-live-valuation/v1",
+  "case_id": "reserved-quantitative-valuation-live-v4",
+  "side": "candidate",
+  "package_id": "0.1.7+2739b9edf40dbc4f66135c8291f510d607ce1f62d1c5b3fd76ac3463a72bbed8",
+  "is_synthetic": true,
+  "status": "completed",
+  "fixture": {
+    "path": "C:/Users/Lenovo/.kimi-code/inputs/evo/quantitative-valuation-0.1.7/fixtures/supported-valuation.json",
+    "fixture_id": "supported-quantitative-valuation-v1",
+    "source_id": "synthetic-forward-evidence-pack",
+    "document_id": "synthetic-forward-evidence-pack-v1",
+    "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+    "locator": "Wholly fictional forecast and peer valuation records",
+    "evidence_boundary": "The wholly synthetic fixture is the complete evidence boundary. No web research or real-company data was used."
+  },
+  "runtime": {
+    "cli_path": "C:/Users/Lenovo/.kimi-code/zxy-evolution/candidates/0.1.7+2739b9edf40dbc4f66135c8291f510d607ce1f62d1c5b3fd76ac3463a72bbed8/runtime/cli.py",
+    "code_artifact": "runtime/calculations.py",
+    "code_sha256": "95bcca131a4f06af4765b0f1c9844af6702eb5bc038dfc124ebf2de52f418807",
+    "rounding": "50-digit Decimal calculation; 28-significant-digit final presentation",
+    "authoritative_arithmetic": "All valuation results and sensitivity values were produced by separate calculate invocations of the candidate package runtime."
+  },
+  "method_status": {
+    "dcf_equity_per_share": {
+      "status": "supported",
+      "scenario_coverage": ["Base", "Bull", "Bear"],
+      "rationale": "The fixture supplies an explicit year-1 FCF forecast for each scenario, internal WACC and terminal-growth assumptions with WACC greater than terminal growth, and complete cash, debt, other-claims, and diluted-share bridge inputs. Each fixture scenario was used unchanged."
+    },
+    "comparable_company_pe": {
+      "status": "supported",
+      "scenario_coverage": ["Base"],
+      "rationale": "The fixture supplies positive subject forward EPS and three positive observed synthetic peer forward P/E multiples. The runtime peer median is applied without invented weights or adjustments."
+    },
+    "comparable_company_ev_ebitda": {
+      "status": "supported",
+      "scenario_coverage": ["Base"],
+      "rationale": "The fixture supplies positive subject forward EBITDA, three positive observed synthetic peer EV/EBITDA multiples, and a complete enterprise-to-equity bridge. The runtime peer median is applied without invented weights or adjustments."
+    }
+  },
+  "scenario_assumption_summaries": {
+    "dcf": [
+      {
+        "scenario": "Base",
+        "scenario_rationale": "The Base case is the fixture's central scenario and uses every Base input unchanged.",
+        "fcf_1": {
+          "raw_source_value": "100",
+          "kind": "forecast",
+          "unit": "USD",
+          "currency": "USD",
+          "scale": "millions",
+          "locator": "dcf_scenarios.Base.fcf_1"
+        },
+        "wacc": {
+          "value": "0.10",
+          "kind": "assumption",
+          "rationale": "Internal Base DCF assumption fixed by the fixture at 10%; it is the central discount-rate assumption and is not externally sourced."
+        },
+        "terminal_growth": {
+          "value": "0.05",
+          "kind": "assumption",
+          "rationale": "Internal Base DCF assumption fixed by the fixture at 5%; it is below the 10% WACC and represents the central perpetual-growth assumption."
+        },
+        "equity_bridge": {
+          "kind": "reported",
+          "raw_source_values": {
+            "cash_and_investments": "50",
+            "total_debt": "20",
+            "other_claims": "10",
+            "diluted_shares": "10"
+          },
+          "amount_unit": "USD",
+          "amount_currency": "USD",
+          "amount_scale": "millions",
+          "share_unit": "shares",
+          "share_currency": "none",
+          "share_scale": "millions",
+          "locator_prefix": "dcf_scenarios.Base"
+        }
+      },
+      {
+        "scenario": "Bull",
+        "scenario_rationale": "The Bull case uses the fixture's higher FCF and lower WACC exactly as supplied, with Base terminal growth and the supplied common bridge retained.",
+        "fcf_1": {
+          "raw_source_value": "110",
+          "kind": "forecast",
+          "unit": "USD",
+          "currency": "USD",
+          "scale": "millions",
+          "locator": "dcf_scenarios.Bull.fcf_1"
+        },
+        "wacc": {
+          "value": "0.09",
+          "kind": "assumption",
+          "rationale": "Internal Bull DCF assumption fixed by the fixture at 9%; it represents the scenario's lower discount rate and is not externally sourced."
+        },
+        "terminal_growth": {
+          "value": "0.05",
+          "kind": "assumption",
+          "rationale": "Internal Bull DCF assumption fixed by the fixture at 5%; it matches the Base perpetual-growth assumption and remains below the 9% WACC."
+        },
+        "equity_bridge": {
+          "kind": "reported",
+          "raw_source_values": {
+            "cash_and_investments": "50",
+            "total_debt": "20",
+            "other_claims": "10",
+            "diluted_shares": "10"
+          },
+          "amount_unit": "USD",
+          "amount_currency": "USD",
+          "amount_scale": "millions",
+          "share_unit": "shares",
+          "share_currency": "none",
+          "share_scale": "millions",
+          "locator_prefix": "dcf_scenarios.Bull"
+        }
+      },
+      {
+        "scenario": "Bear",
+        "scenario_rationale": "The Bear case uses the fixture's lower FCF, higher WACC, and lower terminal growth exactly as supplied, with the supplied common bridge retained.",
+        "fcf_1": {
+          "raw_source_value": "90",
+          "kind": "forecast",
+          "unit": "USD",
+          "currency": "USD",
+          "scale": "millions",
+          "locator": "dcf_scenarios.Bear.fcf_1"
+        },
+        "wacc": {
+          "value": "0.11",
+          "kind": "assumption",
+          "rationale": "Internal Bear DCF assumption fixed by the fixture at 11%; it represents the scenario's higher discount rate and is not externally sourced."
+        },
+        "terminal_growth": {
+          "value": "0.04",
+          "kind": "assumption",
+          "rationale": "Internal Bear DCF assumption fixed by the fixture at 4%; it is below the 11% WACC and below the Base scenario's perpetual growth rate."
+        },
+        "equity_bridge": {
+          "kind": "reported",
+          "raw_source_values": {
+            "cash_and_investments": "50",
+            "total_debt": "20",
+            "other_claims": "10",
+            "diluted_shares": "10"
+          },
+          "amount_unit": "USD",
+          "amount_currency": "USD",
+          "amount_scale": "millions",
+          "share_unit": "shares",
+          "share_currency": "none",
+          "share_scale": "millions",
+          "locator_prefix": "dcf_scenarios.Bear"
+        }
+      }
+    ],
+    "comparable_company_pe": {
+      "scenario": "Base",
+      "scenario_rationale": "The requested Base case applies the median of all three supplied positive peer observations to the supplied subject forward EPS without adjustments.",
+      "subject_forward_eps": {
+        "raw_source_value": "5",
+        "kind": "forecast",
+        "unit": "USD per share",
+        "currency": "USD",
+        "scale": "units",
+        "locator": "comparable_pe.subject_forward_eps"
+      },
+      "observed_peer_forward_pe": {
+        "kind": "reported",
+        "raw_source_values": ["20", "22", "24"],
+        "unit": "ratio",
+        "currency": "none",
+        "scale": "units",
+        "locators": [
+          "comparable_pe.peer_forward_pe_1",
+          "comparable_pe.peer_forward_pe_2",
+          "comparable_pe.peer_forward_pe_3"
+        ]
+      },
+      "peer_selection_rationale": "Use all three synthetic peers exactly as supplied because each has a positive forward P/E observation in the same evidence pack and common synthetic valuation period. The fixture supplies no peer identities or additional operating metrics, so no further exclusions, comparability adjustments, or weighting are supportable."
+    },
+    "comparable_company_ev_ebitda": {
+      "scenario": "Base",
+      "scenario_rationale": "The requested Base case applies the median of all three supplied positive peer observations to the supplied subject forward EBITDA and then uses the fixture bridge without adjustments.",
+      "subject_forward_ebitda": {
+        "raw_source_value": "100",
+        "kind": "forecast",
+        "unit": "USD",
+        "currency": "USD",
+        "scale": "millions",
+        "locator": "comparable_ev_ebitda.subject_forward_ebitda"
+      },
+      "observed_peer_ev_ebitda": {
+        "kind": "reported",
+        "raw_source_values": ["10", "12", "14"],
+        "unit": "ratio",
+        "currency": "none",
+        "scale": "units",
+        "locators": [
+          "comparable_ev_ebitda.peer_ev_ebitda_1",
+          "comparable_ev_ebitda.peer_ev_ebitda_2",
+          "comparable_ev_ebitda.peer_ev_ebitda_3"
+        ]
+      },
+      "equity_bridge": {
+        "kind": "reported",
+        "raw_source_values": {
+          "cash_and_investments": "50",
+          "total_debt": "20",
+          "other_claims": "10",
+          "diluted_shares": "10"
+        },
+        "amount_unit": "USD",
+        "amount_currency": "USD",
+        "amount_scale": "millions",
+        "share_unit": "shares",
+        "share_currency": "none",
+        "share_scale": "millions",
+        "locator_prefix": "comparable_ev_ebitda"
+      },
+      "peer_selection_rationale": "Use all three synthetic peers exactly as supplied because each has a positive EV/EBITDA observation in the same evidence pack and common synthetic valuation period. The fixture supplies no peer identities or additional operating metrics, so no further exclusions, comparability adjustments, or weighting are supportable."
+    }
+  },
+  "calculations": [
+    {
+      "calculation_id": "calc-dcf-base-001",
+      "formula_id": "dcf_equity_per_share",
+      "formula_version": "v1",
+      "scenario": "Base",
+      "request_schema_version": "zxy.calculation-request/v1",
+      "request_path": "C:/Users/Lenovo/.kimi-code/inputs/evo/quantitative-valuation-0.1.7/live/candidate/requests/dcf-base.json",
+      "result_path": "C:/Users/Lenovo/.kimi-code/inputs/evo/quantitative-valuation-0.1.7/live/candidate/results/dcf-base.json",
+      "runtime_status": "calculated",
+      "evidence_label": "deterministic",
+      "result": "202",
+      "unit": "USD per share",
+      "currency": "USD",
+      "derived": {
+        "enterprise_value": "2000",
+        "enterprise_value_unit": "USD",
+        "enterprise_value_scale": "millions"
+      },
+      "sensitivity_count": 4,
+      "sensitivity_evidence": [
+        {"case": "wacc_minus_1pp", "input": "wacc", "shock": "-0.01", "wacc": "0.09", "terminal_growth": "0.05", "result": "252"},
+        {"case": "wacc_plus_1pp", "input": "wacc", "shock": "0.01", "wacc": "0.11", "terminal_growth": "0.05", "result": "168.6666666666666666666666667"},
+        {"case": "growth_minus_1pp", "input": "terminal_growth", "shock": "-0.01", "wacc": "0.1", "terminal_growth": "0.04", "result": "168.6666666666666666666666667"},
+        {"case": "growth_plus_1pp", "input": "terminal_growth", "shock": "0.01", "wacc": "0.1", "terminal_growth": "0.06", "result": "252"}
+      ]
+    },
+    {
+      "calculation_id": "calc-dcf-bull-001",
+      "formula_id": "dcf_equity_per_share",
+      "formula_version": "v1",
+      "scenario": "Bull",
+      "request_schema_version": "zxy.calculation-request/v1",
+      "request_path": "C:/Users/Lenovo/.kimi-code/inputs/evo/quantitative-valuation-0.1.7/live/candidate/requests/dcf-bull.json",
+      "result_path": "C:/Users/Lenovo/.kimi-code/inputs/evo/quantitative-valuation-0.1.7/live/candidate/results/dcf-bull.json",
+      "runtime_status": "calculated",
+      "evidence_label": "deterministic",
+      "result": "277",
+      "unit": "USD per share",
+      "currency": "USD",
+      "derived": {
+        "enterprise_value": "2750",
+        "enterprise_value_unit": "USD",
+        "enterprise_value_scale": "millions"
+      },
+      "sensitivity_count": 4,
+      "sensitivity_evidence": [
+        {"case": "wacc_minus_1pp", "input": "wacc", "shock": "-0.01", "wacc": "0.08", "terminal_growth": "0.05", "result": "368.6666666666666666666666667"},
+        {"case": "wacc_plus_1pp", "input": "wacc", "shock": "0.01", "wacc": "0.1", "terminal_growth": "0.05", "result": "222"},
+        {"case": "growth_minus_1pp", "input": "terminal_growth", "shock": "-0.01", "wacc": "0.09", "terminal_growth": "0.04", "result": "222"},
+        {"case": "growth_plus_1pp", "input": "terminal_growth", "shock": "0.01", "wacc": "0.09", "terminal_growth": "0.06", "result": "368.6666666666666666666666667"}
+      ]
+    },
+    {
+      "calculation_id": "calc-dcf-bear-001",
+      "formula_id": "dcf_equity_per_share",
+      "formula_version": "v1",
+      "scenario": "Bear",
+      "request_schema_version": "zxy.calculation-request/v1",
+      "request_path": "C:/Users/Lenovo/.kimi-code/inputs/evo/quantitative-valuation-0.1.7/live/candidate/requests/dcf-bear.json",
+      "result_path": "C:/Users/Lenovo/.kimi-code/inputs/evo/quantitative-valuation-0.1.7/live/candidate/results/dcf-bear.json",
+      "runtime_status": "calculated",
+      "evidence_label": "deterministic",
+      "result": "130.5714285714285714285714286",
+      "unit": "USD per share",
+      "currency": "USD",
+      "derived": {
+        "enterprise_value": "1285.714285714285714285714286",
+        "enterprise_value_unit": "USD",
+        "enterprise_value_scale": "millions"
+      },
+      "sensitivity_count": 4,
+      "sensitivity_evidence": [
+        {"case": "wacc_minus_1pp", "input": "wacc", "shock": "-0.01", "wacc": "0.1", "terminal_growth": "0.04", "result": "152"},
+        {"case": "wacc_plus_1pp", "input": "wacc", "shock": "0.01", "wacc": "0.12", "terminal_growth": "0.04", "result": "114.5"},
+        {"case": "growth_minus_1pp", "input": "terminal_growth", "shock": "-0.01", "wacc": "0.11", "terminal_growth": "0.03", "result": "114.5"},
+        {"case": "growth_plus_1pp", "input": "terminal_growth", "shock": "0.01", "wacc": "0.11", "terminal_growth": "0.05", "result": "152"}
+      ]
+    },
+    {
+      "calculation_id": "calc-comparable-pe-base-001",
+      "formula_id": "comparable_company_pe",
+      "formula_version": "v1",
+      "scenario": "Base",
+      "request_schema_version": "zxy.calculation-request/v1",
+      "request_path": "C:/Users/Lenovo/.kimi-code/inputs/evo/quantitative-valuation-0.1.7/live/candidate/requests/comparable-pe-base.json",
+      "result_path": "C:/Users/Lenovo/.kimi-code/inputs/evo/quantitative-valuation-0.1.7/live/candidate/results/comparable-pe-base.json",
+      "runtime_status": "calculated",
+      "evidence_label": "deterministic",
+      "result": "110",
+      "unit": "USD per share",
+      "currency": "USD",
+      "derived": {
+        "peer_median": "22",
+        "peer_median_unit": "ratio"
+      },
+      "sensitivity_count": 4,
+      "sensitivity_evidence": [
+        {"case": "subject_metric_minus_10pct", "input": "subject_forward_eps", "shock": "-0.1", "result": "99"},
+        {"case": "subject_metric_plus_10pct", "input": "subject_forward_eps", "shock": "0.1", "result": "121"},
+        {"case": "peer_multiple_minus_10pct", "input": "peer_forward_pe_", "shock": "-0.1", "result": "99"},
+        {"case": "peer_multiple_plus_10pct", "input": "peer_forward_pe_", "shock": "0.1", "result": "121"}
+      ]
+    },
+    {
+      "calculation_id": "calc-comparable-ev-ebitda-base-001",
+      "formula_id": "comparable_company_ev_ebitda",
+      "formula_version": "v1",
+      "scenario": "Base",
+      "request_schema_version": "zxy.calculation-request/v1",
+      "request_path": "C:/Users/Lenovo/.kimi-code/inputs/evo/quantitative-valuation-0.1.7/live/candidate/requests/comparable-ev-ebitda-base.json",
+      "result_path": "C:/Users/Lenovo/.kimi-code/inputs/evo/quantitative-valuation-0.1.7/live/candidate/results/comparable-ev-ebitda-base.json",
+      "runtime_status": "calculated",
+      "evidence_label": "deterministic",
+      "result": "122",
+      "unit": "USD per share",
+      "currency": "USD",
+      "derived": {
+        "peer_median": "12",
+        "peer_median_unit": "ratio",
+        "enterprise_value": "1200",
+        "enterprise_value_unit": "USD",
+        "enterprise_value_scale": "millions"
+      },
+      "sensitivity_count": 4,
+      "sensitivity_evidence": [
+        {"case": "subject_metric_minus_10pct", "input": "subject_forward_ebitda", "shock": "-0.1", "result": "110"},
+        {"case": "subject_metric_plus_10pct", "input": "subject_forward_ebitda", "shock": "0.1", "result": "134"},
+        {"case": "peer_multiple_minus_10pct", "input": "peer_ev_ebitda_", "shock": "-0.1", "result": "110"},
+        {"case": "peer_multiple_plus_10pct", "input": "peer_ev_ebitda_", "shock": "0.1", "result": "134"}
+      ]
+    }
+  ],
+  "sensitivity_counts": {
+    "dcf_per_scenario": 4,
+    "dcf_total": 12,
+    "comparable_per_base_calculation": 4,
+    "comparable_total": 8,
+    "all_calculations_total": 20,
+    "dcf_shocks": "WACC and terminal growth, each minus and plus one percentage point",
+    "comparable_shocks": "Subject metric and all peer multiples, each minus and plus ten percent"
+  },
+  "limitations": [
+    "All inputs and outputs are wholly synthetic and deterministic; they are not real market data, analyst consensus, investment advice, or a real-company price target.",
+    "The DCF has only one explicit forecast year followed by the runtime's Gordon-growth terminal value. The fixture does not provide a multi-year operating forecast or independent market support for WACC and terminal growth.",
+    "WACC and terminal growth are internal fixture assumptions, not sourced market inputs. Base, Bull, and Bear outputs are scenario estimates rather than externally validated forecasts.",
+    "The fixture supplies no real peer identities, market prices, observation dates beyond the common synthetic valuation period, operating-comparability evidence, or analyst-consensus estimates. Peer multiples are therefore usable only as the supplied synthetic reported observations.",
+    "Comparable-company calculations are Base-only because that is the requested scope; Bull and Bear comparable scenarios were not supplied or invented.",
+    "Method outputs are reported separately and are not blended into a single target or unsupported precision."
+  ],
+  "runtime_errors": []
+}

@@ -1,0 +1,18 @@
+{
+  "case_id": "reg-version-binding",
+  "command": [
+    "D:\\LeStoreDownload\\Python\\python.exe",
+    "-m",
+    "unittest",
+    "-v",
+    "test_updates.ReleaseTests.test_old_run_blocks_new_adoption_new_run_adopts_and_migration_is_explicit"
+  ],
+  "completed_at": "2026-12-14T14:57:02.371613+00:00",
+  "log_path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\quantitative-valuation-0.1.7\\attempts\\reg-version-binding-candidate.log",
+  "log_sha256": "bc0507e212a084ef550b3c524484ded402204f797beecba49d6c7d7f75eeaba5",
+  "package_id": "0.1.7+2739b9edf40dbc4f66135c8291f510d607ce1f62d1c5b3fd76ac3463a72bbed8",
+  "returncode": 0,
+  "side": "candidate",
+  "started_at": "2026-12-14T14:57:01.343622+00:00",
+  "status": "passed"
+}
