@@ -1,0 +1,18 @@
+{
+  "case_id": "dev-unsupported-valuation",
+  "command": [
+    "D:\\LeStoreDownload\\Python\\python.exe",
+    "-m",
+    "unittest",
+    "-v",
+    "test_calculations.ValuationTests.test_invalid_dcf_domains",
+    "test_calculations.ValuationTests.test_method_rationale_and_honest_input_labels_are_required",
+    "test_calculations.ValuationTests.test_documented_inapplicability_has_no_numeric_result"
+  ],
+  "log_path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\dev-unsupported-valuation-candidate.log",
+  "log_sha256": "168d21981c8a59fab3017e763f955df4ea277d454fae15205aaf2d82e29d15ae",
+  "package_id": "0.1.6+22c35b3f5a2938740d16264ed956c2d24ae27a6c83cb49d6e2e6589064b85356",
+  "returncode": 0,
+  "side": "candidate",
+  "status": "passed"
+}

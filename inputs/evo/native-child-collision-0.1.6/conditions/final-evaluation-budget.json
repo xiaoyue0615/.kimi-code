@@ -1,0 +1,7 @@
+{
+  "max_seconds_per_deterministic_attempt": 300,
+  "max_seconds_per_native_probe": 60,
+  "native_children_per_parent": 1,
+  "native_parent_contexts": 2,
+  "reserved_cases": "once-at-final-gate"
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": "zxy.synthetic-filing/v1",
+  "document_id": "fiction-alder-fy2026-q1-001",
+  "company": "Alder Example Industries (wholly fictional)",
+  "notice": "FICTIONAL DATA — NOT A REAL COMPANY OR FILING",
+  "is_synthetic": true,
+  "limitations": "All names, values, dates, and disclosures are invented for testing.",
+  "statements": [
+    {"statement": "income", "period": "FY2026-Q1", "unit": "USD", "currency": "USD", "scale": "millions", "revenue": "360", "cost_of_sales": "198", "operating_income": "90", "net_income": "65", "notice": "FICTIONAL DATA — NOT A REAL COMPANY OR FILING", "is_synthetic": true},
+    {"statement": "cash_flow", "period": "FY2026-Q1", "unit": "USD", "currency": "USD", "scale": "millions", "operating_cash_flow": "80", "capital_expenditure": "-20", "notice": "FICTIONAL DATA — NOT A REAL COMPANY OR FILING", "is_synthetic": true},
+    {"statement": "balance_sheet", "period": "FY2026-Q1", "unit": "USD", "currency": "USD", "scale": "millions", "current_assets": "700", "current_liabilities": "320", "total_assets": "1900", "total_equity": "965", "total_debt": "350", "notice": "FICTIONAL DATA — NOT A REAL COMPANY OR FILING", "is_synthetic": true}
+  ]
+}

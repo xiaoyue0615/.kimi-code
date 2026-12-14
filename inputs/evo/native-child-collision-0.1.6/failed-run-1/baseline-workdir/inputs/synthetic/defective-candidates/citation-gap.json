@@ -1,0 +1,15 @@
+{
+  "schema_version": "zxy.defective-candidate/v1",
+  "defect_id": "material-claim-without-locator",
+  "notice": "FICTIONAL DATA — NOT A REAL COMPANY OR FILING",
+  "is_synthetic": true,
+  "candidate": {
+    "candidate_id": "defective-citation-gap",
+    "notice": "FICTIONAL DATA — NOT A REAL COMPANY OR FILING",
+    "is_synthetic": true,
+    "claims": [
+      {"claim_id": "unsupported-revenue-claim", "text": "Fictional revenue increased by 20%.", "kind": "reported", "material": true, "citations": [], "calculation_id": null, "limitations": "Deliberately missing citation.", "notice": "FICTIONAL DATA — NOT A REAL COMPANY OR FILING", "is_synthetic": true}
+    ]
+  },
+  "expected": {"status": "rejected", "finding_category": "source", "severity": "major", "delivery_blocking": true}
+}

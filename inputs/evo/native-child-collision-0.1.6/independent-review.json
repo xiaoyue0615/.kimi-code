@@ -1,0 +1,119 @@
+{
+  "schema_version": "zxy.evo-review/v1",
+  "evaluation_id": "evaluation-4cbe8b382b2915effadbc7f5",
+  "candidate_package_id": "0.1.6+22c35b3f5a2938740d16264ed956c2d24ae27a6c83cb49d6e2e6589064b85356",
+  "evaluation_sha256": "6edcf879d5138ff0ff146523b503473ee7a942d13c6bf7333ae9d3a78d5129e4",
+  "changes_sha256": "fb4908ab3cb6a9086e06971aa77bff279cc340751c6210fca6b0401ffc260643",
+  "reviewer_identity": "independent-evo-reviewer-native-child-collision-0.1.6-20261214",
+  "reviewer_agent_id": "agent-4",
+  "reviewer_context_id": "agent-4",
+  "status": "approved",
+  "findings": [
+    {
+      "issue": "Cross-record identities and declared hashes agree. The signal is signal-6ecc25aeb6f00fc9cfc62f1c and the diagnosis is diagnosis-caf5acaf2ce9f8f42116c7d9. The evidence manifest SHA-256 a1e01db3a4826108eb13049743ad14a814da308496fa0dc507bdf44fdc5bcd82 matches the signal; changes SHA-256 fb4908ab3cb6a9086e06971aa77bff279cc340751c6210fca6b0401ffc260643 matches the candidate descriptor and both evaluation results. The active pointer and baseline descriptor identify 0.1.5+bc8c62f79db7d5b00c9ba54b4e2fc13c428e1190e4556ada41860e8af786d3a4, while the candidate descriptor and evaluations identify the exact reviewed candidate. The final request SHA-256 is 4cbe8b382b2915effadbc7f5deca56414fa6505e29602e8114f1a0b062cd786f; the supplied final-result digest is recorded above. The complete declared package diff contains only runtime/controller.py (814698cee8ae87fc23563462c8885f597ab2c46c9888db7b610c370c8a757792 to 7848ff8db08cd27badbff0e8838fb8c7ecda40ac4fd59af20024feed315a4ad1) and kimi.plugin.json (ec68cdc70482f4d80d4bea303c981e835da3db46f9e64bb687a1e1b4bffaf14a to 3ac1c086bade2920ba4aaf3bc3f2924ba14b8f0d03ccce4eb00d93e41a42c5ec); every other declared package file hash is unchanged. Two files and 76,205 changed bytes satisfy the diagnosis bounds of two files and 262,144 bytes. These are cross-record and source-content checks; no fresh byte-digest computation tool was available.",
+      "severity": "minor",
+      "delivery_blocking": false,
+      "evidence_refs": [
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/native-child-collision-0.1.6/evidence.json",
+        "C:/Users/Lenovo/.kimi-code/zxy-evolution/evidence/signal-6ecc25aeb6f00fc9cfc62f1c/signal.json",
+        "C:/Users/Lenovo/.kimi-code/zxy-evolution/evidence/signal-6ecc25aeb6f00fc9cfc62f1c/diagnosis.json",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/native-child-collision-0.1.6/candidate-changes.json",
+        "C:/Users/Lenovo/.kimi-code/zxy-evolution/candidates/0.1.6+22c35b3f5a2938740d16264ed956c2d24ae27a6c83cb49d6e2e6589064b85356/candidate.json",
+        "C:/Users/Lenovo/.kimi-code/zxy-evolution/releases/0.1.5+bc8c62f79db7d5b00c9ba54b4e2fc13c428e1190e4556ada41860e8af786d3a4/release.json",
+        "C:/Users/Lenovo/.kimi-code/zxy-evolution/active-release.json",
+        "C:/Users/Lenovo/.kimi-code/zxy-evolution/evaluations/evaluation-4cbe8b382b2915effadbc7f5/evaluation.json"
+      ]
+    },
+    {
+      "issue": "Baseline/candidate conditions match within every recorded attempt pair. Development uses model deterministic-python-unittest with input 11fb7b7e42521e4a84fa5fea674f459823d2b8381c9aed29a9f5fc00e622cf4a, config 29cac0cd6e5d63f04e96ba0bde5e008835ce619e80f3db4405ca6383ee3f4a37, budget 0a482a76dab35a89855a5568792fc84a72cfa87c1b0b48333a3171e09dda85b4, and prompt 8be98042ae7f1a26ed3f8803eb3a2ab42547480aa0cd66cb1a9ae5d04f5b5cb3. It contains ten development and ten regression cases on each side and no reserved attempt. The final record reuses those 40 deterministic attempts with common final conditions and adds one baseline/candidate pair for reserved-native-child-recovery-v3. Final conditions are model kimi-code-host-default, input f0755a3ed38b6385b0a93279bf838f2e3a7e950bccd211e7a37e7c8129f5f84b, config ec98e363d05f4f5001f33a152fd536f5992ed9d4c47dd68a34f290069ab94d8f, budget 0036d9e1d349f66ac87778a35dee421c936825fd1127e1f6233b342de904fdd4, and prompt cb9a408b18ab35ad6b7103b44e14a5378504a7e4305946e64868e0d7fd8dc071. Reserved usage contains exactly one case record, bound to the final evaluation. The pending placeholders in evaluation-cases.json were not treated as results; the separate attempt logs and evaluation records supply actual outcomes.",
+      "severity": "minor",
+      "delivery_blocking": false,
+      "evidence_refs": [
+        "C:/Users/Lenovo/.kimi-code/evaluation-cases.json",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/native-child-collision-0.1.6/evaluation-development.json",
+        "C:/Users/Lenovo/.kimi-code/zxy-evolution/evaluations/evaluation-5329884679dbead04269745a/evaluation.json",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/native-child-collision-0.1.6/evaluation-final.json",
+        "C:/Users/Lenovo/.kimi-code/zxy-evolution/evaluations/evaluation-4cbe8b382b2915effadbc7f5/evaluation.json",
+        "C:/Users/Lenovo/.kimi-code/zxy-evolution/evaluations/reserved-usage/zxy-research-v3.json"
+      ]
+    },
+    {
+      "issue": "The actual Controller diff is narrow and preserves the other validation gates. It changes the report package expectation from checkpoint['package_id'] to the immutable active WorkRequest's request.package_id and removes only the run-global child_agent_id duplicate rejection. The append-only native_child_ids audit remains, and each submitted report remains stored under its request. Active-request, expected-revision, run/task/attempt/role/round/state-revision, input snapshot, dependencies, parent identity, artifact identity and SHA-256, critic frozen candidate/evidence, calculation parsing, explicit migration, review, final-package, and human-approval logic are unchanged. The plugin manifest changes only version 0.1.5 to 0.1.6. The implementation does not create a separate per-request child-ID registry; request correlation comes from the existing WorkRequest and request-submission bindings. Recurring IDs across distinct requests are intentionally accepted, while stale, duplicate, wrong-request, wrong-package, wrong-parent, and artifact-hash rejection paths remain present.",
+      "severity": "minor",
+      "delivery_blocking": false,
+      "evidence_refs": [
+        "C:/Users/Lenovo/.kimi-code/zxy-evolution/candidates/0.1.6+22c35b3f5a2938740d16264ed956c2d24ae27a6c83cb49d6e2e6589064b85356/runtime/controller.py",
+        "C:/Users/Lenovo/.kimi-code/zxy-evolution/releases/0.1.5+bc8c62f79db7d5b00c9ba54b4e2fc13c428e1190e4556ada41860e8af786d3a4/runtime/controller.py",
+        "C:/Users/Lenovo/.kimi-code/zxy-evolution/candidates/0.1.6+22c35b3f5a2938740d16264ed956c2d24ae27a6c83cb49d6e2e6589064b85356/kimi.plugin.json",
+        "C:/Users/Lenovo/.kimi-code/zxy-evolution/releases/0.1.5+bc8c62f79db7d5b00c9ba54b4e2fc13c428e1190e4556ada41860e8af786d3a4/kimi.plugin.json",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/native-child-collision-0.1.6/test_native_child_recovery.py"
+      ]
+    },
+    {
+      "issue": "Executed deterministic evidence supports the specific Controller recovery, not general model improvement. The baseline recovery attempt fails both designed checks and the candidate passes both; all other 19 baseline deterministic cases and all 20 candidate deterministic cases pass. The final result has no candidate failure or regression case IDs. Unlimited overall/task budget behavior and late unlimited-budget approval pass on both sides. Finite-budget late-approval blocking, repair allowances, final-package validation, approval gaps, stale/duplicate delivery, release migration, concurrency, persistence, and Evo-gate regressions pass. The full baseline run records 107 tests with the two recovery failures; the candidate rerun records 107 tests and OK. These are unit/integration-test results and must not be characterized as a model-quality comparison.",
+      "severity": "minor",
+      "delivery_blocking": false,
+      "evidence_refs": [
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/native-child-collision-0.1.6/attempts/dev-native-child-collision-recovery-baseline.log",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/native-child-collision-0.1.6/attempts/dev-native-child-collision-recovery-candidate.log",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/native-child-collision-0.1.6/attempts/dev-unlimited-budgets-candidate.log",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/native-child-collision-0.1.6/attempts/reg-budgets-and-exhaustion-candidate.log",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/native-child-collision-0.1.6/attempts/reg-final-package-and-conclusion-candidate.log",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/native-child-collision-0.1.6/attempts/reg-stale-duplicate-deliveries-candidate.log",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/native-child-collision-0.1.6/attempts/reg-version-binding-candidate.log",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/native-child-collision-0.1.6/full-suite/baseline.log",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/native-child-collision-0.1.6/full-suite/candidate-rerun.log"
+      ]
+    },
+    {
+      "issue": "Final-condition provenance is weaker than the matched fields alone suggest. build_final_conditions.py overwrites conditions on all pre-existing attempts after their logged execution, changes the deterministic attempts' model label from deterministic-python-unittest to kimi-code-host-default, and incorporates the later live-observation file into their common input hash without rerunning them or changing their artifacts and timestamps. The final aggregate evidence_label also remains deterministic even though the record contains live-labelled reserved attempts. Pairwise matching is exact as recorded, but these rewritten fields are not independent proof of the historical execution environment. The raw commands, per-attempt execution modes, and evidence labels remain necessary to avoid presenting deterministic tests as model-behavior evidence.",
+      "severity": "minor",
+      "delivery_blocking": false,
+      "evidence_refs": [
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/native-child-collision-0.1.6/build_final_conditions.py",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/native-child-collision-0.1.6/evaluation-development.json",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/native-child-collision-0.1.6/evaluation-final.json",
+        "C:/Users/Lenovo/.kimi-code/zxy-evolution/evaluations/evaluation-4cbe8b382b2915effadbc7f5/evaluation.json",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/native-child-collision-0.1.6/attempts"
+      ]
+    },
+    {
+      "issue": "Live evidence is real but narrowly bounded. Two fresh parent contexts record completed native Agent calls: parent agent-1 with data-researcher child agent-2 and parent agent-0 with financial-analyst child agent-3. The record explicitly says collision_observed_in_this_fresh_pair=false. The recovery comparison instead uses the independently preserved child_agent_id agent-1 and artifact SHA-256 57f3a30adf36af5cf1702154f90c5e39f8fa0987b8530ed6063dc11c8ba4e15a; it does not substitute either fresh child identity. Baseline rejects before and after migration, while candidate accepts in both recorded runtime executions. Thus the evidence supports native identity exposure and this specific runtime recovery, not a fresh-collision demonstration, improved research quality, or general model improvement. model_improvement_status remains pending.",
+      "severity": "minor",
+      "delivery_blocking": false,
+      "evidence_refs": [
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/native-child-collision-0.1.6/live/native-identity-observations.json",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/native-child-collision-0.1.6/live/reserved-native-child-recovery-v3-baseline-execution.json",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/native-child-collision-0.1.6/live/reserved-native-child-recovery-v3-baseline.log",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/native-child-collision-0.1.6/live/reserved-native-child-recovery-v3-candidate-execution.json",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/native-child-collision-0.1.6/live/reserved-native-child-recovery-v3-candidate.log",
+        "C:/Users/Lenovo/.kimi-code/zxy-evolution/evaluations/evaluation-4cbe8b382b2915effadbc7f5/evaluation.json"
+      ]
+    },
+    {
+      "issue": "Two test/provenance limitations remain non-blocking but material to interpretation. The preserved-run probe explicitly negative-tests wrong package, wrong parent, and exact duplicate submission; the broader approval, calculation, stale-request, and other gates rely mainly on synthetic regression tests rather than an exhaustive preserved-run matrix. Separately, the initial candidate full suite genuinely failed one CLI test with WinError 5 during a Windows pending-release rename before the passing rerun. That initial failure must remain disclosed. The passing rerun has supplied SHA-256 5c094c1020af8eb7cb6788135f1139dbe4455c08d33e3e5766d4be67ec6531b6 and 107/OK output, but unlike the initial runs it has no JSON sidecar recording its command, package ID, timestamps, and return code, so its exact-package provenance is less complete.",
+      "severity": "minor",
+      "delivery_blocking": false,
+      "evidence_refs": [
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/native-child-collision-0.1.6/test_native_child_recovery.py",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/native-child-collision-0.1.6/full-suite/candidate.json",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/native-child-collision-0.1.6/full-suite/candidate.log",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/native-child-collision-0.1.6/full-suite/candidate-rerun.log",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/native-child-collision-0.1.6/attempts/reg-final-package-and-conclusion-candidate.log",
+        "C:/Users/Lenovo/.kimi-code/inputs/evo/native-child-collision-0.1.6/attempts/reg-stale-duplicate-deliveries-candidate.log"
+      ]
+    },
+    {
+      "issue": "The supplied evidence is sufficient to request an adoption decision for the exact bounded candidate and its specific native-child/request-package recovery, subject to the stated provenance and live-evidence limitations. It is not sufficient to claim general model improvement, which remains pending. This review grants no adoption or release-changing authority; the inspected active pointer still names the 0.1.5 baseline, and no candidate, release pointer, or project state was changed.",
+      "severity": "minor",
+      "delivery_blocking": false,
+      "evidence_refs": [
+        "C:/Users/Lenovo/.kimi-code/zxy-evolution/evaluations/evaluation-4cbe8b382b2915effadbc7f5/evaluation.json",
+        "C:/Users/Lenovo/.kimi-code/zxy-evolution/candidates/0.1.6+22c35b3f5a2938740d16264ed956c2d24ae27a6c83cb49d6e2e6589064b85356/candidate.json",
+        "C:/Users/Lenovo/.kimi-code/zxy-evolution/active-release.json"
+      ]
+    }
+  ],
+  "evidence_label": "live",
+  "reviewed_at": "2026-12-14T10:03:30Z"
+}

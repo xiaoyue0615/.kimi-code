@@ -1,0 +1,24 @@
+{
+  "name": "zxy",
+  "version": "0.1.5",
+  "description": "Durable, evidence-linked single-company research workflow",
+  "interface": {
+    "displayName": "ZXY Research",
+    "shortDescription": "Evidence-linked single-company research workflow"
+  },
+  "commands": "./commands/",
+  "skills": "./skills/",
+  "agents": "./agents/",
+  "hooks": [
+    {
+      "event": "SubagentStart",
+      "command": "python ./runtime/cli.py record-hook",
+      "timeout": 10
+    },
+    {
+      "event": "SubagentStop",
+      "command": "python ./runtime/cli.py record-hook",
+      "timeout": 10
+    }
+  ]
+}

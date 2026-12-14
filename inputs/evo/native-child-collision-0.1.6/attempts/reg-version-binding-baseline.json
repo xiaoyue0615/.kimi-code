@@ -1,0 +1,16 @@
+{
+  "case_id": "reg-version-binding",
+  "command": [
+    "D:\\LeStoreDownload\\Python\\python.exe",
+    "-m",
+    "unittest",
+    "-v",
+    "test_updates.ReleaseTests.test_old_run_blocks_new_adoption_new_run_adopts_and_migration_is_explicit"
+  ],
+  "log_path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\reg-version-binding-baseline.log",
+  "log_sha256": "cfa45a56ed28138a12bde5e10aa9a9ce1e6e39f3fa8ec60475876320fb49077d",
+  "package_id": "0.1.5+bc8c62f79db7d5b00c9ba54b4e2fc13c428e1190e4556ada41860e8af786d3a4",
+  "returncode": 0,
+  "side": "baseline",
+  "status": "passed"
+}

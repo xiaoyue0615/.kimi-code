@@ -1,0 +1,9 @@
+{
+  "completed_at": "2026-12-14T09:53:10.769269+00:00",
+  "log_path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\full-suite\\baseline.log",
+  "log_sha256": "bc66eaed70f38c74a43368627adb8c31e0cb63fe755a5d1f6a7776c2361e72bc",
+  "package_id": "0.1.5+bc8c62f79db7d5b00c9ba54b4e2fc13c428e1190e4556ada41860e8af786d3a4",
+  "returncode": 1,
+  "side": "baseline",
+  "started_at": "2026-12-14T09:52:14.317799+00:00"
+}

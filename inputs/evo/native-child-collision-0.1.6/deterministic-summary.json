@@ -1,0 +1,13 @@
+{
+  "attempt_count": 40,
+  "baseline_failures": [
+    "dev-native-child-collision-recovery"
+  ],
+  "candidate_failures": [],
+  "evaluation_request": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\evaluation-development.json",
+  "evaluation_request_sha256": "5329884679dbead04269745a2a04393696e32bcb7fbe5f68008843280d0ce8f8",
+  "full_suite": {
+    "baseline": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\full-suite\\baseline.json",
+    "candidate": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\full-suite\\candidate.json"
+  }
+}

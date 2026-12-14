@@ -1,0 +1,18 @@
+{
+  "schema_version": "zxy.expected-calculations/v1",
+  "source_id": "synthetic-alder-fy2025-filing",
+  "period": "FY2025",
+  "unit": "USD",
+  "currency": "USD",
+  "scale": "millions",
+  "notice": "FICTIONAL DATA — NOT A REAL COMPANY OR FILING",
+  "is_synthetic": true,
+  "calculations": [
+    {"calculation_id": "revenue-growth", "formula_id": "growth", "formula_version": "v1", "inputs": {"current": "1200", "prior": "1000"}, "result": "0.20", "rounding": "unrounded ratio", "notice": "FICTIONAL DATA — NOT A REAL COMPANY OR FILING", "is_synthetic": true},
+    {"calculation_id": "gross-margin", "formula_id": "gross_margin", "formula_version": "v1", "inputs": {"revenue": "1200", "cost_of_sales": "684"}, "result": "0.43", "rounding": "unrounded ratio", "notice": "FICTIONAL DATA — NOT A REAL COMPANY OR FILING", "is_synthetic": true},
+    {"calculation_id": "operating-margin", "formula_id": "operating_margin", "formula_version": "v1", "inputs": {"operating_income": "276", "revenue": "1200"}, "result": "0.23", "rounding": "unrounded ratio", "notice": "FICTIONAL DATA — NOT A REAL COMPANY OR FILING", "is_synthetic": true},
+    {"calculation_id": "current-ratio", "formula_id": "current_ratio", "formula_version": "v1", "inputs": {"current_assets": "650", "current_liabilities": "300"}, "result": "2.166666666666666666666666667", "rounding": "28-significant-digit Decimal context", "notice": "FICTIONAL DATA — NOT A REAL COMPANY OR FILING", "is_synthetic": true},
+    {"calculation_id": "free-cash-flow", "formula_id": "free_cash_flow", "formula_version": "v1", "inputs": {"operating_cash_flow": "250", "capital_expenditure": "-60"}, "result": "190", "rounding": "exact millions", "notice": "FICTIONAL DATA — NOT A REAL COMPANY OR FILING", "is_synthetic": true},
+    {"calculation_id": "return-on-average-equity", "formula_id": "return_on_average_capital", "formula_version": "v1", "inputs": {"net_income": "210", "opening_equity": "750", "closing_equity": "900"}, "result": "0.2545454545454545454545454545", "rounding": "28-significant-digit Decimal context", "notice": "FICTIONAL DATA — NOT A REAL COMPANY OR FILING", "is_synthetic": true}
+  ]
+}

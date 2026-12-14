@@ -1,0 +1,40 @@
+{
+  "case_id": "reserved-native-child-recovery-v3",
+  "checks": [
+    {
+      "check_id": "fresh-native-identities-recorded",
+      "status": "passed"
+    },
+    {
+      "check_id": "exact-artifact-sha256-preserved",
+      "status": "passed"
+    },
+    {
+      "check_id": "pre-migration-request-scoped-recovery",
+      "status": "passed"
+    },
+    {
+      "check_id": "post-migration-request-package-recovery",
+      "status": "passed"
+    }
+  ],
+  "native_observations_path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\live\\native-identity-observations.json",
+  "native_observations_sha256": "09fe25fe4379eef30c22216e5d4a1f4fa29f7fd537413e7e557d6987d2663a2e",
+  "package_id": "0.1.6+22c35b3f5a2938740d16264ed956c2d24ae27a6c83cb49d6e2e6589064b85356",
+  "runtime_result": {
+    "artifact_sha256": "57f3a30adf36af5cf1702154f90c5e39f8fa0987b8530ed6063dc11c8ba4e15a",
+    "report_child_agent_id": "agent-1",
+    "results": [
+      {
+        "migrated": false,
+        "validation": "accepted"
+      },
+      {
+        "migrated": true,
+        "validation": "accepted"
+      }
+    ]
+  },
+  "side": "candidate",
+  "status": "passed"
+}

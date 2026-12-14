@@ -1,0 +1,1 @@
+Execute the declared case against the exact package; preserve raw output and never infer a result.

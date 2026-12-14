@@ -1,0 +1,17 @@
+{
+  "case_id": "dev-unlimited-budgets",
+  "command": [
+    "D:\\LeStoreDownload\\Python\\python.exe",
+    "-m",
+    "unittest",
+    "-v",
+    "test_controller.ControllerTests.test_unlimited_overall_and_task_budgets_do_not_force_finalization",
+    "test_controller.ControllerTests.test_unlimited_overall_budget_allows_late_package_approval"
+  ],
+  "log_path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\dev-unlimited-budgets-baseline.log",
+  "log_sha256": "586b76e5d46344bf964c2051f361b4a669934a06e420dc12438421dea4b8839e",
+  "package_id": "0.1.5+bc8c62f79db7d5b00c9ba54b4e2fc13c428e1190e4556ada41860e8af786d3a4",
+  "returncode": 0,
+  "side": "baseline",
+  "status": "passed"
+}

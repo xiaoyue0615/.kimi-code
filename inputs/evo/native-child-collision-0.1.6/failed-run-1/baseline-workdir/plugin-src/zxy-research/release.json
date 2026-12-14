@@ -1,0 +1,163 @@
+{
+  "content_digest": "bc8c62f79db7d5b00c9ba54b4e2fc13c428e1190e4556ada41860e8af786d3a4",
+  "files": [
+    {
+      "byte_length": 1433,
+      "path": "agents/analytical-critic.md",
+      "sha256": "765c4b3027f683ff386ac4671d643e16dc4c525fe6ad4cc566c2e091fec42b32"
+    },
+    {
+      "byte_length": 1522,
+      "path": "agents/business-analyst.md",
+      "sha256": "850364d889a59f8e4b59ffd22c38d41bd9d088426bbc4fd73d7def08b11d4f16"
+    },
+    {
+      "byte_length": 1536,
+      "path": "agents/calculation-critic.md",
+      "sha256": "5909d7f9d9e70f2302fc7b21356d447405d3f78f1d4f8dbec02a67546d009734"
+    },
+    {
+      "byte_length": 2494,
+      "path": "agents/critic-lead.md",
+      "sha256": "6aefdd5f4a5e89abe70060d1caf939ea6e84f6493bb8fc75c4981153b5d5592e"
+    },
+    {
+      "byte_length": 2295,
+      "path": "agents/data-researcher.md",
+      "sha256": "598afd23652e862e27c54fa11aa2823aefee46839d4115bad47e1a2a078a79c8"
+    },
+    {
+      "byte_length": 1056,
+      "path": "agents/evo-reviewer.md",
+      "sha256": "ab3e923157a77cc95d44742eec85abde16bbe8bca0aed09635e4ee88790d2d25"
+    },
+    {
+      "byte_length": 1889,
+      "path": "agents/financial-analyst.md",
+      "sha256": "0e939f45eed09eb7f138471c2bf8f389e870976e1979b5f8387ba5eab7275bf9"
+    },
+    {
+      "byte_length": 3130,
+      "path": "agents/research-lead.md",
+      "sha256": "0047a22ebb6ac3b634aade9b5c3a20ab22ac0473f467e4de69963b346d8fb326"
+    },
+    {
+      "byte_length": 1472,
+      "path": "agents/source-critic.md",
+      "sha256": "86b90f333c036b3adc3fced5b33a6ee77e2de7aa24b2a83ecb0c2b8b23fb7d07"
+    },
+    {
+      "byte_length": 1873,
+      "path": "agents/valuation-analyst.md",
+      "sha256": "1bb935f39915374e6a5da2f64a6acb690843b2ae2fc51f626840392b48aa2789"
+    },
+    {
+      "byte_length": 1436,
+      "path": "agents/valuation-critic.md",
+      "sha256": "97b9c0602f35038f65669c2e6425a376577be3712e82c8297252e15ac8371b70"
+    },
+    {
+      "byte_length": 264,
+      "path": "commands/evo.md",
+      "sha256": "4747c24e2f255ca45cd8db36e960bfc1a0b453c2467d04f52f618553c01dd29e"
+    },
+    {
+      "byte_length": 254,
+      "path": "commands/start.md",
+      "sha256": "71b4635f55dbcf99f84b292bc9cbba11f7c773720dac3c3f50bf6d4fcd780db4"
+    },
+    {
+      "byte_length": 589,
+      "path": "kimi.plugin.json",
+      "sha256": "ec68cdc70482f4d80d4bea303c981e835da3db46f9e64bb687a1e1b4bffaf14a"
+    },
+    {
+      "byte_length": 0,
+      "path": "runtime/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "byte_length": 17109,
+      "path": "runtime/calculations.py",
+      "sha256": "64fd4ae2e9c7443954707343db57befb21907b8d0f66fb12cf22881470a8056e"
+    },
+    {
+      "byte_length": 17836,
+      "path": "runtime/cli.py",
+      "sha256": "48dffab2e7513fa39615a64ddbaa6b2f0f3a173d2b26a1f09026e40e0895e923"
+    },
+    {
+      "byte_length": 3868,
+      "path": "runtime/contracts.py",
+      "sha256": "16c6b9bd52bdb329998c6af7053329556731d77d10e0cd4619cfc63619a96b31"
+    },
+    {
+      "byte_length": 75775,
+      "path": "runtime/controller.py",
+      "sha256": "814698cee8ae87fc23563462c8885f597ab2c46c9888db7b610c370c8a757792"
+    },
+    {
+      "byte_length": 18354,
+      "path": "runtime/dependencies.py",
+      "sha256": "71a8b47ecedf68d6ed4e7a90711a036240ee5133987d7bf159b232b85a74b561"
+    },
+    {
+      "byte_length": 41482,
+      "path": "runtime/evo.py",
+      "sha256": "ce773fc0da7df503a2340bbc1f346e38e2e49a6b8638748c80d58e1a8f6e8cbe"
+    },
+    {
+      "byte_length": 7228,
+      "path": "runtime/inputs.py",
+      "sha256": "ce58195e834811b5e952098335f4de1b8291b342a25a6fd251478b8eec542a79"
+    },
+    {
+      "byte_length": 4335,
+      "path": "runtime/packaging.py",
+      "sha256": "1fe779411bc00f51413356b9c94cd1f8f5ffaa9a5bcf3585fc301cf67af12255"
+    },
+    {
+      "byte_length": 3947,
+      "path": "runtime/releases.py",
+      "sha256": "5203282cbd29b6f9bb57108396ae384752f6ce927125a3d20259029d9d8d62cc"
+    },
+    {
+      "byte_length": 15022,
+      "path": "runtime/storage.py",
+      "sha256": "4682ee43538bd3396a1c4c26feb1466f2dc0bd23d337b2fe66e395c8e3b58401"
+    },
+    {
+      "byte_length": 18157,
+      "path": "runtime/validation.py",
+      "sha256": "9c1ea8b4dafa96cf54a2f0d96b64405db3e60d3f8eb3809d7107bdb1e88db157"
+    },
+    {
+      "byte_length": 2319,
+      "path": "skills/evidence-rules/SKILL.md",
+      "sha256": "d6f8aafa7edad8fa4c3e34b87bcbd1bb34af751dc390c0058510fac63740c2b9"
+    },
+    {
+      "byte_length": 9002,
+      "path": "skills/evo/SKILL.md",
+      "sha256": "d013e6ee45d2d073ca8cfed7e7039f9326b468c0c4a338d30001dbc14a19b184"
+    },
+    {
+      "byte_length": 3583,
+      "path": "skills/research-methods/SKILL.md",
+      "sha256": "4ec1d99923a7b17a1b1dcf480604d76be053b422fe500b5b37074b03d2a07787"
+    },
+    {
+      "byte_length": 2960,
+      "path": "skills/review-policy/SKILL.md",
+      "sha256": "48bcd63eca50addf27f7d67aa54a0eb8a19a07c99a5df5edf94b96539cab0088"
+    },
+    {
+      "byte_length": 11714,
+      "path": "skills/start/SKILL.md",
+      "sha256": "b002021f0dffc2bae43cf05d09aa63b6bf871e11f128db482be9225c13b8b732"
+    }
+  ],
+  "package_id": "0.1.5+bc8c62f79db7d5b00c9ba54b4e2fc13c428e1190e4556ada41860e8af786d3a4",
+  "schema_version": "zxy.package-release/v1",
+  "version": "0.1.5"
+}

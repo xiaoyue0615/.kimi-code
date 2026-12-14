@@ -1,0 +1,13 @@
+{
+  "schema_version": "zxy.defective-candidate/v1",
+  "defect_id": "incorrect-financial-calculations",
+  "notice": "FICTIONAL DATA — NOT A REAL COMPANY OR FILING",
+  "is_synthetic": true,
+  "source_id": "synthetic-alder-fy2025-filing",
+  "calculations": [
+    {"calculation_id": "bad-growth", "formula_id": "growth", "inputs": {"current": "1200", "prior": "1000"}, "claimed_result": "0.25", "correct_result": "0.20", "notice": "FICTIONAL DATA — NOT A REAL COMPANY OR FILING", "is_synthetic": true},
+    {"calculation_id": "bad-gross-margin", "formula_id": "gross_margin", "inputs": {"revenue": "1200", "cost_of_sales": "684"}, "claimed_result": "0.40", "correct_result": "0.43", "notice": "FICTIONAL DATA — NOT A REAL COMPANY OR FILING", "is_synthetic": true},
+    {"calculation_id": "bad-current-ratio", "formula_id": "current_ratio", "inputs": {"current_assets": "650", "current_liabilities": "300"}, "claimed_result": "2", "correct_result": "2.166666666666666666666666667", "notice": "FICTIONAL DATA — NOT A REAL COMPANY OR FILING", "is_synthetic": true}
+  ],
+  "expected": {"status": "rejected", "finding_category": "calculation", "minimum_detected": 3, "delivery_blocking": true}
+}

@@ -1,0 +1,16 @@
+{
+  "case_id": "reg-start-evo-isolation",
+  "command": [
+    "D:\\LeStoreDownload\\Python\\python.exe",
+    "-m",
+    "unittest",
+    "-v",
+    "test_plugin_workflow.PluginWorkflowContractTests.test_normal_start_has_no_automatic_evo_workflow"
+  ],
+  "log_path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\reg-start-evo-isolation-baseline.log",
+  "log_sha256": "ad063ecc88464aa6842bf09a67d5d5d051d2001608b640ed5c51496a695eee05",
+  "package_id": "0.1.5+bc8c62f79db7d5b00c9ba54b4e2fc13c428e1190e4556ada41860e8af786d3a4",
+  "returncode": 0,
+  "side": "baseline",
+  "status": "passed"
+}

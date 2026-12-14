@@ -1,0 +1,16 @@
+{
+  "case_id": "reg-stale-duplicate-deliveries",
+  "command": [
+    "D:\\LeStoreDownload\\Python\\python.exe",
+    "-m",
+    "unittest",
+    "-v",
+    "test_controller.ControllerTests.test_stale_duplicate_and_hash_mismatched_deliveries_are_quarantined"
+  ],
+  "log_path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\reg-stale-duplicate-deliveries-baseline.log",
+  "log_sha256": "a90fefb7dae24cc42ad996fbacf671ee275f0fece4713bd09f33a25c1100981a",
+  "package_id": "0.1.5+bc8c62f79db7d5b00c9ba54b4e2fc13c428e1190e4556ada41860e8af786d3a4",
+  "returncode": 0,
+  "side": "baseline",
+  "status": "passed"
+}

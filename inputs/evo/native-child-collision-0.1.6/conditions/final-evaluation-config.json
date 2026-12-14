@@ -1,0 +1,5 @@
+{
+  "development_gate": "evaluation-5329884679dbead04269745a",
+  "package_execution": "exact immutable baseline and candidate snapshots",
+  "runner": "matched deterministic unittest and native Agent live evidence"
+}

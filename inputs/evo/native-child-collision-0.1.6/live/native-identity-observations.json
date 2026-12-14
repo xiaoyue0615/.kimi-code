@@ -1,0 +1,40 @@
+{
+  "schema_version": "zxy.native-identity-observations/v1",
+  "observed_at": "2026-12-14T09:58:32Z",
+  "evidence_label": "live",
+  "execution": "Two fresh research-lead Agent contexts, each instructed to call the native Agent tool exactly once and return the exposed result without modification.",
+  "observations": [
+    {
+      "parent_context": "A",
+      "parent_agent_id": "agent-1",
+      "parent_subagent_type": "research-lead",
+      "child_agent_id": "agent-2",
+      "actual_subagent_type": "data-researcher",
+      "status": "completed",
+      "stop_reason": "completed",
+      "child_result": {
+        "schema_version": "zxy.native-identity-probe/v1",
+        "probe_role": "data-researcher",
+        "status": "completed",
+        "evidence_label": "live"
+      }
+    },
+    {
+      "parent_context": "B",
+      "parent_agent_id": "agent-0",
+      "parent_subagent_type": "research-lead",
+      "child_agent_id": "agent-3",
+      "actual_subagent_type": "financial-analyst",
+      "status": "completed",
+      "stop_reason": "completed",
+      "child_result": {
+        "schema_version": "zxy.native-identity-probe/v1",
+        "probe_role": "financial-analyst",
+        "status": "completed",
+        "evidence_label": "live"
+      }
+    }
+  ],
+  "collision_observed_in_this_fresh_pair": false,
+  "recovery_input": "The independently preserved Microsoft WorkerReport and WorkerArtifact remain the collision input. Their host-observed child_agent_id agent-1 is recorded in the explicit Evo evidence manifest and committed Data Researcher checkpoint history. No identity from the fresh pair is substituted into that preserved report."
+}

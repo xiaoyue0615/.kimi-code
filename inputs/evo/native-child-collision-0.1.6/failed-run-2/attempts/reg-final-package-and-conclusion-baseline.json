@@ -1,0 +1,17 @@
+{
+  "case_id": "reg-final-package-and-conclusion",
+  "command": [
+    "D:\\LeStoreDownload\\Python\\python.exe",
+    "-m",
+    "unittest",
+    "-v",
+    "test_controller.ControllerTests.test_final_package_validation_precedes_approval_and_negative_can_complete",
+    "test_controller.ControllerTests.test_final_manifest_identity_review_report_and_approval_gaps_block"
+  ],
+  "log_path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\reg-final-package-and-conclusion-baseline.log",
+  "log_sha256": "ddc0ae79d29f0463311b0f3d05739ddd2db980daa7492c34afd27a030db46ccb",
+  "package_id": "0.1.5+bc8c62f79db7d5b00c9ba54b4e2fc13c428e1190e4556ada41860e8af786d3a4",
+  "returncode": 0,
+  "side": "baseline",
+  "status": "passed"
+}

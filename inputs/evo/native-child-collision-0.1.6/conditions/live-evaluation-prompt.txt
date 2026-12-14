@@ -1,0 +1,1 @@
+Record actual fresh native Agent identities; validate the unchanged preserved Microsoft collision input against both packages under matched conditions; never substitute identities or infer acceptance.

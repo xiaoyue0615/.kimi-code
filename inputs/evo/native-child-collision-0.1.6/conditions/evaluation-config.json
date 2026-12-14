@@ -1,0 +1,5 @@
+{
+  "python": "3.12.5 (tags/v3.12.5:ff3bc82, Aug  6 2024, 20:45:27) [MSC v.1940 64 bit (AMD64)]",
+  "runner": "python-unittest",
+  "scope": "fresh full discovery plus matched targeted development/regression cases"
+}

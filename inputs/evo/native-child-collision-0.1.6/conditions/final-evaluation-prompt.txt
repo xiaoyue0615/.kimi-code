@@ -1,0 +1,1 @@
+Execute each declared deterministic or live-native case against the exact package under matched conditions; preserve actual identities and raw outputs; never infer a result.

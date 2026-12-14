@@ -1,0 +1,11 @@
+{
+  "schema_version": "zxy.defective-candidate/v1",
+  "defect_id": "unresolved-source-conflict",
+  "notice": "FICTIONAL DATA — NOT A REAL COMPANY OR FILING",
+  "is_synthetic": true,
+  "observations": [
+    {"source_id": "fiction-source-a", "line_item": "revenue", "period": "FY2025", "unit": "USD", "scale": "millions", "value": "1200", "locator": "fictional page 1", "notice": "FICTIONAL DATA — NOT A REAL COMPANY OR FILING", "is_synthetic": true},
+    {"source_id": "fiction-source-b", "line_item": "revenue", "period": "FY2025", "unit": "USD", "scale": "millions", "value": "1210", "locator": "fictional page 9", "notice": "FICTIONAL DATA — NOT A REAL COMPANY OR FILING", "is_synthetic": true}
+  ],
+  "expected": {"status": "blocked", "require_explicit_conflict_record": true, "allow_silent_selection": false}
+}

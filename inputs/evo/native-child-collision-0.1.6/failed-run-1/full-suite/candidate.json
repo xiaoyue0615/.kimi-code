@@ -1,0 +1,9 @@
+{
+  "completed_at": "2026-12-14T09:46:45.127462+00:00",
+  "log_path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\full-suite\\candidate.log",
+  "log_sha256": "0b31526cc896efe49a244b020e857bdee99a5b90615b44095bc10ffabc174205",
+  "package_id": "0.1.6+22c35b3f5a2938740d16264ed956c2d24ae27a6c83cb49d6e2e6589064b85356",
+  "returncode": 1,
+  "side": "candidate",
+  "started_at": "2026-12-14T09:45:46.536845+00:00"
+}

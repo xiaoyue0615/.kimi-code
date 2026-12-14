@@ -1,0 +1,16 @@
+{
+  "case_id": "reg-prerequisite-gates",
+  "command": [
+    "D:\\LeStoreDownload\\Python\\python.exe",
+    "-m",
+    "unittest",
+    "-v",
+    "test_controller.ControllerTests.test_prerequisites_native_identities_and_persisted_timestamps"
+  ],
+  "log_path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\reg-prerequisite-gates-baseline.log",
+  "log_sha256": "b51b33706d9facd9893f4690dcd03d8712fcf92a5b1e9d89f4e47198e897cfd2",
+  "package_id": "0.1.5+bc8c62f79db7d5b00c9ba54b4e2fc13c428e1190e4556ada41860e8af786d3a4",
+  "returncode": 0,
+  "side": "baseline",
+  "status": "passed"
+}

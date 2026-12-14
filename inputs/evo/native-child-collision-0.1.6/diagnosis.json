@@ -1,0 +1,18 @@
+{
+  "schema_version": "zxy.evo-diagnosis/v1",
+  "signal_id": "signal-6ecc25aeb6f00fc9cfc62f1c",
+  "weakness_id": "request-scoped-native-identity-recovery",
+  "analyst_identity": "kimi-main-native-child-collision-0.1.6",
+  "reusable_weakness": "The Controller can reject an otherwise valid preserved active-request delivery when native child IDs recur across independent request contexts or when an explicit release migration changes the run package before the active request is collected.",
+  "root_cause": "Controller._validate_submission treats checkpoint-native_child_ids as a run-global uniqueness set even though native Agent IDs are correlated to independently dispatched request contexts, and it compares report.package_id with the migrated checkpoint package instead of the immutable active WorkRequest package. Both checks use state at the wrong identity scope for an active-request delivery.",
+  "allowed_paths": [
+    "runtime/controller.py",
+    "kimi.plugin.json"
+  ],
+  "max_changed_files": 2,
+  "max_changed_bytes": 262144,
+  "development_case_ids": [
+    "dev-native-child-collision-recovery"
+  ],
+  "rationale": "Keep the change inside the existing submission validator: retain the native_child_ids append-only audit trail but do not impose cross-request uniqueness, and use request.package_id for the report package check. Active request, attempt, revision, parent, dependency, artifact, calculation, migration, review, and approval validation remain unchanged. The manifest only advances the package version."
+}

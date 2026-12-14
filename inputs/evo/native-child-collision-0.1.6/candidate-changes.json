@@ -1,0 +1,20 @@
+{
+  "schema_version": "zxy.evo-candidate-change/v1",
+  "signal_id": "signal-6ecc25aeb6f00fc9cfc62f1c",
+  "diagnosis_id": "diagnosis-caf5acaf2ce9f8f42116c7d9",
+  "baseline_package_id": "0.1.5+bc8c62f79db7d5b00c9ba54b4e2fc13c428e1190e4556ada41860e8af786d3a4",
+  "changes": [
+    {
+      "path": "runtime/controller.py",
+      "reason": "Validate active-request deliveries against the WorkRequest package binding and retain recurring native child IDs as request-correlated audit evidence instead of rejecting them as run-global duplicates.",
+      "before_sha256": "814698cee8ae87fc23563462c8885f597ab2c46c9888db7b610c370c8a757792",
+      "after_sha256": "7848ff8db08cd27badbff0e8838fb8c7ecda40ac4fd59af20024feed315a4ad1"
+    },
+    {
+      "path": "kimi.plugin.json",
+      "reason": "Advance the candidate package version from 0.1.5 to 0.1.6.",
+      "before_sha256": "ec68cdc70482f4d80d4bea303c981e835da3db46f9e64bb687a1e1b4bffaf14a",
+      "after_sha256": "3ac1c086bade2920ba4aaf3bc3f2924ba14b8f0d03ccce4eb00d93e41a42c5ec"
+    }
+  ]
+}

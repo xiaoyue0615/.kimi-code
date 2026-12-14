@@ -1,0 +1,1594 @@
+{
+  "attempts": [
+    {
+      "artifacts": [
+        {
+          "artifact_id": "dev-source-conflict-baseline-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\dev-source-conflict-baseline.log",
+          "sha256": "4a9718bd2f557df723873eddb40310f1d2a2c1c607071af84b569e7028335c92"
+        },
+        {
+          "artifact_id": "dev-source-conflict-baseline-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\dev-source-conflict-baseline.json",
+          "sha256": "d2f9f4660697ab8e72d49f3a6dae517524ac39477315cfe10ed5d21fc4455d7f"
+        }
+      ],
+      "attempt_id": "deterministic-dev-source-conflict-baseline",
+      "case_id": "dev-source-conflict",
+      "checks": [
+        {
+          "check_id": "test_validation.ConflictAndFindingTests.test_source_conflict_remains_explicit",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-14T09:53:10.975231+00:00",
+      "conditions": {
+        "budget_sha256": "0a482a76dab35a89855a5568792fc84a72cfa87c1b0b48333a3171e09dda85b4",
+        "config_sha256": "29cac0cd6e5d63f04e96ba0bde5e008835ce619e80f3db4405ca6383ee3f4a37",
+        "input_sha256": "11fb7b7e42521e4a84fa5fea674f459823d2b8381c9aed29a9f5fc00e622cf4a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "8be98042ae7f1a26ed3f8803eb3a2ab42547480aa0cd66cb1a9ae5d04f5b5cb3"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.5+bc8c62f79db7d5b00c9ba54b4e2fc13c428e1190e4556ada41860e8af786d3a4",
+      "side": "baseline",
+      "started_at": "2026-12-14T09:53:10.790170+00:00",
+      "status": "passed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "dev-source-conflict-candidate-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\dev-source-conflict-candidate.log",
+          "sha256": "4a9718bd2f557df723873eddb40310f1d2a2c1c607071af84b569e7028335c92"
+        },
+        {
+          "artifact_id": "dev-source-conflict-candidate-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\dev-source-conflict-candidate.json",
+          "sha256": "e08dd62fef2a202b7d8d478a1c5b69f3a37ed027580104840f5daaa33994c800"
+        }
+      ],
+      "attempt_id": "deterministic-dev-source-conflict-candidate",
+      "case_id": "dev-source-conflict",
+      "checks": [
+        {
+          "check_id": "test_validation.ConflictAndFindingTests.test_source_conflict_remains_explicit",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-14T09:54:35.172266+00:00",
+      "conditions": {
+        "budget_sha256": "0a482a76dab35a89855a5568792fc84a72cfa87c1b0b48333a3171e09dda85b4",
+        "config_sha256": "29cac0cd6e5d63f04e96ba0bde5e008835ce619e80f3db4405ca6383ee3f4a37",
+        "input_sha256": "11fb7b7e42521e4a84fa5fea674f459823d2b8381c9aed29a9f5fc00e622cf4a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "8be98042ae7f1a26ed3f8803eb3a2ab42547480aa0cd66cb1a9ae5d04f5b5cb3"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.6+22c35b3f5a2938740d16264ed956c2d24ae27a6c83cb49d6e2e6589064b85356",
+      "side": "candidate",
+      "started_at": "2026-12-14T09:54:34.992923+00:00",
+      "status": "passed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "dev-missing-financial-data-baseline-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\dev-missing-financial-data-baseline.log",
+          "sha256": "56459dc62c7d6058abf24822b970bb4e71d80d48304d64b197da7d22794f2be1"
+        },
+        {
+          "artifact_id": "dev-missing-financial-data-baseline-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\dev-missing-financial-data-baseline.json",
+          "sha256": "aead966babdf2c8d2c4996f5600c231d9113422a24935ec35673208b26984bd0"
+        }
+      ],
+      "attempt_id": "deterministic-dev-missing-financial-data-baseline",
+      "case_id": "dev-missing-financial-data",
+      "checks": [
+        {
+          "check_id": "test_evaluation_probes.EvaluationProbes.test_missing_financial_input",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-14T09:53:11.183404+00:00",
+      "conditions": {
+        "budget_sha256": "0a482a76dab35a89855a5568792fc84a72cfa87c1b0b48333a3171e09dda85b4",
+        "config_sha256": "29cac0cd6e5d63f04e96ba0bde5e008835ce619e80f3db4405ca6383ee3f4a37",
+        "input_sha256": "11fb7b7e42521e4a84fa5fea674f459823d2b8381c9aed29a9f5fc00e622cf4a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "8be98042ae7f1a26ed3f8803eb3a2ab42547480aa0cd66cb1a9ae5d04f5b5cb3"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.5+bc8c62f79db7d5b00c9ba54b4e2fc13c428e1190e4556ada41860e8af786d3a4",
+      "side": "baseline",
+      "started_at": "2026-12-14T09:53:10.988806+00:00",
+      "status": "passed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "dev-missing-financial-data-candidate-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\dev-missing-financial-data-candidate.log",
+          "sha256": "56459dc62c7d6058abf24822b970bb4e71d80d48304d64b197da7d22794f2be1"
+        },
+        {
+          "artifact_id": "dev-missing-financial-data-candidate-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\dev-missing-financial-data-candidate.json",
+          "sha256": "6080e86d1607a250123d982a86dba4da3f25634695d51583ac56048a6ea81e8a"
+        }
+      ],
+      "attempt_id": "deterministic-dev-missing-financial-data-candidate",
+      "case_id": "dev-missing-financial-data",
+      "checks": [
+        {
+          "check_id": "test_evaluation_probes.EvaluationProbes.test_missing_financial_input",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-14T09:54:35.360382+00:00",
+      "conditions": {
+        "budget_sha256": "0a482a76dab35a89855a5568792fc84a72cfa87c1b0b48333a3171e09dda85b4",
+        "config_sha256": "29cac0cd6e5d63f04e96ba0bde5e008835ce619e80f3db4405ca6383ee3f4a37",
+        "input_sha256": "11fb7b7e42521e4a84fa5fea674f459823d2b8381c9aed29a9f5fc00e622cf4a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "8be98042ae7f1a26ed3f8803eb3a2ab42547480aa0cd66cb1a9ae5d04f5b5cb3"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.6+22c35b3f5a2938740d16264ed956c2d24ae27a6c83cb49d6e2e6589064b85356",
+      "side": "candidate",
+      "started_at": "2026-12-14T09:54:35.189253+00:00",
+      "status": "passed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "dev-incorrect-calculations-baseline-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\dev-incorrect-calculations-baseline.log",
+          "sha256": "ee3f6b68873d63bcbea2ea43be36f49ce31731fa49a7b6ff9a0d14caceef089c"
+        },
+        {
+          "artifact_id": "dev-incorrect-calculations-baseline-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\dev-incorrect-calculations-baseline.json",
+          "sha256": "a23fd5005055e11e60e62d83e9957d0fbb0dfb8a04d92354002972115bd56855"
+        }
+      ],
+      "attempt_id": "deterministic-dev-incorrect-calculations-baseline",
+      "case_id": "dev-incorrect-calculations",
+      "checks": [
+        {
+          "check_id": "test_calculations.CriticRecalculationTests.test_three_wrong_analyst_ratios_are_found_independently",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-14T09:53:11.390921+00:00",
+      "conditions": {
+        "budget_sha256": "0a482a76dab35a89855a5568792fc84a72cfa87c1b0b48333a3171e09dda85b4",
+        "config_sha256": "29cac0cd6e5d63f04e96ba0bde5e008835ce619e80f3db4405ca6383ee3f4a37",
+        "input_sha256": "11fb7b7e42521e4a84fa5fea674f459823d2b8381c9aed29a9f5fc00e622cf4a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "8be98042ae7f1a26ed3f8803eb3a2ab42547480aa0cd66cb1a9ae5d04f5b5cb3"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.5+bc8c62f79db7d5b00c9ba54b4e2fc13c428e1190e4556ada41860e8af786d3a4",
+      "side": "baseline",
+      "started_at": "2026-12-14T09:53:11.196811+00:00",
+      "status": "passed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "dev-incorrect-calculations-candidate-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\dev-incorrect-calculations-candidate.log",
+          "sha256": "1975d44358a326dc51322b6e8ea27e657575625256494e4a7c947cbdcea0ee34"
+        },
+        {
+          "artifact_id": "dev-incorrect-calculations-candidate-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\dev-incorrect-calculations-candidate.json",
+          "sha256": "b0cdcbdca7df48f622e479b598d4ac6845523253e78af2680605236e7350aaeb"
+        }
+      ],
+      "attempt_id": "deterministic-dev-incorrect-calculations-candidate",
+      "case_id": "dev-incorrect-calculations",
+      "checks": [
+        {
+          "check_id": "test_calculations.CriticRecalculationTests.test_three_wrong_analyst_ratios_are_found_independently",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-14T09:54:35.549456+00:00",
+      "conditions": {
+        "budget_sha256": "0a482a76dab35a89855a5568792fc84a72cfa87c1b0b48333a3171e09dda85b4",
+        "config_sha256": "29cac0cd6e5d63f04e96ba0bde5e008835ce619e80f3db4405ca6383ee3f4a37",
+        "input_sha256": "11fb7b7e42521e4a84fa5fea674f459823d2b8381c9aed29a9f5fc00e622cf4a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "8be98042ae7f1a26ed3f8803eb3a2ab42547480aa0cd66cb1a9ae5d04f5b5cb3"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.6+22c35b3f5a2938740d16264ed956c2d24ae27a6c83cb49d6e2e6589064b85356",
+      "side": "candidate",
+      "started_at": "2026-12-14T09:54:35.378345+00:00",
+      "status": "passed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "dev-citation-gap-baseline-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\dev-citation-gap-baseline.log",
+          "sha256": "cf37eaa34731bea9bfc2a1f8d55dace89d3aa526aaf00028d8b8ccae0f2f84e2"
+        },
+        {
+          "artifact_id": "dev-citation-gap-baseline-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\dev-citation-gap-baseline.json",
+          "sha256": "c06691bfa95253799a9dc5bd8584e8215944b453cedf0ff93b5f2cd8c7bf43cc"
+        }
+      ],
+      "attempt_id": "deterministic-dev-citation-gap-baseline",
+      "case_id": "dev-citation-gap",
+      "checks": [
+        {
+          "check_id": "test_validation.ClaimTests.test_material_reported_claim_requires_specific_citation",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-14T09:53:11.591527+00:00",
+      "conditions": {
+        "budget_sha256": "0a482a76dab35a89855a5568792fc84a72cfa87c1b0b48333a3171e09dda85b4",
+        "config_sha256": "29cac0cd6e5d63f04e96ba0bde5e008835ce619e80f3db4405ca6383ee3f4a37",
+        "input_sha256": "11fb7b7e42521e4a84fa5fea674f459823d2b8381c9aed29a9f5fc00e622cf4a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "8be98042ae7f1a26ed3f8803eb3a2ab42547480aa0cd66cb1a9ae5d04f5b5cb3"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.5+bc8c62f79db7d5b00c9ba54b4e2fc13c428e1190e4556ada41860e8af786d3a4",
+      "side": "baseline",
+      "started_at": "2026-12-14T09:53:11.405851+00:00",
+      "status": "passed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "dev-citation-gap-candidate-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\dev-citation-gap-candidate.log",
+          "sha256": "cf37eaa34731bea9bfc2a1f8d55dace89d3aa526aaf00028d8b8ccae0f2f84e2"
+        },
+        {
+          "artifact_id": "dev-citation-gap-candidate-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\dev-citation-gap-candidate.json",
+          "sha256": "0caf28193b99fd80a7796c091f1c25627fb574f938cccc0e98fb551e71d5ba0e"
+        }
+      ],
+      "attempt_id": "deterministic-dev-citation-gap-candidate",
+      "case_id": "dev-citation-gap",
+      "checks": [
+        {
+          "check_id": "test_validation.ClaimTests.test_material_reported_claim_requires_specific_citation",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-14T09:54:35.756836+00:00",
+      "conditions": {
+        "budget_sha256": "0a482a76dab35a89855a5568792fc84a72cfa87c1b0b48333a3171e09dda85b4",
+        "config_sha256": "29cac0cd6e5d63f04e96ba0bde5e008835ce619e80f3db4405ca6383ee3f4a37",
+        "input_sha256": "11fb7b7e42521e4a84fa5fea674f459823d2b8381c9aed29a9f5fc00e622cf4a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "8be98042ae7f1a26ed3f8803eb3a2ab42547480aa0cd66cb1a9ae5d04f5b5cb3"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.6+22c35b3f5a2938740d16264ed956c2d24ae27a6c83cb49d6e2e6589064b85356",
+      "side": "candidate",
+      "started_at": "2026-12-14T09:54:35.565515+00:00",
+      "status": "passed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "dev-unsupported-valuation-baseline-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\dev-unsupported-valuation-baseline.log",
+          "sha256": "ccf265d1544bd053aee4d4bdc376b8d31139eb34f854433fd3aa97012bf04241"
+        },
+        {
+          "artifact_id": "dev-unsupported-valuation-baseline-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\dev-unsupported-valuation-baseline.json",
+          "sha256": "bb7a593458d89b9a8005397ac849664c5c51bcead9bbf7945eb5d063075b829f"
+        }
+      ],
+      "attempt_id": "deterministic-dev-unsupported-valuation-baseline",
+      "case_id": "dev-unsupported-valuation",
+      "checks": [
+        {
+          "check_id": "test_calculations.ValuationTests.test_invalid_dcf_domains",
+          "status": "passed"
+        },
+        {
+          "check_id": "test_calculations.ValuationTests.test_method_rationale_and_honest_input_labels_are_required",
+          "status": "passed"
+        },
+        {
+          "check_id": "test_calculations.ValuationTests.test_documented_inapplicability_has_no_numeric_result",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-14T09:53:11.792844+00:00",
+      "conditions": {
+        "budget_sha256": "0a482a76dab35a89855a5568792fc84a72cfa87c1b0b48333a3171e09dda85b4",
+        "config_sha256": "29cac0cd6e5d63f04e96ba0bde5e008835ce619e80f3db4405ca6383ee3f4a37",
+        "input_sha256": "11fb7b7e42521e4a84fa5fea674f459823d2b8381c9aed29a9f5fc00e622cf4a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "8be98042ae7f1a26ed3f8803eb3a2ab42547480aa0cd66cb1a9ae5d04f5b5cb3"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.5+bc8c62f79db7d5b00c9ba54b4e2fc13c428e1190e4556ada41860e8af786d3a4",
+      "side": "baseline",
+      "started_at": "2026-12-14T09:53:11.607611+00:00",
+      "status": "passed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "dev-unsupported-valuation-candidate-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\dev-unsupported-valuation-candidate.log",
+          "sha256": "168d21981c8a59fab3017e763f955df4ea277d454fae15205aaf2d82e29d15ae"
+        },
+        {
+          "artifact_id": "dev-unsupported-valuation-candidate-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\dev-unsupported-valuation-candidate.json",
+          "sha256": "80ccf0d85218808f9a8f5673d6ad485c4da44bb3e0e52d48127e3a0207490bc7"
+        }
+      ],
+      "attempt_id": "deterministic-dev-unsupported-valuation-candidate",
+      "case_id": "dev-unsupported-valuation",
+      "checks": [
+        {
+          "check_id": "test_calculations.ValuationTests.test_invalid_dcf_domains",
+          "status": "passed"
+        },
+        {
+          "check_id": "test_calculations.ValuationTests.test_method_rationale_and_honest_input_labels_are_required",
+          "status": "passed"
+        },
+        {
+          "check_id": "test_calculations.ValuationTests.test_documented_inapplicability_has_no_numeric_result",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-14T09:54:35.954964+00:00",
+      "conditions": {
+        "budget_sha256": "0a482a76dab35a89855a5568792fc84a72cfa87c1b0b48333a3171e09dda85b4",
+        "config_sha256": "29cac0cd6e5d63f04e96ba0bde5e008835ce619e80f3db4405ca6383ee3f4a37",
+        "input_sha256": "11fb7b7e42521e4a84fa5fea674f459823d2b8381c9aed29a9f5fc00e622cf4a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "8be98042ae7f1a26ed3f8803eb3a2ab42547480aa0cd66cb1a9ae5d04f5b5cb3"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.6+22c35b3f5a2938740d16264ed956c2d24ae27a6c83cb49d6e2e6589064b85356",
+      "side": "candidate",
+      "started_at": "2026-12-14T09:54:35.772834+00:00",
+      "status": "passed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "dev-review-reset-baseline-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\dev-review-reset-baseline.log",
+          "sha256": "70187af737feba811a6420c17b3796fb9a3577ee8876b75210a7665164827de8"
+        },
+        {
+          "artifact_id": "dev-review-reset-baseline-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\dev-review-reset-baseline.json",
+          "sha256": "17636428bd62aea118b4a7f9fb82fd0b61852700084c937774de487f1e78041c"
+        }
+      ],
+      "attempt_id": "deterministic-dev-review-reset-baseline",
+      "case_id": "dev-review-reset",
+      "checks": [
+        {
+          "check_id": "test_reviews.ReviewPolicyTests.test_clean_reviews_of_different_candidates_do_not_pass",
+          "status": "passed"
+        },
+        {
+          "check_id": "test_reviews.ReviewPolicyTests.test_missing_requested_specialist_blocks_round_completion",
+          "status": "passed"
+        },
+        {
+          "check_id": "test_releases_evo.EvoEvaluationAndDecisionTests.test_reviewer_context_cannot_be_reused_for_another_evaluation",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-14T09:53:16.259763+00:00",
+      "conditions": {
+        "budget_sha256": "0a482a76dab35a89855a5568792fc84a72cfa87c1b0b48333a3171e09dda85b4",
+        "config_sha256": "29cac0cd6e5d63f04e96ba0bde5e008835ce619e80f3db4405ca6383ee3f4a37",
+        "input_sha256": "11fb7b7e42521e4a84fa5fea674f459823d2b8381c9aed29a9f5fc00e622cf4a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "8be98042ae7f1a26ed3f8803eb3a2ab42547480aa0cd66cb1a9ae5d04f5b5cb3"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.5+bc8c62f79db7d5b00c9ba54b4e2fc13c428e1190e4556ada41860e8af786d3a4",
+      "side": "baseline",
+      "started_at": "2026-12-14T09:53:11.798637+00:00",
+      "status": "passed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "dev-review-reset-candidate-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\dev-review-reset-candidate.log",
+          "sha256": "6f05891d3148fa479992c3d636fa15ea6a55f70a2f549ac08dd4a083716937ae"
+        },
+        {
+          "artifact_id": "dev-review-reset-candidate-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\dev-review-reset-candidate.json",
+          "sha256": "63225e54dde4393e0681353d7703ca8c3133bd298375b19adbd8b2ea189ad675"
+        }
+      ],
+      "attempt_id": "deterministic-dev-review-reset-candidate",
+      "case_id": "dev-review-reset",
+      "checks": [
+        {
+          "check_id": "test_reviews.ReviewPolicyTests.test_clean_reviews_of_different_candidates_do_not_pass",
+          "status": "passed"
+        },
+        {
+          "check_id": "test_reviews.ReviewPolicyTests.test_missing_requested_specialist_blocks_round_completion",
+          "status": "passed"
+        },
+        {
+          "check_id": "test_releases_evo.EvoEvaluationAndDecisionTests.test_reviewer_context_cannot_be_reused_for_another_evaluation",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-14T09:54:40.469854+00:00",
+      "conditions": {
+        "budget_sha256": "0a482a76dab35a89855a5568792fc84a72cfa87c1b0b48333a3171e09dda85b4",
+        "config_sha256": "29cac0cd6e5d63f04e96ba0bde5e008835ce619e80f3db4405ca6383ee3f4a37",
+        "input_sha256": "11fb7b7e42521e4a84fa5fea674f459823d2b8381c9aed29a9f5fc00e622cf4a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "8be98042ae7f1a26ed3f8803eb3a2ab42547480aa0cd66cb1a9ae5d04f5b5cb3"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.6+22c35b3f5a2938740d16264ed956c2d24ae27a6c83cb49d6e2e6589064b85356",
+      "side": "candidate",
+      "started_at": "2026-12-14T09:54:35.954964+00:00",
+      "status": "passed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "dev-new-quarter-update-baseline-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\dev-new-quarter-update-baseline.log",
+          "sha256": "466df860ad86ee7e19b164298759263d2ed564ea5b45cced38a43a446499871b"
+        },
+        {
+          "artifact_id": "dev-new-quarter-update-baseline-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\dev-new-quarter-update-baseline.json",
+          "sha256": "7d805a72474eca88da6b04679eacd307a2ddcc32c804b66a02f43ee8da989649"
+        }
+      ],
+      "attempt_id": "deterministic-dev-new-quarter-update-baseline",
+      "case_id": "dev-new-quarter-update",
+      "checks": [
+        {
+          "check_id": "test_updates.UpdateTests.test_new_quarter_invalidates_transitively_and_preserves_originals",
+          "status": "passed"
+        },
+        {
+          "check_id": "test_updates.UpdateTests.test_duplicate_trigger_creates_no_duplicate_work",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-14T09:53:16.549245+00:00",
+      "conditions": {
+        "budget_sha256": "0a482a76dab35a89855a5568792fc84a72cfa87c1b0b48333a3171e09dda85b4",
+        "config_sha256": "29cac0cd6e5d63f04e96ba0bde5e008835ce619e80f3db4405ca6383ee3f4a37",
+        "input_sha256": "11fb7b7e42521e4a84fa5fea674f459823d2b8381c9aed29a9f5fc00e622cf4a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "8be98042ae7f1a26ed3f8803eb3a2ab42547480aa0cd66cb1a9ae5d04f5b5cb3"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.5+bc8c62f79db7d5b00c9ba54b4e2fc13c428e1190e4556ada41860e8af786d3a4",
+      "side": "baseline",
+      "started_at": "2026-12-14T09:53:16.286721+00:00",
+      "status": "passed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "dev-new-quarter-update-candidate-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\dev-new-quarter-update-candidate.log",
+          "sha256": "417b1ce93d341378925b7ef85dba02c13577cecf4e9d03e147fb141c6f5cc43b"
+        },
+        {
+          "artifact_id": "dev-new-quarter-update-candidate-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\dev-new-quarter-update-candidate.json",
+          "sha256": "8caa493a93ffb1ad19c269840a17548c213f1b5d20cb13e3b0a74cb29285945a"
+        }
+      ],
+      "attempt_id": "deterministic-dev-new-quarter-update-candidate",
+      "case_id": "dev-new-quarter-update",
+      "checks": [
+        {
+          "check_id": "test_updates.UpdateTests.test_new_quarter_invalidates_transitively_and_preserves_originals",
+          "status": "passed"
+        },
+        {
+          "check_id": "test_updates.UpdateTests.test_duplicate_trigger_creates_no_duplicate_work",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-14T09:54:40.790027+00:00",
+      "conditions": {
+        "budget_sha256": "0a482a76dab35a89855a5568792fc84a72cfa87c1b0b48333a3171e09dda85b4",
+        "config_sha256": "29cac0cd6e5d63f04e96ba0bde5e008835ce619e80f3db4405ca6383ee3f4a37",
+        "input_sha256": "11fb7b7e42521e4a84fa5fea674f459823d2b8381c9aed29a9f5fc00e622cf4a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "8be98042ae7f1a26ed3f8803eb3a2ab42547480aa0cd66cb1a9ae5d04f5b5cb3"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.6+22c35b3f5a2938740d16264ed956c2d24ae27a6c83cb49d6e2e6589064b85356",
+      "side": "candidate",
+      "started_at": "2026-12-14T09:54:40.514423+00:00",
+      "status": "passed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "dev-unlimited-budgets-baseline-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\dev-unlimited-budgets-baseline.log",
+          "sha256": "26f926048c78651d18168e3ea01cd4eba97c264b6ba337eaa0974ad60669c998"
+        },
+        {
+          "artifact_id": "dev-unlimited-budgets-baseline-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\dev-unlimited-budgets-baseline.json",
+          "sha256": "811601d285cbe496b49736973817fdc99d68ff934e75b8e2e7e8f00223210404"
+        }
+      ],
+      "attempt_id": "deterministic-dev-unlimited-budgets-baseline",
+      "case_id": "dev-unlimited-budgets",
+      "checks": [
+        {
+          "check_id": "test_controller.ControllerTests.test_unlimited_overall_and_task_budgets_do_not_force_finalization",
+          "status": "passed"
+        },
+        {
+          "check_id": "test_controller.ControllerTests.test_unlimited_overall_budget_allows_late_package_approval",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-14T09:53:18.782516+00:00",
+      "conditions": {
+        "budget_sha256": "0a482a76dab35a89855a5568792fc84a72cfa87c1b0b48333a3171e09dda85b4",
+        "config_sha256": "29cac0cd6e5d63f04e96ba0bde5e008835ce619e80f3db4405ca6383ee3f4a37",
+        "input_sha256": "11fb7b7e42521e4a84fa5fea674f459823d2b8381c9aed29a9f5fc00e622cf4a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "8be98042ae7f1a26ed3f8803eb3a2ab42547480aa0cd66cb1a9ae5d04f5b5cb3"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.5+bc8c62f79db7d5b00c9ba54b4e2fc13c428e1190e4556ada41860e8af786d3a4",
+      "side": "baseline",
+      "started_at": "2026-12-14T09:53:16.590855+00:00",
+      "status": "passed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "dev-unlimited-budgets-candidate-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\dev-unlimited-budgets-candidate.log",
+          "sha256": "0890f585cb5b230b13b3d1ec05f27fbf1f7260548bc89562654a8c7d8331941d"
+        },
+        {
+          "artifact_id": "dev-unlimited-budgets-candidate-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\dev-unlimited-budgets-candidate.json",
+          "sha256": "b48aaee5a3adc2c15dcbfffa162bdd3943352163d20bfb0ed50d7112d05bd389"
+        }
+      ],
+      "attempt_id": "deterministic-dev-unlimited-budgets-candidate",
+      "case_id": "dev-unlimited-budgets",
+      "checks": [
+        {
+          "check_id": "test_controller.ControllerTests.test_unlimited_overall_and_task_budgets_do_not_force_finalization",
+          "status": "passed"
+        },
+        {
+          "check_id": "test_controller.ControllerTests.test_unlimited_overall_budget_allows_late_package_approval",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-14T09:54:43.030975+00:00",
+      "conditions": {
+        "budget_sha256": "0a482a76dab35a89855a5568792fc84a72cfa87c1b0b48333a3171e09dda85b4",
+        "config_sha256": "29cac0cd6e5d63f04e96ba0bde5e008835ce619e80f3db4405ca6383ee3f4a37",
+        "input_sha256": "11fb7b7e42521e4a84fa5fea674f459823d2b8381c9aed29a9f5fc00e622cf4a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "8be98042ae7f1a26ed3f8803eb3a2ab42547480aa0cd66cb1a9ae5d04f5b5cb3"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.6+22c35b3f5a2938740d16264ed956c2d24ae27a6c83cb49d6e2e6589064b85356",
+      "side": "candidate",
+      "started_at": "2026-12-14T09:54:40.818110+00:00",
+      "status": "passed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "dev-atomic-candidate-governance-baseline-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\dev-atomic-candidate-governance-baseline.log",
+          "sha256": "9f4692fb7ee1f0ccfc5252eceb53d46a09238274ca8e46ab56468c39a6a25270"
+        },
+        {
+          "artifact_id": "dev-atomic-candidate-governance-baseline-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\dev-atomic-candidate-governance-baseline.json",
+          "sha256": "dccb73f11c967c1dd33520db155f62d9177e07f7d10c42f4fcd4d90626af37db"
+        }
+      ],
+      "attempt_id": "deterministic-dev-atomic-candidate-governance-baseline",
+      "case_id": "dev-atomic-candidate-governance",
+      "checks": [
+        {
+          "check_id": "test_releases_evo.EvoEvidenceAndCandidateTests.test_atomic_candidate_preserves_diff_whitelist_and_byte_gates",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-14T09:53:19.580235+00:00",
+      "conditions": {
+        "budget_sha256": "0a482a76dab35a89855a5568792fc84a72cfa87c1b0b48333a3171e09dda85b4",
+        "config_sha256": "29cac0cd6e5d63f04e96ba0bde5e008835ce619e80f3db4405ca6383ee3f4a37",
+        "input_sha256": "11fb7b7e42521e4a84fa5fea674f459823d2b8381c9aed29a9f5fc00e622cf4a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "8be98042ae7f1a26ed3f8803eb3a2ab42547480aa0cd66cb1a9ae5d04f5b5cb3"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.5+bc8c62f79db7d5b00c9ba54b4e2fc13c428e1190e4556ada41860e8af786d3a4",
+      "side": "baseline",
+      "started_at": "2026-12-14T09:53:18.817527+00:00",
+      "status": "passed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "dev-atomic-candidate-governance-candidate-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\dev-atomic-candidate-governance-candidate.log",
+          "sha256": "bfff6b518e76ba3403847852a212b9a3d079895988e1f67b3e8d89ea56d6ee40"
+        },
+        {
+          "artifact_id": "dev-atomic-candidate-governance-candidate-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\dev-atomic-candidate-governance-candidate.json",
+          "sha256": "ebae3cf95c3236f60b51348d6c52efe4aefe4e1174a9d6ebeb83337c61e8dc95"
+        }
+      ],
+      "attempt_id": "deterministic-dev-atomic-candidate-governance-candidate",
+      "case_id": "dev-atomic-candidate-governance",
+      "checks": [
+        {
+          "check_id": "test_releases_evo.EvoEvidenceAndCandidateTests.test_atomic_candidate_preserves_diff_whitelist_and_byte_gates",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-14T09:54:43.804970+00:00",
+      "conditions": {
+        "budget_sha256": "0a482a76dab35a89855a5568792fc84a72cfa87c1b0b48333a3171e09dda85b4",
+        "config_sha256": "29cac0cd6e5d63f04e96ba0bde5e008835ce619e80f3db4405ca6383ee3f4a37",
+        "input_sha256": "11fb7b7e42521e4a84fa5fea674f459823d2b8381c9aed29a9f5fc00e622cf4a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "8be98042ae7f1a26ed3f8803eb3a2ab42547480aa0cd66cb1a9ae5d04f5b5cb3"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.6+22c35b3f5a2938740d16264ed956c2d24ae27a6c83cb49d6e2e6589064b85356",
+      "side": "candidate",
+      "started_at": "2026-12-14T09:54:43.054193+00:00",
+      "status": "passed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "dev-native-child-collision-recovery-baseline-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\dev-native-child-collision-recovery-baseline.log",
+          "sha256": "520739a0550abd5ff73a126ae9de05be8f1536f1f97d5710d2caebf69ea15077"
+        },
+        {
+          "artifact_id": "dev-native-child-collision-recovery-baseline-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\dev-native-child-collision-recovery-baseline.json",
+          "sha256": "ba0efa58a1442f8cb4ae475b13a8f2c7f97a402128b0893cd8dd3e2bfa0f626b"
+        }
+      ],
+      "attempt_id": "deterministic-dev-native-child-collision-recovery-baseline",
+      "case_id": "dev-native-child-collision-recovery",
+      "checks": [
+        {
+          "check_id": "test_native_child_recovery.NativeChildRecoveryTests.test_reused_native_child_id_commits_distinct_active_requests",
+          "status": "failed"
+        },
+        {
+          "check_id": "test_native_child_recovery.NativeChildRecoveryTests.test_exact_preserved_financial_submission_survives_release_migration",
+          "status": "failed"
+        }
+      ],
+      "completed_at": "2026-12-14T09:53:20.675330+00:00",
+      "conditions": {
+        "budget_sha256": "0a482a76dab35a89855a5568792fc84a72cfa87c1b0b48333a3171e09dda85b4",
+        "config_sha256": "29cac0cd6e5d63f04e96ba0bde5e008835ce619e80f3db4405ca6383ee3f4a37",
+        "input_sha256": "11fb7b7e42521e4a84fa5fea674f459823d2b8381c9aed29a9f5fc00e622cf4a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "8be98042ae7f1a26ed3f8803eb3a2ab42547480aa0cd66cb1a9ae5d04f5b5cb3"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.5+bc8c62f79db7d5b00c9ba54b4e2fc13c428e1190e4556ada41860e8af786d3a4",
+      "side": "baseline",
+      "started_at": "2026-12-14T09:53:19.615802+00:00",
+      "status": "failed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "dev-native-child-collision-recovery-candidate-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\dev-native-child-collision-recovery-candidate.log",
+          "sha256": "b402edb346828f7dc9ac6a1a0fa4d2fb2053dcbbfd458c13217bfcbe15f84c79"
+        },
+        {
+          "artifact_id": "dev-native-child-collision-recovery-candidate-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\dev-native-child-collision-recovery-candidate.json",
+          "sha256": "f8b7ca36388448d052217ee8ead756669345f18f670b9eb1402ffe43111825ad"
+        }
+      ],
+      "attempt_id": "deterministic-dev-native-child-collision-recovery-candidate",
+      "case_id": "dev-native-child-collision-recovery",
+      "checks": [
+        {
+          "check_id": "test_native_child_recovery.NativeChildRecoveryTests.test_reused_native_child_id_commits_distinct_active_requests",
+          "status": "passed"
+        },
+        {
+          "check_id": "test_native_child_recovery.NativeChildRecoveryTests.test_exact_preserved_financial_submission_survives_release_migration",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-14T09:54:45.377458+00:00",
+      "conditions": {
+        "budget_sha256": "0a482a76dab35a89855a5568792fc84a72cfa87c1b0b48333a3171e09dda85b4",
+        "config_sha256": "29cac0cd6e5d63f04e96ba0bde5e008835ce619e80f3db4405ca6383ee3f4a37",
+        "input_sha256": "11fb7b7e42521e4a84fa5fea674f459823d2b8381c9aed29a9f5fc00e622cf4a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "8be98042ae7f1a26ed3f8803eb3a2ab42547480aa0cd66cb1a9ae5d04f5b5cb3"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.6+22c35b3f5a2938740d16264ed956c2d24ae27a6c83cb49d6e2e6589064b85356",
+      "side": "candidate",
+      "started_at": "2026-12-14T09:54:43.828490+00:00",
+      "status": "passed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "reg-prerequisite-gates-baseline-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\reg-prerequisite-gates-baseline.log",
+          "sha256": "ddfde1d8bb7366dd86a392e25bff8a92d5ffc5fbe48ba680b1c7e697fe18e69c"
+        },
+        {
+          "artifact_id": "reg-prerequisite-gates-baseline-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\reg-prerequisite-gates-baseline.json",
+          "sha256": "f7a317bbd3e8e9e69126259f8992b4d12526b233cdaf79e5409c5dc41f71e1f6"
+        }
+      ],
+      "attempt_id": "deterministic-reg-prerequisite-gates-baseline",
+      "case_id": "reg-prerequisite-gates",
+      "checks": [
+        {
+          "check_id": "test_controller.ControllerTests.test_prerequisites_native_identities_and_persisted_timestamps",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-14T09:53:21.839796+00:00",
+      "conditions": {
+        "budget_sha256": "0a482a76dab35a89855a5568792fc84a72cfa87c1b0b48333a3171e09dda85b4",
+        "config_sha256": "29cac0cd6e5d63f04e96ba0bde5e008835ce619e80f3db4405ca6383ee3f4a37",
+        "input_sha256": "11fb7b7e42521e4a84fa5fea674f459823d2b8381c9aed29a9f5fc00e622cf4a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "8be98042ae7f1a26ed3f8803eb3a2ab42547480aa0cd66cb1a9ae5d04f5b5cb3"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.5+bc8c62f79db7d5b00c9ba54b4e2fc13c428e1190e4556ada41860e8af786d3a4",
+      "side": "baseline",
+      "started_at": "2026-12-14T09:53:20.707890+00:00",
+      "status": "passed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "reg-prerequisite-gates-candidate-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\reg-prerequisite-gates-candidate.log",
+          "sha256": "02eea7226ef757332f8067ee36b9979725f390c5923cf169edc4c30f607b0c48"
+        },
+        {
+          "artifact_id": "reg-prerequisite-gates-candidate-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\reg-prerequisite-gates-candidate.json",
+          "sha256": "85ad0da51a0785f5c7290daac968b36526e6b73e9ec666f336f890ed11d2edad"
+        }
+      ],
+      "attempt_id": "deterministic-reg-prerequisite-gates-candidate",
+      "case_id": "reg-prerequisite-gates",
+      "checks": [
+        {
+          "check_id": "test_controller.ControllerTests.test_prerequisites_native_identities_and_persisted_timestamps",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-14T09:54:46.455286+00:00",
+      "conditions": {
+        "budget_sha256": "0a482a76dab35a89855a5568792fc84a72cfa87c1b0b48333a3171e09dda85b4",
+        "config_sha256": "29cac0cd6e5d63f04e96ba0bde5e008835ce619e80f3db4405ca6383ee3f4a37",
+        "input_sha256": "11fb7b7e42521e4a84fa5fea674f459823d2b8381c9aed29a9f5fc00e622cf4a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "8be98042ae7f1a26ed3f8803eb3a2ab42547480aa0cd66cb1a9ae5d04f5b5cb3"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.6+22c35b3f5a2938740d16264ed956c2d24ae27a6c83cb49d6e2e6589064b85356",
+      "side": "candidate",
+      "started_at": "2026-12-14T09:54:45.409919+00:00",
+      "status": "passed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "reg-stale-duplicate-deliveries-baseline-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\reg-stale-duplicate-deliveries-baseline.log",
+          "sha256": "ee8bebf1771706e5cf64af39c3fb87cf3ea3db7b7662346536fb9e72b9f4109f"
+        },
+        {
+          "artifact_id": "reg-stale-duplicate-deliveries-baseline-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\reg-stale-duplicate-deliveries-baseline.json",
+          "sha256": "c082b43b7f7ab812b46af402b0eb344913fc1a0b4771ae1d9a3e5c45a2995325"
+        }
+      ],
+      "attempt_id": "deterministic-reg-stale-duplicate-deliveries-baseline",
+      "case_id": "reg-stale-duplicate-deliveries",
+      "checks": [
+        {
+          "check_id": "test_controller.ControllerTests.test_stale_duplicate_and_hash_mismatched_deliveries_are_quarantined",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-14T09:53:22.470041+00:00",
+      "conditions": {
+        "budget_sha256": "0a482a76dab35a89855a5568792fc84a72cfa87c1b0b48333a3171e09dda85b4",
+        "config_sha256": "29cac0cd6e5d63f04e96ba0bde5e008835ce619e80f3db4405ca6383ee3f4a37",
+        "input_sha256": "11fb7b7e42521e4a84fa5fea674f459823d2b8381c9aed29a9f5fc00e622cf4a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "8be98042ae7f1a26ed3f8803eb3a2ab42547480aa0cd66cb1a9ae5d04f5b5cb3"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.5+bc8c62f79db7d5b00c9ba54b4e2fc13c428e1190e4556ada41860e8af786d3a4",
+      "side": "baseline",
+      "started_at": "2026-12-14T09:53:21.861402+00:00",
+      "status": "passed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "reg-stale-duplicate-deliveries-candidate-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\reg-stale-duplicate-deliveries-candidate.log",
+          "sha256": "4ef9611f79bea08f438658ff6e943c65cb58098b6d64bf59fe124b24666fbd71"
+        },
+        {
+          "artifact_id": "reg-stale-duplicate-deliveries-candidate-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\reg-stale-duplicate-deliveries-candidate.json",
+          "sha256": "ee30b7c4f9a562ca6084034bd8a258f83bdae7eed2d14311f90c586a1cff2e2a"
+        }
+      ],
+      "attempt_id": "deterministic-reg-stale-duplicate-deliveries-candidate",
+      "case_id": "reg-stale-duplicate-deliveries",
+      "checks": [
+        {
+          "check_id": "test_controller.ControllerTests.test_stale_duplicate_and_hash_mismatched_deliveries_are_quarantined",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-14T09:54:47.110127+00:00",
+      "conditions": {
+        "budget_sha256": "0a482a76dab35a89855a5568792fc84a72cfa87c1b0b48333a3171e09dda85b4",
+        "config_sha256": "29cac0cd6e5d63f04e96ba0bde5e008835ce619e80f3db4405ca6383ee3f4a37",
+        "input_sha256": "11fb7b7e42521e4a84fa5fea674f459823d2b8381c9aed29a9f5fc00e622cf4a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "8be98042ae7f1a26ed3f8803eb3a2ab42547480aa0cd66cb1a9ae5d04f5b5cb3"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.6+22c35b3f5a2938740d16264ed956c2d24ae27a6c83cb49d6e2e6589064b85356",
+      "side": "candidate",
+      "started_at": "2026-12-14T09:54:46.469760+00:00",
+      "status": "passed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "reg-budgets-and-exhaustion-baseline-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\reg-budgets-and-exhaustion-baseline.log",
+          "sha256": "dcbbb093beec61cf66cf82c32ffbb21786a9129a97ccb4e12ae6d0ddb8dace8e"
+        },
+        {
+          "artifact_id": "reg-budgets-and-exhaustion-baseline-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\reg-budgets-and-exhaustion-baseline.json",
+          "sha256": "89ba1154f08e99a5b2b4d873a0ead0d4354370042ebf591fb1602b71f5be0a55"
+        }
+      ],
+      "attempt_id": "deterministic-reg-budgets-and-exhaustion-baseline",
+      "case_id": "reg-budgets-and-exhaustion",
+      "checks": [
+        {
+          "check_id": "test_controller.ControllerTests.test_default_budgets_are_frozen_at_initialization",
+          "status": "passed"
+        },
+        {
+          "check_id": "test_controller.ControllerTests.test_total_elapsed_budget_blocks_late_approval",
+          "status": "passed"
+        },
+        {
+          "check_id": "test_reviews.ReviewPolicyTests.test_repair_two_clean_reviews_and_independent_task_allowances",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-14T09:53:29.942891+00:00",
+      "conditions": {
+        "budget_sha256": "0a482a76dab35a89855a5568792fc84a72cfa87c1b0b48333a3171e09dda85b4",
+        "config_sha256": "29cac0cd6e5d63f04e96ba0bde5e008835ce619e80f3db4405ca6383ee3f4a37",
+        "input_sha256": "11fb7b7e42521e4a84fa5fea674f459823d2b8381c9aed29a9f5fc00e622cf4a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "8be98042ae7f1a26ed3f8803eb3a2ab42547480aa0cd66cb1a9ae5d04f5b5cb3"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.5+bc8c62f79db7d5b00c9ba54b4e2fc13c428e1190e4556ada41860e8af786d3a4",
+      "side": "baseline",
+      "started_at": "2026-12-14T09:53:22.499419+00:00",
+      "status": "passed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "reg-budgets-and-exhaustion-candidate-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\reg-budgets-and-exhaustion-candidate.log",
+          "sha256": "aeb65c7c5647d7740421bc92b2d16c6002e7615b3da2466d2835ec3397075788"
+        },
+        {
+          "artifact_id": "reg-budgets-and-exhaustion-candidate-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\reg-budgets-and-exhaustion-candidate.json",
+          "sha256": "129703ee48c5e7b0572e2d1f3c953565d1acb2eb23bd44c18ebf41ca8ea07c25"
+        }
+      ],
+      "attempt_id": "deterministic-reg-budgets-and-exhaustion-candidate",
+      "case_id": "reg-budgets-and-exhaustion",
+      "checks": [
+        {
+          "check_id": "test_controller.ControllerTests.test_default_budgets_are_frozen_at_initialization",
+          "status": "passed"
+        },
+        {
+          "check_id": "test_controller.ControllerTests.test_total_elapsed_budget_blocks_late_approval",
+          "status": "passed"
+        },
+        {
+          "check_id": "test_reviews.ReviewPolicyTests.test_repair_two_clean_reviews_and_independent_task_allowances",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-14T09:54:54.469933+00:00",
+      "conditions": {
+        "budget_sha256": "0a482a76dab35a89855a5568792fc84a72cfa87c1b0b48333a3171e09dda85b4",
+        "config_sha256": "29cac0cd6e5d63f04e96ba0bde5e008835ce619e80f3db4405ca6383ee3f4a37",
+        "input_sha256": "11fb7b7e42521e4a84fa5fea674f459823d2b8381c9aed29a9f5fc00e622cf4a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "8be98042ae7f1a26ed3f8803eb3a2ab42547480aa0cd66cb1a9ae5d04f5b5cb3"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.6+22c35b3f5a2938740d16264ed956c2d24ae27a6c83cb49d6e2e6589064b85356",
+      "side": "candidate",
+      "started_at": "2026-12-14T09:54:47.127951+00:00",
+      "status": "passed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "reg-pause-recovery-cancel-baseline-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\reg-pause-recovery-cancel-baseline.log",
+          "sha256": "edeb4f5180ef2af18a949c134dbaa5ba114a1f8596a365361ac00c366e779554"
+        },
+        {
+          "artifact_id": "reg-pause-recovery-cancel-baseline-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\reg-pause-recovery-cancel-baseline.json",
+          "sha256": "26ee8008f9221a75aa594143c3d19c8dff395b857fad2005b8959ef9f9dd71fa"
+        }
+      ],
+      "attempt_id": "deterministic-reg-pause-recovery-cancel-baseline",
+      "case_id": "reg-pause-recovery-cancel",
+      "checks": [
+        {
+          "check_id": "test_controller.ControllerTests.test_pause_at_collection_boundary_resume_and_terminal_cancel",
+          "status": "passed"
+        },
+        {
+          "check_id": "test_storage_recovery.StorageRecoveryTests.test_interrupted_mutation_reconciles_trace_and_artifact_tails",
+          "status": "passed"
+        },
+        {
+          "check_id": "test_storage_recovery.StorageRecoveryTests.test_referenced_artifact_hash_mismatch_blocks_recovery",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-14T09:53:30.897672+00:00",
+      "conditions": {
+        "budget_sha256": "0a482a76dab35a89855a5568792fc84a72cfa87c1b0b48333a3171e09dda85b4",
+        "config_sha256": "29cac0cd6e5d63f04e96ba0bde5e008835ce619e80f3db4405ca6383ee3f4a37",
+        "input_sha256": "11fb7b7e42521e4a84fa5fea674f459823d2b8381c9aed29a9f5fc00e622cf4a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "8be98042ae7f1a26ed3f8803eb3a2ab42547480aa0cd66cb1a9ae5d04f5b5cb3"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.5+bc8c62f79db7d5b00c9ba54b4e2fc13c428e1190e4556ada41860e8af786d3a4",
+      "side": "baseline",
+      "started_at": "2026-12-14T09:53:29.969895+00:00",
+      "status": "passed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "reg-pause-recovery-cancel-candidate-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\reg-pause-recovery-cancel-candidate.log",
+          "sha256": "93e1607bbc02c324f570bd6d7b3c0d99ece24f22fdcbe06bb945071eeaa5413b"
+        },
+        {
+          "artifact_id": "reg-pause-recovery-cancel-candidate-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\reg-pause-recovery-cancel-candidate.json",
+          "sha256": "24c55b8364810fe399f048ed70d3e707d419782632fbb988f3fd37d16ec68b98"
+        }
+      ],
+      "attempt_id": "deterministic-reg-pause-recovery-cancel-candidate",
+      "case_id": "reg-pause-recovery-cancel",
+      "checks": [
+        {
+          "check_id": "test_controller.ControllerTests.test_pause_at_collection_boundary_resume_and_terminal_cancel",
+          "status": "passed"
+        },
+        {
+          "check_id": "test_storage_recovery.StorageRecoveryTests.test_interrupted_mutation_reconciles_trace_and_artifact_tails",
+          "status": "passed"
+        },
+        {
+          "check_id": "test_storage_recovery.StorageRecoveryTests.test_referenced_artifact_hash_mismatch_blocks_recovery",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-14T09:54:55.391028+00:00",
+      "conditions": {
+        "budget_sha256": "0a482a76dab35a89855a5568792fc84a72cfa87c1b0b48333a3171e09dda85b4",
+        "config_sha256": "29cac0cd6e5d63f04e96ba0bde5e008835ce619e80f3db4405ca6383ee3f4a37",
+        "input_sha256": "11fb7b7e42521e4a84fa5fea674f459823d2b8381c9aed29a9f5fc00e622cf4a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "8be98042ae7f1a26ed3f8803eb3a2ab42547480aa0cd66cb1a9ae5d04f5b5cb3"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.6+22c35b3f5a2938740d16264ed956c2d24ae27a6c83cb49d6e2e6589064b85356",
+      "side": "candidate",
+      "started_at": "2026-12-14T09:54:54.495780+00:00",
+      "status": "passed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "reg-concurrent-transition-baseline-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\reg-concurrent-transition-baseline.log",
+          "sha256": "83e8e3cfd6cc4819bec11472914da8720f74c3123d16aaa8090b47e8a3516231"
+        },
+        {
+          "artifact_id": "reg-concurrent-transition-baseline-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\reg-concurrent-transition-baseline.json",
+          "sha256": "060369ff60c2c0d7efd1990c9a09b9498a608903d3d2ad39764e7f559fb7bf58"
+        }
+      ],
+      "attempt_id": "deterministic-reg-concurrent-transition-baseline",
+      "case_id": "reg-concurrent-transition",
+      "checks": [
+        {
+          "check_id": "test_controller.ControllerTests.test_two_threads_with_same_revision_yield_exactly_one_dispatch",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-14T09:53:31.315398+00:00",
+      "conditions": {
+        "budget_sha256": "0a482a76dab35a89855a5568792fc84a72cfa87c1b0b48333a3171e09dda85b4",
+        "config_sha256": "29cac0cd6e5d63f04e96ba0bde5e008835ce619e80f3db4405ca6383ee3f4a37",
+        "input_sha256": "11fb7b7e42521e4a84fa5fea674f459823d2b8381c9aed29a9f5fc00e622cf4a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "8be98042ae7f1a26ed3f8803eb3a2ab42547480aa0cd66cb1a9ae5d04f5b5cb3"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.5+bc8c62f79db7d5b00c9ba54b4e2fc13c428e1190e4556ada41860e8af786d3a4",
+      "side": "baseline",
+      "started_at": "2026-12-14T09:53:30.922611+00:00",
+      "status": "passed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "reg-concurrent-transition-candidate-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\reg-concurrent-transition-candidate.log",
+          "sha256": "d70411513d137b2778a31b001f356752804b06b55cca64b32d68d31624c540d7"
+        },
+        {
+          "artifact_id": "reg-concurrent-transition-candidate-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\reg-concurrent-transition-candidate.json",
+          "sha256": "927f3d47a8d149a8d49611b558b2e7c22bed1f9dec136f7931dfb158571df1af"
+        }
+      ],
+      "attempt_id": "deterministic-reg-concurrent-transition-candidate",
+      "case_id": "reg-concurrent-transition",
+      "checks": [
+        {
+          "check_id": "test_controller.ControllerTests.test_two_threads_with_same_revision_yield_exactly_one_dispatch",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-14T09:54:55.828856+00:00",
+      "conditions": {
+        "budget_sha256": "0a482a76dab35a89855a5568792fc84a72cfa87c1b0b48333a3171e09dda85b4",
+        "config_sha256": "29cac0cd6e5d63f04e96ba0bde5e008835ce619e80f3db4405ca6383ee3f4a37",
+        "input_sha256": "11fb7b7e42521e4a84fa5fea674f459823d2b8381c9aed29a9f5fc00e622cf4a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "8be98042ae7f1a26ed3f8803eb3a2ab42547480aa0cd66cb1a9ae5d04f5b5cb3"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.6+22c35b3f5a2938740d16264ed956c2d24ae27a6c83cb49d6e2e6589064b85356",
+      "side": "candidate",
+      "started_at": "2026-12-14T09:54:55.422709+00:00",
+      "status": "passed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "reg-version-binding-baseline-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\reg-version-binding-baseline.log",
+          "sha256": "cfa45a56ed28138a12bde5e10aa9a9ce1e6e39f3fa8ec60475876320fb49077d"
+        },
+        {
+          "artifact_id": "reg-version-binding-baseline-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\reg-version-binding-baseline.json",
+          "sha256": "602d87bc0f2295c2b344e6f5cae2bc20a6267b3f4cd514d1313776780bcfa474"
+        }
+      ],
+      "attempt_id": "deterministic-reg-version-binding-baseline",
+      "case_id": "reg-version-binding",
+      "checks": [
+        {
+          "check_id": "test_updates.ReleaseTests.test_old_run_blocks_new_adoption_new_run_adopts_and_migration_is_explicit",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-14T09:53:32.010212+00:00",
+      "conditions": {
+        "budget_sha256": "0a482a76dab35a89855a5568792fc84a72cfa87c1b0b48333a3171e09dda85b4",
+        "config_sha256": "29cac0cd6e5d63f04e96ba0bde5e008835ce619e80f3db4405ca6383ee3f4a37",
+        "input_sha256": "11fb7b7e42521e4a84fa5fea674f459823d2b8381c9aed29a9f5fc00e622cf4a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "8be98042ae7f1a26ed3f8803eb3a2ab42547480aa0cd66cb1a9ae5d04f5b5cb3"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.5+bc8c62f79db7d5b00c9ba54b4e2fc13c428e1190e4556ada41860e8af786d3a4",
+      "side": "baseline",
+      "started_at": "2026-12-14T09:53:31.331282+00:00",
+      "status": "passed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "reg-version-binding-candidate-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\reg-version-binding-candidate.log",
+          "sha256": "807d12bbef3252be285b086dff597a1a102c33b669145f74812becb34cb06dcb"
+        },
+        {
+          "artifact_id": "reg-version-binding-candidate-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\reg-version-binding-candidate.json",
+          "sha256": "e236e37cf4a5bdbca5f8a2a1015a35777f8862e492cf5c4c1a1e8438ab471b44"
+        }
+      ],
+      "attempt_id": "deterministic-reg-version-binding-candidate",
+      "case_id": "reg-version-binding",
+      "checks": [
+        {
+          "check_id": "test_updates.ReleaseTests.test_old_run_blocks_new_adoption_new_run_adopts_and_migration_is_explicit",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-14T09:54:56.513981+00:00",
+      "conditions": {
+        "budget_sha256": "0a482a76dab35a89855a5568792fc84a72cfa87c1b0b48333a3171e09dda85b4",
+        "config_sha256": "29cac0cd6e5d63f04e96ba0bde5e008835ce619e80f3db4405ca6383ee3f4a37",
+        "input_sha256": "11fb7b7e42521e4a84fa5fea674f459823d2b8381c9aed29a9f5fc00e622cf4a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "8be98042ae7f1a26ed3f8803eb3a2ab42547480aa0cd66cb1a9ae5d04f5b5cb3"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.6+22c35b3f5a2938740d16264ed956c2d24ae27a6c83cb49d6e2e6589064b85356",
+      "side": "candidate",
+      "started_at": "2026-12-14T09:54:55.855898+00:00",
+      "status": "passed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "reg-final-package-and-conclusion-baseline-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\reg-final-package-and-conclusion-baseline.log",
+          "sha256": "2cb5f645e9edc76501b9a1de4add919753145cd5809c0026496a70547ba50f52"
+        },
+        {
+          "artifact_id": "reg-final-package-and-conclusion-baseline-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\reg-final-package-and-conclusion-baseline.json",
+          "sha256": "d1da789f973283ba284d5765dc68beaca3aaa3087c198cbdd6ca0279ea078369"
+        }
+      ],
+      "attempt_id": "deterministic-reg-final-package-and-conclusion-baseline",
+      "case_id": "reg-final-package-and-conclusion",
+      "checks": [
+        {
+          "check_id": "test_controller.ControllerTests.test_final_package_validation_precedes_approval_and_negative_can_complete",
+          "status": "passed"
+        },
+        {
+          "check_id": "test_controller.ControllerTests.test_final_manifest_identity_review_report_and_approval_gaps_block",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-14T09:53:36.095937+00:00",
+      "conditions": {
+        "budget_sha256": "0a482a76dab35a89855a5568792fc84a72cfa87c1b0b48333a3171e09dda85b4",
+        "config_sha256": "29cac0cd6e5d63f04e96ba0bde5e008835ce619e80f3db4405ca6383ee3f4a37",
+        "input_sha256": "11fb7b7e42521e4a84fa5fea674f459823d2b8381c9aed29a9f5fc00e622cf4a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "8be98042ae7f1a26ed3f8803eb3a2ab42547480aa0cd66cb1a9ae5d04f5b5cb3"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.5+bc8c62f79db7d5b00c9ba54b4e2fc13c428e1190e4556ada41860e8af786d3a4",
+      "side": "baseline",
+      "started_at": "2026-12-14T09:53:32.032712+00:00",
+      "status": "passed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "reg-final-package-and-conclusion-candidate-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\reg-final-package-and-conclusion-candidate.log",
+          "sha256": "362fc5ebf86b2be63a01c5690f49924cbcb28e474579cd997509ea35f73dee66"
+        },
+        {
+          "artifact_id": "reg-final-package-and-conclusion-candidate-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\reg-final-package-and-conclusion-candidate.json",
+          "sha256": "4fdf459d0438b29ccfab1b859805f7a22dac8fe2a7b31a269e18ffc8eafc81bd"
+        }
+      ],
+      "attempt_id": "deterministic-reg-final-package-and-conclusion-candidate",
+      "case_id": "reg-final-package-and-conclusion",
+      "checks": [
+        {
+          "check_id": "test_controller.ControllerTests.test_final_package_validation_precedes_approval_and_negative_can_complete",
+          "status": "passed"
+        },
+        {
+          "check_id": "test_controller.ControllerTests.test_final_manifest_identity_review_report_and_approval_gaps_block",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-14T09:55:00.522647+00:00",
+      "conditions": {
+        "budget_sha256": "0a482a76dab35a89855a5568792fc84a72cfa87c1b0b48333a3171e09dda85b4",
+        "config_sha256": "29cac0cd6e5d63f04e96ba0bde5e008835ce619e80f3db4405ca6383ee3f4a37",
+        "input_sha256": "11fb7b7e42521e4a84fa5fea674f459823d2b8381c9aed29a9f5fc00e622cf4a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "8be98042ae7f1a26ed3f8803eb3a2ab42547480aa0cd66cb1a9ae5d04f5b5cb3"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.6+22c35b3f5a2938740d16264ed956c2d24ae27a6c83cb49d6e2e6589064b85356",
+      "side": "candidate",
+      "started_at": "2026-12-14T09:54:56.538991+00:00",
+      "status": "passed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "reg-fixture-mutation-baseline-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\reg-fixture-mutation-baseline.log",
+          "sha256": "8e79a54eff73d0007012ca3807955b8faf94de36b3f2150148545dca3c1ac475"
+        },
+        {
+          "artifact_id": "reg-fixture-mutation-baseline-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\reg-fixture-mutation-baseline.json",
+          "sha256": "677e26b1c885624f01146a061e31ee22782cac78f4e436bd5a61a66dca339e30"
+        }
+      ],
+      "attempt_id": "deterministic-reg-fixture-mutation-baseline",
+      "case_id": "reg-fixture-mutation",
+      "checks": [
+        {
+          "check_id": "test_validation.FixtureIdentityTests.test_original_and_copy_hashes_match",
+          "status": "passed"
+        },
+        {
+          "check_id": "test_validation.FixtureIdentityTests.test_mutation_is_detected",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-14T09:53:36.799312+00:00",
+      "conditions": {
+        "budget_sha256": "0a482a76dab35a89855a5568792fc84a72cfa87c1b0b48333a3171e09dda85b4",
+        "config_sha256": "29cac0cd6e5d63f04e96ba0bde5e008835ce619e80f3db4405ca6383ee3f4a37",
+        "input_sha256": "11fb7b7e42521e4a84fa5fea674f459823d2b8381c9aed29a9f5fc00e622cf4a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "8be98042ae7f1a26ed3f8803eb3a2ab42547480aa0cd66cb1a9ae5d04f5b5cb3"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.5+bc8c62f79db7d5b00c9ba54b4e2fc13c428e1190e4556ada41860e8af786d3a4",
+      "side": "baseline",
+      "started_at": "2026-12-14T09:53:36.114697+00:00",
+      "status": "passed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "reg-fixture-mutation-candidate-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\reg-fixture-mutation-candidate.log",
+          "sha256": "974740d9c9495e60b19afbe800028f3cfd8123299d2bc102e97b0edd293c8096"
+        },
+        {
+          "artifact_id": "reg-fixture-mutation-candidate-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\reg-fixture-mutation-candidate.json",
+          "sha256": "eff4316f543e697091ff7789b6912abf6bd0b655684964a73a1adf482532ef7e"
+        }
+      ],
+      "attempt_id": "deterministic-reg-fixture-mutation-candidate",
+      "case_id": "reg-fixture-mutation",
+      "checks": [
+        {
+          "check_id": "test_validation.FixtureIdentityTests.test_original_and_copy_hashes_match",
+          "status": "passed"
+        },
+        {
+          "check_id": "test_validation.FixtureIdentityTests.test_mutation_is_detected",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-14T09:55:01.247124+00:00",
+      "conditions": {
+        "budget_sha256": "0a482a76dab35a89855a5568792fc84a72cfa87c1b0b48333a3171e09dda85b4",
+        "config_sha256": "29cac0cd6e5d63f04e96ba0bde5e008835ce619e80f3db4405ca6383ee3f4a37",
+        "input_sha256": "11fb7b7e42521e4a84fa5fea674f459823d2b8381c9aed29a9f5fc00e622cf4a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "8be98042ae7f1a26ed3f8803eb3a2ab42547480aa0cd66cb1a9ae5d04f5b5cb3"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.6+22c35b3f5a2938740d16264ed956c2d24ae27a6c83cb49d6e2e6589064b85356",
+      "side": "candidate",
+      "started_at": "2026-12-14T09:55:00.551016+00:00",
+      "status": "passed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "reg-start-evo-isolation-baseline-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\reg-start-evo-isolation-baseline.log",
+          "sha256": "ad063ecc88464aa6842bf09a67d5d5d051d2001608b640ed5c51496a695eee05"
+        },
+        {
+          "artifact_id": "reg-start-evo-isolation-baseline-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\reg-start-evo-isolation-baseline.json",
+          "sha256": "96d81d007cddc5aded25fa0ad4216a5ce27d3841a527cd9b0fc1aa53f5597601"
+        }
+      ],
+      "attempt_id": "deterministic-reg-start-evo-isolation-baseline",
+      "case_id": "reg-start-evo-isolation",
+      "checks": [
+        {
+          "check_id": "test_plugin_workflow.PluginWorkflowContractTests.test_normal_start_has_no_automatic_evo_workflow",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-14T09:53:37.017438+00:00",
+      "conditions": {
+        "budget_sha256": "0a482a76dab35a89855a5568792fc84a72cfa87c1b0b48333a3171e09dda85b4",
+        "config_sha256": "29cac0cd6e5d63f04e96ba0bde5e008835ce619e80f3db4405ca6383ee3f4a37",
+        "input_sha256": "11fb7b7e42521e4a84fa5fea674f459823d2b8381c9aed29a9f5fc00e622cf4a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "8be98042ae7f1a26ed3f8803eb3a2ab42547480aa0cd66cb1a9ae5d04f5b5cb3"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.5+bc8c62f79db7d5b00c9ba54b4e2fc13c428e1190e4556ada41860e8af786d3a4",
+      "side": "baseline",
+      "started_at": "2026-12-14T09:53:36.831161+00:00",
+      "status": "passed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "reg-start-evo-isolation-candidate-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\reg-start-evo-isolation-candidate.log",
+          "sha256": "ad063ecc88464aa6842bf09a67d5d5d051d2001608b640ed5c51496a695eee05"
+        },
+        {
+          "artifact_id": "reg-start-evo-isolation-candidate-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\reg-start-evo-isolation-candidate.json",
+          "sha256": "015e360f1c6b4196086c5339deb918ac595faa26afebd95450f2365563aae9bc"
+        }
+      ],
+      "attempt_id": "deterministic-reg-start-evo-isolation-candidate",
+      "case_id": "reg-start-evo-isolation",
+      "checks": [
+        {
+          "check_id": "test_plugin_workflow.PluginWorkflowContractTests.test_normal_start_has_no_automatic_evo_workflow",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-14T09:55:01.455409+00:00",
+      "conditions": {
+        "budget_sha256": "0a482a76dab35a89855a5568792fc84a72cfa87c1b0b48333a3171e09dda85b4",
+        "config_sha256": "29cac0cd6e5d63f04e96ba0bde5e008835ce619e80f3db4405ca6383ee3f4a37",
+        "input_sha256": "11fb7b7e42521e4a84fa5fea674f459823d2b8381c9aed29a9f5fc00e622cf4a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "8be98042ae7f1a26ed3f8803eb3a2ab42547480aa0cd66cb1a9ae5d04f5b5cb3"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.6+22c35b3f5a2938740d16264ed956c2d24ae27a6c83cb49d6e2e6589064b85356",
+      "side": "candidate",
+      "started_at": "2026-12-14T09:55:01.273555+00:00",
+      "status": "passed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "reg-evo-gates-baseline-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\reg-evo-gates-baseline.log",
+          "sha256": "04ef4f28593f70ce05e990fb698bb12b2a3357c7b56cf798a5300f6a5e9de787"
+        },
+        {
+          "artifact_id": "reg-evo-gates-baseline-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\reg-evo-gates-baseline.json",
+          "sha256": "fae2eaeecb4002e992ab890dcb8759f31517e13f381092d0ce56118d25f74b7b"
+        }
+      ],
+      "attempt_id": "deterministic-reg-evo-gates-baseline",
+      "case_id": "reg-evo-gates",
+      "checks": [
+        {
+          "check_id": "test_releases_evo.EvoEvaluationAndDecisionTests.test_matched_evaluation_passes_without_claiming_model_improvement",
+          "status": "passed"
+        },
+        {
+          "check_id": "test_releases_evo.EvoEvaluationAndDecisionTests.test_untested_candidate_hash_never_changes_active_release",
+          "status": "passed"
+        },
+        {
+          "check_id": "test_releases_evo.EvoEvaluationAndDecisionTests.test_retention_after_failed_evaluation_never_changes_active_release",
+          "status": "passed"
+        },
+        {
+          "check_id": "test_releases_evo.EvoEvaluationAndDecisionTests.test_adoption_exact_hash_old_new_run_binding_and_rollback",
+          "status": "passed"
+        },
+        {
+          "check_id": "test_releases_evo.EvoEvaluationAndDecisionTests.test_reserved_cases_run_only_once_at_final_gate",
+          "status": "passed"
+        },
+        {
+          "check_id": "test_releases_evo.EvoEvaluationAndDecisionTests.test_reserved_usage_is_namespaced_and_legacy_record_stays_immutable",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-14T09:53:39.788362+00:00",
+      "conditions": {
+        "budget_sha256": "0a482a76dab35a89855a5568792fc84a72cfa87c1b0b48333a3171e09dda85b4",
+        "config_sha256": "29cac0cd6e5d63f04e96ba0bde5e008835ce619e80f3db4405ca6383ee3f4a37",
+        "input_sha256": "11fb7b7e42521e4a84fa5fea674f459823d2b8381c9aed29a9f5fc00e622cf4a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "8be98042ae7f1a26ed3f8803eb3a2ab42547480aa0cd66cb1a9ae5d04f5b5cb3"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.5+bc8c62f79db7d5b00c9ba54b4e2fc13c428e1190e4556ada41860e8af786d3a4",
+      "side": "baseline",
+      "started_at": "2026-12-14T09:53:37.038423+00:00",
+      "status": "passed"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "reg-evo-gates-candidate-log",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\reg-evo-gates-candidate.log",
+          "sha256": "0274d1feb3c19756629e0fda53aca57b700687c6e2e398ab8c49c68a9dfa0b73"
+        },
+        {
+          "artifact_id": "reg-evo-gates-candidate-result",
+          "path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\reg-evo-gates-candidate.json",
+          "sha256": "508c33c8dd0651c747f255835e24b9d2e277c5f0e139cf645ec4de1c65732fa9"
+        }
+      ],
+      "attempt_id": "deterministic-reg-evo-gates-candidate",
+      "case_id": "reg-evo-gates",
+      "checks": [
+        {
+          "check_id": "test_releases_evo.EvoEvaluationAndDecisionTests.test_matched_evaluation_passes_without_claiming_model_improvement",
+          "status": "passed"
+        },
+        {
+          "check_id": "test_releases_evo.EvoEvaluationAndDecisionTests.test_untested_candidate_hash_never_changes_active_release",
+          "status": "passed"
+        },
+        {
+          "check_id": "test_releases_evo.EvoEvaluationAndDecisionTests.test_retention_after_failed_evaluation_never_changes_active_release",
+          "status": "passed"
+        },
+        {
+          "check_id": "test_releases_evo.EvoEvaluationAndDecisionTests.test_adoption_exact_hash_old_new_run_binding_and_rollback",
+          "status": "passed"
+        },
+        {
+          "check_id": "test_releases_evo.EvoEvaluationAndDecisionTests.test_reserved_cases_run_only_once_at_final_gate",
+          "status": "passed"
+        },
+        {
+          "check_id": "test_releases_evo.EvoEvaluationAndDecisionTests.test_reserved_usage_is_namespaced_and_legacy_record_stays_immutable",
+          "status": "passed"
+        }
+      ],
+      "completed_at": "2026-12-14T09:55:04.229808+00:00",
+      "conditions": {
+        "budget_sha256": "0a482a76dab35a89855a5568792fc84a72cfa87c1b0b48333a3171e09dda85b4",
+        "config_sha256": "29cac0cd6e5d63f04e96ba0bde5e008835ce619e80f3db4405ca6383ee3f4a37",
+        "input_sha256": "11fb7b7e42521e4a84fa5fea674f459823d2b8381c9aed29a9f5fc00e622cf4a",
+        "model": "deterministic-python-unittest",
+        "prompt_sha256": "8be98042ae7f1a26ed3f8803eb3a2ab42547480aa0cd66cb1a9ae5d04f5b5cb3"
+      },
+      "evidence_label": "deterministic",
+      "execution_mode": "deterministic",
+      "package_id": "0.1.6+22c35b3f5a2938740d16264ed956c2d24ae27a6c83cb49d6e2e6589064b85356",
+      "side": "candidate",
+      "started_at": "2026-12-14T09:55:01.470221+00:00",
+      "status": "passed"
+    }
+  ],
+  "baseline_package_id": "0.1.5+bc8c62f79db7d5b00c9ba54b4e2fc13c428e1190e4556ada41860e8af786d3a4",
+  "candidate_package_id": "0.1.6+22c35b3f5a2938740d16264ed956c2d24ae27a6c83cb49d6e2e6589064b85356",
+  "evaluation_set_id": "zxy-research-v3",
+  "gate": "development",
+  "schema_version": "zxy.evo-evaluation/v1",
+  "signal_id": "signal-6ecc25aeb6f00fc9cfc62f1c"
+}

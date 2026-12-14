@@ -1,0 +1,17 @@
+{
+  "case_id": "dev-new-quarter-update",
+  "command": [
+    "D:\\LeStoreDownload\\Python\\python.exe",
+    "-m",
+    "unittest",
+    "-v",
+    "test_updates.UpdateTests.test_new_quarter_invalidates_transitively_and_preserves_originals",
+    "test_updates.UpdateTests.test_duplicate_trigger_creates_no_duplicate_work"
+  ],
+  "log_path": "C:\\Users\\Lenovo\\.kimi-code\\inputs\\evo\\native-child-collision-0.1.6\\attempts\\dev-new-quarter-update-baseline.log",
+  "log_sha256": "b20d0a9ba098770f0be220ba1b975845ed6ab4249b02c0156d7cc002aa1ef827",
+  "package_id": "0.1.5+bc8c62f79db7d5b00c9ba54b4e2fc13c428e1190e4556ada41860e8af786d3a4",
+  "returncode": 0,
+  "side": "baseline",
+  "status": "passed"
+}

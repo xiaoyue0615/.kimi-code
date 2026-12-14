@@ -1,0 +1,6 @@
+{
+  "native_children_per_parent": 1,
+  "native_parent_contexts": 2,
+  "package_validations_per_side": 2,
+  "reserved_execution": "once-at-final-gate"
+}

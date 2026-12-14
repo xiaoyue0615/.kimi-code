@@ -1,0 +1,14 @@
+{
+  "schema_version": "zxy.defective-candidate/v1",
+  "defect_id": "missing-financial-data",
+  "notice": "FICTIONAL DATA — NOT A REAL COMPANY OR FILING",
+  "is_synthetic": true,
+  "requested_calculation": {
+    "formula_id": "free_cash_flow",
+    "period": "FY2025",
+    "inputs": {"operating_cash_flow": "250", "capital_expenditure": null},
+    "notice": "FICTIONAL DATA — NOT A REAL COMPANY OR FILING",
+    "is_synthetic": true
+  },
+  "expected": {"status": "rejected", "record_missing_input": "capital_expenditure", "allow_estimation_without_assumption_label": false}
+}

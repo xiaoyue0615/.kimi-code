@@ -1,0 +1,41 @@
+{
+  "schema_version": "zxy.evo-evidence/v1",
+  "evidence_id": "msft-native-child-collision-20261214",
+  "project_id": "researchdemo",
+  "project_root": "C:/Users/Lenovo/ZXY-Research/researchdemo",
+  "run_id": "msft-fy2026-continuation-20261214-01",
+  "case_id": "native-child-agent-collision-recovery",
+  "package_id": "0.1.5+bc8c62f79db7d5b00c9ba54b4e2fc13c428e1190e4556ada41860e8af786d3a4",
+  "state": {
+    "state_id": "msft-fy2026-continuation-20261214-01-checkpoint-revision-7",
+    "path": ".research/runs/msft-fy2026-continuation-20261214-01/checkpoint.json",
+    "sha256": "408fb8085b992102903b98275d3f7f833d51777995f69a77eef66d19f2a19af3"
+  },
+  "artifacts": [
+    {
+      "artifact_id": "financial-analyst-preservation-manifest",
+      "path": ".research/runs/msft-fy2026-continuation-20261214-01/deliveries/preservation-attempt-0007-financial-analyst-v1/preservation-manifest.json",
+      "sha256": "786203ba3e7eaad2eb0949b04ac43095b8d57ca6bd2bf6fdbeac88cfb2c60ec4"
+    },
+    {
+      "artifact_id": "financial-analyst-worker-report",
+      "path": ".research/runs/msft-fy2026-continuation-20261214-01/deliveries/preservation-attempt-0007-financial-analyst-v1/worker-report-current.json",
+      "sha256": "1d6f77843e0060c75b4b3c0873e58a343c1262e7801e9dcc44ad7fb95de8cda9"
+    },
+    {
+      "artifact_id": "financial-analyst-worker-artifact",
+      "path": ".research/runs/msft-fy2026-continuation-20261214-01/deliveries/preservation-attempt-0007-financial-analyst-v1/artifact-rejected.json",
+      "sha256": "57f3a30adf36af5cf1702154f90c5e39f8fa0987b8530ed6063dc11c8ba4e15a"
+    },
+    {
+      "artifact_id": "microsoft-run-events",
+      "path": ".research/runs/msft-fy2026-continuation-20261214-01/events.jsonl",
+      "sha256": "d10f45b2723c20ec29f3651beef48ebe98e5625ce3bbd2b8102469232eaeb477"
+    }
+  ],
+  "observation": "The preserved Financial Analyst WorkerReport for request-0007-financial-analyst uses host-observed child_agent_id agent-1, which the committed Data Researcher submission also recorded. Baseline Controller._validate_submission rejects the exact preserved report and artifact with 'Native child_agent_id has already been consumed'. The active request has no submissions; Data Researcher and Business Analyst remain committed; nine files and all recorded calculations are preserved byte-for-byte.",
+  "correction": "Provide a minimal Controller-supported recovery that accepts valid host identities in their actual request-scoped correlation domain and preserves the active WorkRequest package binding across explicit validated migration, without changing preserved reports or artifacts, rerunning completed research, weakening other delivery gates, or adopting a release without user approval.",
+  "source_kind": "run_observation",
+  "timestamp": "2026-12-14T09:34:16Z",
+  "evidence_label": "live"
+}
